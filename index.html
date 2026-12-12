@@ -17,7 +17,7 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, setDoc, deleteDoc, onSnapshot, collection, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     window.__firebaseModules = {
       initializeApp,
@@ -27,6 +27,7 @@
       signInWithCustomToken,
       getFirestore,
       doc,
+      getDoc,
       setDoc,
       deleteDoc,
       onSnapshot,
@@ -77,7 +78,7 @@
       transform: translateY(-2px);
     }
 
-    /* 수료증 금박 및 코발트 테두리 장식 */
+    /* 수료증 테두리 장식 */
     .cert-frame {
       background: radial-gradient(circle at top right, #EFF6FF 0%, #FFFFFF 55%, #F8FAFC 100%);
       border: 2px solid #93C5FD;
@@ -109,7 +110,6 @@
       }
     }
 
-    /* 스크롤바 숨김 유틸리티 */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -124,9 +124,9 @@
   <!-- 상단 고정 헤더 -->
   <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-cobalt-border">
     <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2.5">
-      <!-- 좌측 타이틀 및 말씀 소제목 -->
-      <div class="flex items-start gap-2.5 min-w-0 flex-1">
-        <div class="w-9 h-9 rounded-xl bg-cobalt-accent flex items-center justify-center text-white shrink-0 shadow-sm mt-0.5">
+      <!-- 좌측 로고 및 타이틀 -->
+      <div class="flex items-center gap-2.5 min-w-0 flex-1">
+        <div id="header-logo-box" onclick="handleHeaderLogoClick()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-cobalt-accent flex items-center justify-center text-white shrink-0 shadow-sm overflow-hidden relative transition-all">
           <i data-lucide="flame" class="w-5 h-5"></i>
         </div>
         <div class="min-w-0">
@@ -135,7 +135,7 @@
         </div>
       </div>
 
-      <!-- 우측 단일 상태 버튼 (로그인 전: 로그인 버튼 / 로그인 후: 가정 이름 전환 버튼) -->
+      <!-- 우측 상태 버튼 (관리자 아이콘 + 로그인/우리 가정 버튼) -->
       <div id="header-auth-area" class="shrink-0 flex items-center gap-1.5">
         <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-3.5 py-2 rounded-full text-xs font-bold shadow-sm transition-colors">
           <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
@@ -144,9 +144,9 @@
       </div>
     </div>
 
-    <!-- 메인 내비게이션 탭 (로그인 전: 3개 탭 / 로그인 후: 우리 가정예배 탭 추가 표시) -->
+    <!-- 메인 내비게이션 탭 (로그인 전 3개 / 로그인 후 4개) -->
     <div class="max-w-3xl mx-auto px-2 sm:px-4 bg-white">
-      <nav id="main-nav" class="grid grid-cols-3 border-t border-slate-100" aria-label="메인 탭">
+      <nav id="main-nav-bar" class="grid grid-cols-3 border-t border-slate-100" aria-label="메인 탭">
         <button id="tab-all" onclick="switchTab('all')" class="py-2.5 px-1 text-[11.5px] sm:text-sm font-semibold border-b-2 border-cobalt-accent text-cobalt-accent flex items-center justify-center gap-1 transition-colors whitespace-nowrap">
           <i data-lucide="users" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
           <span>전체 피드</span>
@@ -171,27 +171,25 @@
   <!-- 메인 콘텐츠 컨테이너 -->
   <main class="max-w-3xl w-full mx-auto px-4 pt-5 flex-1">
 
-    <!-- 상단 공지사항 (전체 피드 첫 화면에서 항상 우선 안내) -->
+    <!-- 상단 공지사항 (전체 피드 상단) -->
     <section id="notice-board-section" class="bg-white rounded-2xl p-4 sm:p-5 border border-cobalt-border shadow-sm mb-4">
-      <!-- 동적 렌더링 영역 -->
+      <!-- 동적 렌더링 -->
     </section>
 
-    <!-- 상단 가족 진행 요약 & 21일 연속 인증/수료증 안내 배너 -->
+    <!-- 상단 가족 진행 요약 배너 -->
     <section id="progress-banner" class="hidden bg-white rounded-2xl p-4 sm:p-5 border border-cobalt-border shadow-sm mb-5">
-      <!-- 동적 렌더링 영역 -->
+      <!-- 동적 렌더링 -->
     </section>
 
-    <!-- [탭 1] 함께하는 전체 피드 뷰 -->
+    <!-- [탭 1] 전체 피드 뷰 -->
     <section id="view-all-feed" class="space-y-4">
-      <!-- 피드 리스트 -->
       <div id="all-feed-list" class="space-y-4">
         <!-- 동적 생성 -->
       </div>
     </section>
 
-    <!-- [탭 2] 우리 가족 현황 & 피드 뷰 -->
+    <!-- [탭 2] 우리 가정예배 뷰 (로그인 후 표시) -->
     <section id="view-my-family" class="hidden space-y-6">
-      <!-- 21일 은혜 스탬프 보드 -->
       <div class="bg-white rounded-2xl p-4 sm:p-6 border border-cobalt-border shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
@@ -202,20 +200,18 @@
             <p class="text-xs text-cobalt-muted mt-0.5">사진이 담긴 칸을 누르면 예배 기록을 보고, 빈 칸을 누르면 인증을 올립니다.</p>
           </div>
           <div id="my-start-date-badge" class="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold text-cobalt-accent bg-cobalt-accentLight border border-cobalt-border px-2.5 py-1.5 rounded-xl">
-            <!-- 동적 생성: 시작일 ~ 21일 완주 예정일 -->
+            <!-- 동적 생성 -->
           </div>
         </div>
 
-        <!-- 3주(세 이레) 구분 레이블 + 7x3 그리드 -->
         <div id="stamp-board-container" class="space-y-4">
           <!-- 동적 생성 -->
         </div>
 
-        <!-- 하단 연속 도전 안내 및 처음부터 다시 시작(리셋) 버튼 -->
-        <div id="my-reset-bar" class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
           <p class="text-[11px] text-cobalt-muted flex items-center gap-1">
             <i data-lucide="info" class="w-3.5 h-3.5 text-cobalt-accent shrink-0"></i>
-            <span>매일 빠짐없이 21일 연속 인증해야 완주되며, 하루라도 빠지면 1일차부터 리셋할 수 있습니다.</span>
+            <span>매일 빠짐없이 21일 연속 인증해야 완주되며, 하루라도 빠지면 오늘이 새로운 1일차가 됩니다.</span>
           </p>
           <button onclick="openResetConfirmModal()" class="text-[11px] font-bold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-1.5 rounded-lg flex items-center gap-1 transition-colors shrink-0">
             <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
@@ -224,10 +220,9 @@
         </div>
       </div>
 
-      <!-- 우리 가족 예배 기록 피드 -->
       <div>
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-bold text-cobalt-ink">우리 가족 예배 기록</h3>
+          <h3 class="text-base font-bold text-cobalt-ink">우리 가정 예배 기록</h3>
           <span id="my-posts-count" class="text-xs font-semibold text-cobalt-accent">0개의 기록</span>
         </div>
         <div id="my-feed-list" class="space-y-4">
@@ -238,7 +233,6 @@
 
     <!-- [탭 3] 명예의 전당 뷰 -->
     <section id="view-hall-of-fame" class="hidden space-y-5">
-      <!-- 명예의 전당 히어로 배너 -->
       <div class="bg-gradient-to-br from-cobalt-deep via-cobalt-accent to-blue-600 rounded-2xl p-5 sm:p-6 text-white shadow-md relative overflow-hidden">
         <div class="relative z-10">
           <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-blue-100 mb-2.5">
@@ -252,7 +246,6 @@
         </div>
       </div>
 
-      <!-- 완주 가정 목록 리스트 -->
       <div id="hall-of-fame-list" class="space-y-3.5">
         <!-- 동적 생성 -->
       </div>
@@ -260,7 +253,6 @@
 
     <!-- [탭 4] 가정예배 안내 뷰 -->
     <section id="view-worship-guide" class="hidden space-y-5">
-      <!-- 상단 배너 -->
       <div class="bg-gradient-to-br from-cobalt-deep via-cobalt-accent to-blue-600 rounded-2xl p-5 sm:p-6 text-white shadow-md">
         <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-blue-100 mb-2.5">
           <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-blue-200"></i>
@@ -272,62 +264,40 @@
         </p>
       </div>
 
-      <!-- 7가지 가정예배 수칙 및 예배 순서 -->
       <div class="bg-white rounded-2xl p-5 sm:p-6 border border-cobalt-border shadow-sm space-y-3.5">
         <div class="flex items-start gap-3 p-3 rounded-xl bg-cobalt-accentLight/50 border border-cobalt-border/60">
           <span class="w-6 h-6 rounded-full bg-cobalt-accent text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
           <p class="text-xs sm:text-sm font-semibold text-cobalt-ink leading-relaxed">정해진 시간에 예배를 드립니다.</p>
         </div>
-
         <div class="flex items-start gap-3 p-3 rounded-xl bg-cobalt-accentLight/50 border border-cobalt-border/60">
           <span class="w-6 h-6 rounded-full bg-cobalt-accent text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">2</span>
           <p class="text-xs sm:text-sm font-semibold text-cobalt-ink leading-relaxed">가능한 가족 모두가 참여합니다.</p>
         </div>
-
         <div class="flex items-start gap-3 p-3 rounded-xl bg-cobalt-accentLight/50 border border-cobalt-border/60">
           <span class="w-6 h-6 rounded-full bg-cobalt-accent text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">3</span>
           <p class="text-xs sm:text-sm font-semibold text-cobalt-ink leading-relaxed">가정예배 인도는 가장이 합니다.</p>
         </div>
-
         <div class="flex items-start gap-3 p-3 rounded-xl bg-cobalt-accentLight/50 border border-cobalt-border/60">
           <span class="w-6 h-6 rounded-full bg-cobalt-accent text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">4</span>
           <p class="text-xs sm:text-sm font-semibold text-cobalt-ink leading-relaxed">가정예배 시간은 10분 내외로 하시기 바랍니다.</p>
         </div>
-
         <div class="p-3.5 sm:p-4 rounded-xl bg-cobalt-accentLight/80 border border-cobalt-border space-y-2.5">
           <div class="flex items-center gap-3">
             <span class="w-6 h-6 rounded-full bg-cobalt-deep text-white text-xs font-extrabold flex items-center justify-center shrink-0">5</span>
             <p class="text-xs sm:text-sm font-bold text-cobalt-deep">예배순서의 경우</p>
           </div>
           <ol class="pl-9 space-y-2 text-xs sm:text-sm text-cobalt-ink">
-            <li class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">1)</span>
-              <span>시작기도 (인도자)</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">2)</span>
-              <span>찬양</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">3)</span>
-              <span>본문 읽기 및 짧은 설명 (부부가 번갈아가며)</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">4)</span>
-              <span>기도제목 나눔</span>
-            </li>
-            <li class="flex items-center gap-2">
-              <span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">5)</span>
-              <span>통성기도 및 주기도문으로 마무리</span>
-            </li>
+            <li class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">1)</span><span>시작기도 (인도자)</span></li>
+            <li class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">2)</span><span>찬양</span></li>
+            <li class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">3)</span><span>본문 읽기 및 짧은 설명 (부부가 번갈아가며)</span></li>
+            <li class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">4)</span><span>기도제목 나눔</span></li>
+            <li class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-md bg-white border border-cobalt-border text-[11px] font-bold text-cobalt-accent shrink-0">5)</span><span>통성기도 및 주기도문으로 마무리</span></li>
           </ol>
         </div>
-
         <div class="flex items-start gap-3 p-3 rounded-xl bg-cobalt-accentLight/50 border border-cobalt-border/60">
           <span class="w-6 h-6 rounded-full bg-cobalt-accent text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">6</span>
           <p class="text-xs sm:text-sm font-semibold text-cobalt-ink leading-relaxed">매일 성경본문으로 진행하시면 됩니다.</p>
         </div>
-
         <div class="flex items-start gap-3 p-3 rounded-xl bg-cobalt-accentLight/50 border border-cobalt-border/60">
           <span class="w-6 h-6 rounded-full bg-cobalt-accent text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">7</span>
           <p class="text-xs sm:text-sm font-semibold text-cobalt-ink leading-relaxed">예배를 마치고 인증샷, 그리고 묵상하고 나눈 것도 올려주세요.</p>
@@ -337,7 +307,7 @@
 
   </main>
 
-  <!-- 하단 고정 플로팅 인증 업로드 버튼 (우리 가족 탭에서만 표시) -->
+  <!-- 하단 고정 플로팅 인증 업로드 버튼 (우리 가정예배 탭에서만 표시) -->
   <div id="floating-upload-bar" class="hidden fixed bottom-0 inset-x-0 z-20 bg-gradient-to-t from-cobalt-bg via-cobalt-bg/95 to-transparent pt-3 pb-4 px-4 pointer-events-none">
     <div class="max-w-3xl mx-auto flex justify-center pointer-events-auto">
       <button onclick="openUploadModal()" class="w-full sm:w-auto sm:min-w-[300px] bg-cobalt-accent hover:bg-cobalt-accentHover text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2 transition-transform active:scale-98">
@@ -348,61 +318,83 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 모달 1: 우리 가정 정보 및 참여 가족 관리 모달              -->
+  <!-- 모달 7: 관리자 인증 / 최초 비밀번호 설정 모달             -->
   <!-- ========================================================= -->
-  <div id="modal-family" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border max-h-[92vh] overflow-y-auto space-y-4">
+  <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-amber-200 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center">
-            <i data-lucide="home" class="w-4 h-4"></i>
+          <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <i data-lucide="shield" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 id="family-modal-title" class="text-base font-bold text-cobalt-ink">우리 가정 정보</h3>
-            <p id="family-modal-subtitle" class="text-[11px] text-cobalt-muted">현재 로그인된 우리 가정의 정보 확인 및 이름 수정</p>
+            <h3 id="admin-login-title" class="text-base font-bold text-cobalt-ink">관리자 모드 인증</h3>
+            <p id="admin-login-subtitle" class="text-[11px] text-cobalt-muted">교역자·담당자 전용 관리 기능</p>
           </div>
         </div>
-        <button onclick="closeModal('modal-family')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
+        <button onclick="closeModal('modal-admin-login')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
           <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
 
-      <div id="family-modal-account-status"></div>
-
-      <div id="family-list-section" class="hidden">
-        <p class="text-xs font-bold text-cobalt-ink mb-2">참여 중인 가족 목록</p>
-        <div id="family-selector-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
-          <!-- 동적 생성 -->
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <div>
+          <label id="admin-password-label" class="block text-xs font-semibold text-cobalt-ink mb-1">관리자 비밀번호 입력</label>
+          <input type="password" id="admin-password-input" required placeholder="관리자 비밀번호 입력" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-amber-500" />
         </div>
+        <div id="admin-password-confirm-box" class="hidden">
+          <label class="block text-xs font-semibold text-cobalt-ink mb-1">관리자 비밀번호 확인</label>
+          <input type="password" id="admin-password-confirm-input" placeholder="비밀번호를 한 번 더 입력" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-amber-500" />
+          <p class="text-[11px] text-amber-700 mt-1.5 leading-relaxed">
+            최초 1회 설정한 비밀번호는 암호화되어 Firebase에 안전하게 저장됩니다.
+          </p>
+        </div>
+        <button id="admin-login-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-colors">
+          관리자 모드 활성화
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 모달 7-2: [관리자] 관리자 비밀번호 변경 모달              -->
+  <!-- ========================================================= -->
+  <div id="modal-admin-pw-change" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-amber-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+            <i data-lucide="key-round" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-cobalt-ink">관리자 비밀번호 변경</h3>
+            <p class="text-[11px] text-cobalt-muted">새 비밀번호는 암호화되어 Firebase에 저장됩니다</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-admin-pw-change')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
       </div>
 
-      <form id="family-register-form" onsubmit="handleRegisterFamily(event, 'modal-family')" class="hidden pt-3.5 border-t border-slate-100 space-y-2.5">
-        <p class="text-xs font-bold text-cobalt-ink">세 이레 가정예배 시작 등록</p>
-        <div class="space-y-2">
-          <div>
-            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족구성원 이름(이름만 모두 적어주세요)</label>
-            <input type="text" id="input-family-rep" required placeholder="예 : 정주의정주원" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족 이름</label>
-            <input type="text" id="input-family-name" required placeholder="예: 정소망 가정" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
-          </div>
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <div>
-          <label class="block text-xs font-semibold text-cobalt-ink mb-1">가족구성원 이름(이름만 모두 적어주세요)</label>
-          <input type="text" id="edit-family-rep" required placeholder="예 : 정주의정주원" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+      <form onsubmit="handleChangeAdminPassword(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-cobalt-ink mb-1">현재 관리자 비밀번호</label>
+          <input type="password" id="change-admin-pw-current" required placeholder="현재 비밀번호 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-amber-500" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-cobalt-ink mb-1">가정 이름</label>
-          <input type="text" id="edit-family-name" required placeholder="예: 은혜가득 가정" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+          <label class="block text-xs font-semibold text-cobalt-ink mb-1">새 관리자 비밀번호 (4자 이상)</label>
+          <input type="password" id="change-admin-pw-new" required minlength="4" placeholder="새 비밀번호 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-amber-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-cobalt-ink mb-1">새 비밀번호 확인</label>
+          <input type="password" id="change-admin-pw-confirm" required minlength="4" placeholder="새 비밀번호 다시 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-amber-500" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-edit-family')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-admin-pw-change')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
-            프로필 저장하기
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-colors">
+            비밀번호 변경
           </button>
         </div>
       </form>
@@ -410,7 +402,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 모달 2: 가정 계정 로그인 및 신규 계정 생성 모달             -->
+  <!-- 모달 2: 로그인 및 세 이레 가정예배 시작 등록 모달          -->
   <!-- ========================================================= -->
   <div id="modal-account-login" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-slate-50 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border max-h-[92vh] overflow-y-auto space-y-4">
@@ -420,8 +412,8 @@
             <i data-lucide="user-check" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-cobalt-ink">가정예배 로그인 · 계정 등록</h3>
-            <p class="text-[11px] text-cobalt-muted">진행 중인 가정 로그인 또는 새로운 21일 여정 시작</p>
+            <h3 class="text-base font-bold text-cobalt-ink">가정예배 로그인 · 시작 등록</h3>
+            <p class="text-[11px] text-cobalt-muted">참여 중인 가족 로그인 또는 새로운 21일 여정 시작</p>
           </div>
         </div>
         <button onclick="closeModal('modal-account-login')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-200/70">
@@ -429,22 +421,20 @@
         </button>
       </div>
 
-      <!-- [위 블록] 참여 중인 가족 목록 (로그인) -->
+      <!-- [위 블록] 참여 중인 가족 목록 (삭제 버튼 없음) -->
       <div class="bg-white rounded-2xl p-4 border border-cobalt-border shadow-xs space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-cobalt-accent">
             <span class="w-5 h-5 rounded-full bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center text-[11px]">1</span>
             <span>참여 중인 가족 목록</span>
           </span>
-          <span class="text-[10.5px] font-medium text-cobalt-muted">완주 가정은 명예의 전당 등재</span>
+          <span class="text-[10.5px] font-medium text-cobalt-muted">비밀번호 4자리 로그인</span>
         </div>
         <p class="text-[11px] text-cobalt-muted">진행 중인 가정을 선택하신 후 4자리 비밀번호를 입력해 주세요.</p>
 
-        <div id="quick-account-list" class="space-y-2 max-h-40 overflow-y-auto pr-1">
-          <!-- 동적 생성 (미완주 진행 중 가정만 표시) -->
-        </div>
+        <div id="quick-account-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
 
-        <!-- 비밀번호 입력 폼 (가정 선택 시 노출) -->
+        <!-- 비밀번호 입력 폼 -->
         <form id="quick-pin-form" onsubmit="handleQuickPinSubmit(event)" class="hidden mt-2.5 p-3.5 rounded-xl bg-cobalt-accentLight/80 border border-cobalt-border space-y-2.5">
           <div class="flex items-center justify-between">
             <span id="quick-pin-target-label" class="text-xs font-bold text-cobalt-ink">🔒 비밀번호 입력</span>
@@ -456,7 +446,6 @@
               로그인
             </button>
           </div>
-          <p id="quick-pin-hint" class="text-[10.5px] text-cobalt-accent font-medium"></p>
         </form>
       </div>
 
@@ -470,37 +459,33 @@
           <span class="text-[10.5px] font-semibold text-cobalt-accent bg-cobalt-accentLight px-2 py-0.5 rounded-full">신규 참여</span>
         </div>
 
-        <!-- 신규 등록 시 프로필 사진 선택 (선택 사항) -->
-        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200/80">
-          <div id="new-acc-avatar-preview" class="w-11 h-11 rounded-full bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center shrink-0 overflow-hidden border border-cobalt-border">
+        <!-- 가정 프로필 사진 선택 -->
+        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="new-acc-avatar-preview" class="w-11 h-11 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden border border-cobalt-border">
             <i data-lucide="camera" class="w-4 h-4"></i>
           </div>
           <div class="min-w-0 flex-1">
-            <p class="text-[11px] font-bold text-cobalt-ink">가정 프로필 사진 <span class="font-normal text-cobalt-muted">(선택)</span></p>
+            <p class="text-[11px] font-bold text-cobalt-ink">가정 프로필 사진 (선택)</p>
             <div class="flex items-center gap-1.5 mt-1">
               <label for="new-acc-avatar-input" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-cobalt-accentLight text-cobalt-accent border border-cobalt-border text-[10.5px] font-bold transition-colors">
-                <i data-lucide="image-plus" class="w-3 h-3"></i>
                 <span>사진 선택</span>
               </label>
-              <button type="button" id="new-acc-avatar-reset" onclick="resetNewAccAvatar()" class="hidden px-2 py-1 rounded-lg bg-slate-200/70 hover:bg-rose-50 text-cobalt-muted hover:text-rose-600 text-[10.5px] font-semibold transition-colors">
+              <button type="button" id="new-acc-avatar-reset" onclick="resetNewFamilyAvatar()" class="hidden px-2 py-1 rounded-lg bg-slate-200/70 text-cobalt-muted hover:text-rose-600 text-[10.5px] font-semibold">
                 취소
               </button>
             </div>
-            <input type="file" id="new-acc-avatar-input" accept="image/*" onchange="handleNewAccAvatarChange(event)" class="hidden" />
+            <input type="file" id="new-acc-avatar-input" accept="image/*" onchange="handleNewFamilyAvatarChange(event)" class="hidden" />
           </div>
         </div>
 
-        <div class="space-y-2">
-          <div>
-            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족구성원 이름(이름만 모두 적어주세요)</label>
-            <input type="text" id="new-acc-rep" required placeholder="예 : 정주의정주원" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
-          </div>
-          <div>
-            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족 이름</label>
-            <input type="text" id="new-acc-family" required placeholder="예: 최은혜 가정" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
-          </div>
+        <div>
+          <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족구성원 이름(이름만 모두 적어주세요)</label>
+          <input type="text" id="new-acc-rep" required placeholder="예 : 정주의정주원" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
         </div>
-
+        <div>
+          <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족 이름</label>
+          <input type="text" id="new-acc-family" required placeholder="예: 은혜가득 가정" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+        </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">시작일</label>
@@ -536,17 +521,12 @@
         </button>
       </div>
 
-      <form onsubmit="handleUploadPost(event)" class="space-y-3.5">
-        <!-- 하루 이상 빠졌을 때 오늘을 새로운 1일차(첫 날)로 자동 시작 안내 -->
-        <div id="upload-restart-notice" class="hidden bg-rose-50 border border-rose-200 rounded-xl p-3 text-xs text-rose-800 leading-relaxed">
-          <p class="font-bold text-rose-700 flex items-center gap-1.5 mb-0.5">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5 shrink-0"></i>
-            <span>오늘이 새로운 1일차(첫 날)로 설정됩니다</span>
-          </p>
-          <p id="upload-restart-notice-desc" class="text-[11px]">하루 이상 빠진 날이 있어 저장 시 이전 기록이 초기화되고, 오늘 날짜부터 21일 여정이 새로 시작됩니다.</p>
-        </div>
+      <!-- 하루 이상 빠져서 오늘이 1일차로 자동 재시작될 때 안내 배너 -->
+      <div id="upload-restart-notice" class="hidden mb-3 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-800 leading-relaxed">
+        <strong>새로운 1일차 시작 안내:</strong> 중간에 빠진 날이 있어 <strong>오늘 날짜가 새로운 1일차</strong>로 자동 설정되었습니다. 저장하면 이전 기록이 초기화되고 오늘부터 21일 여정이 새로 시작됩니다.
+      </div>
 
-        <!-- 관리자 모드일 때 대상 가족 선택 -->
+      <form onsubmit="handleUploadPost(event)" class="space-y-3.5">
         <div id="upload-admin-family-wrapper" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-3">
           <label class="block text-xs font-bold text-amber-900 mb-1">대상 가정 선택 (관리자 권한)</label>
           <select id="upload-admin-family-select" onchange="handleAdminTargetFamilyChange()" class="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-amber-300 bg-white focus:outline-none"></select>
@@ -567,7 +547,6 @@
           </div>
         </div>
 
-        <!-- 사진 업로드 박스 -->
         <div>
           <label class="block text-xs font-semibold text-cobalt-ink mb-1">가정예배 인증 사진</label>
           <label for="upload-photo-file" class="block cursor-pointer rounded-2xl border-2 border-dashed border-cobalt-border hover:border-cobalt-accent bg-cobalt-accentLight/40 overflow-hidden transition-colors">
@@ -583,7 +562,6 @@
           <input type="file" id="upload-photo-file" accept="image/*" onchange="handleImageFileChange(event)" class="hidden" />
         </div>
 
-        <!-- 은혜 나눔 기록 -->
         <div>
           <label class="block text-xs font-semibold text-cobalt-ink mb-1">오늘의 말씀 & 은혜 나눔</label>
           <textarea id="upload-note-input" rows="3" required placeholder="오늘 함께 나눈 성경 말씀과 기도제목, 감사한 점을 적어주세요." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent resize-none leading-relaxed"></textarea>
@@ -611,7 +589,7 @@
       <div class="p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 min-w-0">
-            <div id="detail-post-avatar" class="shrink-0"></div>
+            <div id="detail-post-avatar" class="w-8 h-8 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden"></div>
             <h4 id="detail-post-family" class="text-base font-bold text-cobalt-ink truncate"></h4>
           </div>
           <span id="detail-post-date" class="text-xs text-cobalt-muted shrink-0"></span>
@@ -648,10 +626,9 @@
         </div>
       </div>
       <form onsubmit="confirmDeletePost(event)" class="space-y-3">
-        <!-- 관리자 모드일 때만 표시되는 비밀번호 재확인 입력칸 -->
-        <div id="delete-post-admin-pw-wrap" class="hidden bg-rose-50/70 border border-rose-200 rounded-xl p-3 space-y-1.5">
-          <label for="delete-post-admin-pw" class="block text-[11px] font-bold text-rose-700">관리자 비밀번호 재확인</label>
-          <input type="password" id="delete-post-admin-pw" placeholder="삭제를 위해 관리자 비밀번호 입력" class="w-full px-3 py-2 text-xs rounded-xl border border-rose-200 bg-white focus:outline-none focus:border-rose-500" />
+        <div id="delete-post-admin-pw-box" class="hidden">
+          <label class="block text-xs font-semibold text-rose-700 mb-1">관리자 비밀번호 재확인</label>
+          <input type="password" id="delete-post-admin-pw" placeholder="관리자 비밀번호 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-rose-200 bg-rose-50/40 focus:outline-none focus:border-rose-500" />
         </div>
         <div class="flex gap-2 pt-1">
           <button type="button" onclick="closeModal('modal-delete-post-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
@@ -687,7 +664,7 @@
 
           <div class="py-2">
             <p class="text-xs text-cobalt-muted mb-1">수여 가정</p>
-            <p id="cert-family-name" class="font-serif text-2xl sm:text-3xl font-bold text-cobalt-ink underline decoration-cobalt-accent/40 underline-offset-8"></p>
+            <p id="cert-family-name" class="font-serif text-2xl sm:text-3xl font-bold text-cobalt-ink underline decoration-cobalt-accent/40 underline-offset-8">가정</p>
           </div>
 
           <p class="font-serif text-xs sm:text-sm text-cobalt-ink/90 leading-relaxed max-w-md mx-auto">
@@ -697,12 +674,12 @@
           </p>
 
           <div class="bg-cobalt-accentLight/80 border border-cobalt-border rounded-xl py-3 px-4 max-w-sm mx-auto space-y-1">
-            <p id="cert-period" class="text-xs font-semibold text-cobalt-ink"></p>
+            <p id="cert-period" class="text-xs font-semibold text-cobalt-ink">2027.01.01 ~ 2027.01.21 (21일 완주)</p>
             <p class="text-xs font-bold text-cobalt-accent">인증 완료 일수: 21일 / 21일 (100% 완주)</p>
           </div>
 
           <div class="pt-3 flex items-center justify-between text-xs sm:text-sm font-serif font-bold text-cobalt-ink border-t border-cobalt-border/70">
-            <span id="cert-issue-date"></span>
+            <span id="cert-issue-date">2027년 1월 21일</span>
             <span class="text-cobalt-deep">꿈꾸는교회 세 이레 가정예배 위원회</span>
           </div>
         </div>
@@ -754,7 +731,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 모달 7: 관리자 인증 모달 (미업로드 사진 대리 등록용)      -->
+  <!-- 모달 7: 관리자 인증 모달                                  -->
   <!-- ========================================================= -->
   <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-amber-200 space-y-4">
@@ -765,7 +742,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold text-cobalt-ink">관리자 모드 인증</h3>
-            <p class="text-[11px] text-cobalt-muted">교역자·담당자 전용 대리 사진 등록 기능</p>
+            <p class="text-[11px] text-cobalt-muted">교역자·담당자 전용 관리 기능</p>
           </div>
         </div>
         <button onclick="closeModal('modal-admin-login')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
@@ -821,32 +798,30 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- 모달 9: [관리자] 전체 데이터 완전 삭제 (가정·사진 초기화) -->
+  <!-- 모달 9: [관리자] 전체 데이터 완전 삭제 확인 모달          -->
   <!-- ========================================================= -->
-  <div id="modal-admin-reset-example" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="modal-wipe-all-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
-      <div class="flex items-start gap-2.5 text-rose-600">
-        <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-0.5">
-          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+      <div class="flex items-center gap-2.5 text-rose-600">
+        <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-octagon" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="text-base font-bold text-cobalt-ink">모든 데이터를 완전히 삭제할까요?</h3>
-          <p class="text-xs text-cobalt-muted mt-1 leading-relaxed">
-            현재 저장된 모든 참여 가정과 예배 사진 피드를 <strong>하나도 남기지 않고 모두 삭제</strong>합니다.
-          </p>
+          <h3 class="text-base font-bold text-cobalt-ink">모든 데이터를 삭제할까요?</h3>
+          <p class="text-xs text-cobalt-muted mt-0.5">등록된 모든 가정과 예배 사진 피드가 영구 삭제됩니다.</p>
         </div>
       </div>
-      <form onsubmit="confirmResetAllDataEmpty(event)" class="space-y-3">
-        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3 space-y-1.5">
-          <label for="reset-all-admin-pw" class="block text-[11px] font-bold text-rose-700">관리자 비밀번호 재확인</label>
-          <input type="password" id="reset-all-admin-pw" required placeholder="삭제를 위해 관리자 비밀번호 입력" class="w-full px-3 py-2 text-xs rounded-xl border border-rose-200 bg-white focus:outline-none focus:border-rose-500" />
+      <form onsubmit="confirmWipeAllData(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-rose-700 mb-1">관리자 비밀번호 재확인</label>
+          <input type="password" id="wipe-all-admin-pw" required placeholder="관리자 비밀번호 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-rose-200 bg-rose-50/40 focus:outline-none focus:border-rose-500" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-admin-reset-example')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-wipe-all-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
           <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
-            전체 데이터 삭제
+            전체 삭제하기
           </button>
         </div>
       </form>
@@ -858,21 +833,19 @@
   <!-- ========================================================= -->
   <div id="modal-delete-family-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
-      <div class="flex items-start gap-2.5 text-rose-600">
-        <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-0.5">
-          <i data-lucide="trash-2" class="w-5 h-5"></i>
+      <div class="flex items-center gap-2.5 text-rose-600">
+        <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
+          <i data-lucide="user-x" class="w-5 h-5"></i>
         </div>
         <div>
-          <h3 class="text-base font-bold text-cobalt-ink">등록 가정을 삭제할까요?</h3>
-          <p id="delete-family-confirm-desc" class="text-xs text-cobalt-muted mt-1 leading-relaxed">
-            선택한 가정과 해당 가정의 모든 예배 인증 기록이 함께 삭제됩니다.
-          </p>
+          <h3 class="text-base font-bold text-cobalt-ink">등록된 가정을 삭제할까요?</h3>
+          <p id="delete-family-confirm-desc" class="text-xs text-cobalt-muted mt-0.5">해당 가정과 예배 인증 기록이 모두 삭제됩니다.</p>
         </div>
       </div>
       <form onsubmit="confirmDeleteFamily(event)" class="space-y-3">
-        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3 space-y-1.5">
-          <label for="delete-family-admin-pw" class="block text-[11px] font-bold text-rose-700">관리자 비밀번호 재확인</label>
-          <input type="password" id="delete-family-admin-pw" required placeholder="삭제를 위해 관리자 비밀번호 입력" class="w-full px-3 py-2 text-xs rounded-xl border border-rose-200 bg-white focus:outline-none focus:border-rose-500" />
+        <div>
+          <label class="block text-xs font-semibold text-rose-700 mb-1">관리자 비밀번호 재확인</label>
+          <input type="password" id="delete-family-admin-pw" required placeholder="관리자 비밀번호 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-rose-200 bg-rose-50/40 focus:outline-none focus:border-rose-500" />
         </div>
         <div class="flex gap-2 pt-1">
           <button type="button" onclick="closeModal('modal-delete-family-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
@@ -886,7 +859,64 @@
     </div>
   </div>
 
-  <!-- 토스트 메시지 박스 (alert 대신 사용) -->
+  <!-- ========================================================= -->
+  <!-- 모달 11: [관리자] 타이틀 로고 이미지 설정 모달             -->
+  <!-- ========================================================= -->
+  <div id="modal-logo-edit" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center">
+            <i data-lucide="image" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-cobalt-ink">타이틀 로고 이미지 설정</h3>
+            <p class="text-[11px] text-cobalt-muted">상단 타이틀 좌측에 표시될 교회 로고</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-logo-edit')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleSaveLogo(event)" class="space-y-4">
+        <div class="p-3.5 rounded-xl bg-cobalt-bg border border-cobalt-border">
+          <p class="text-[10.5px] font-semibold text-cobalt-muted mb-2">상단 타이틀 적용 미리보기</p>
+          <div class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-100 shadow-2xs">
+            <div id="logo-edit-preview-box" class="w-10 h-10 rounded-xl bg-cobalt-accent text-white flex items-center justify-center shrink-0 overflow-hidden">
+              <i data-lucide="flame" class="w-5 h-5"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-cobalt-ink truncate">꿈꾸는교회 세 이레 가정예배</p>
+              <p class="text-[10px] text-cobalt-muted truncate">2027 "온전케 하시는 이의 예수를 바라보자" (히 12:2)</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <label for="logo-edit-file-input" class="cursor-pointer w-full py-3 px-4 rounded-xl border-2 border-dashed border-cobalt-border hover:border-cobalt-accent bg-cobalt-accentLight/40 flex items-center justify-center gap-2 text-xs font-bold text-cobalt-accent transition-colors">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span>로고 이미지 파일 선택 (PNG · JPG · SVG)</span>
+          </label>
+          <input type="file" id="logo-edit-file-input" accept="image/*" onchange="handleLogoFileChange(event)" class="hidden" />
+          <p class="text-[11px] text-cobalt-muted leading-relaxed">
+            투명 배경 PNG 로고를 권장합니다. 저장하면 모든 성도님 화면의 타이틀에 즉시 반영됩니다.
+          </p>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="resetTempLogo()" class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition-colors">
+            기본 아이콘
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
+            로고 저장하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 박스 -->
   <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
     <div class="bg-cobalt-deep text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
       <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-300 shrink-0"></i>
@@ -896,7 +926,7 @@
 
   <script>
     // =========================================================
-    // 1. 유틸리티 & 기본 말씀 카드 SVG 생성기 (코발트 블루 톤)
+    // 1. 유틸리티 & 기본 말씀 카드 SVG 생성기
     // =========================================================
     function refreshIcons() {
       try {
@@ -946,6 +976,10 @@
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
       const d = String(dateObj.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    function getTodayYMD() {
+      return formatDateYMD(new Date());
     }
 
     function formatTimeHM(dateObj) {
@@ -1001,21 +1035,75 @@
       return `${m}/${d}`;
     }
 
-    // 공식 참여 및 인증 기한 상수 (오늘 날짜 기준 자동 인증 지원 ~ 2027년 12월 31일)
-    const SEASON_START_STR = '2026-01-01';
-    const SEASON_END_STR = '2027-12-31';
-    const MAX_START_DATE_STR = '2027-12-11';
-
-    // 실제 오늘 날짜 (YYYY-MM-DD) 반환
-    function getTodayYMD() {
-      return formatDateYMD(new Date());
+    // 아바타 정사각형 크롭 & 압축 유틸리티 (200x200)
+    function compressAvatarImage(file, onDone) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const size = 200;
+          const minSide = Math.min(img.width, img.height);
+          const sx = (img.width - minSide) / 2;
+          const sy = (img.height - minSide) / 2;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+          onDone(canvas.toDataURL('image/jpeg', 0.8));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
     }
 
-    // 가족별 21일 연속 인증(Streak) 상태 검증
-    function getFamilyStreakStatus(family) {
-      const todayStr = getTodayYMD();
+    // 교회 로고 이미지 최적화 유틸리티 (투명 배경 PNG 유지, 최대 240px)
+    function compressLogoImage(file, onDone) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const maxDim = 240;
+          let width = img.width;
+          let height = img.height;
+          if (width > maxDim || height > maxDim) {
+            if (width >= height) {
+              height = Math.round((height * maxDim) / width);
+              width = maxDim;
+            } else {
+              width = Math.round((width * maxDim) / height);
+              height = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.clearRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+          onDone(canvas.toDataURL('image/png'));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
 
+    const SEASON_START_STR = '2026-01-01';
+    const SEASON_END_STR = '2027-12-31';
+
+    function getDefaultStartDateStr() {
+      const today = getTodayYMD();
+      if (today < SEASON_START_STR) return SEASON_START_STR;
+      if (today > '2027-12-11') return '2027-12-11';
+      return today;
+    }
+
+    // 가족별 21일 연속 인증(Streak) 상태 검증 (오늘 이후 시작일은 경고 없음)
+    function getFamilyStreakStatus(family) {
       if (!family) {
+        const today = getTodayYMD();
         return {
           isCompleted: false,
           isBroken: false,
@@ -1023,11 +1111,12 @@
           consecutiveCount: 0,
           expectedDayToday: 1,
           nextRequiredDay: 1,
-          startDate: todayStr,
-          plannedEndDate: addDaysToYMD(todayStr, 20)
+          startDate: today,
+          plannedEndDate: addDaysToYMD(today, 20)
         };
       }
 
+      const todayStr = getTodayYMD();
       const completedSet = getCompletedDaysSet(family.id);
       const completedCount = completedSet.size;
       const startDate = family.startDate || todayStr;
@@ -1047,7 +1136,7 @@
         };
       }
 
-      // 시작일이 오늘이거나 오늘 이후(미래)인 경우 누락 경고가 뜨지 않음
+      // 시작일이 오늘이거나 오늘 이후(미래)면 누락 없음
       const mustCompletedUpTo = daysSinceStart <= 0 ? 0 : Math.min(21, daysSinceStart);
       const missedDays = [];
       for (let d = 1; d <= mustCompletedUpTo; d++) {
@@ -1078,14 +1167,13 @@
     }
 
     // =========================================================
-    // 2. 초기 데이터 생성 (모든 예시 데이터 없이 100% 빈 상태로 시작)
+    // 2. 초기 상태 (예시 데이터 없이 100% 빈 상태)
     // =========================================================
     const DEFAULT_NOTICE = {
       title: '2027 꿈꾸는교회 세 이레 가정예배 참여 안내',
       items: [
-        '운영 기한: 2027년 1월 1일 ~ 12월 31일 중 원하는 날부터 21일 연속 참여',
-        '참여 방법: 가족구성원 이름과 4자리 비밀번호로 가정 계정 등록 → 매일 가정예배 사진과 은혜 나눔 업로드',
-        '연속 완주: 하루라도 빠지면 1일차부터 다시 시작하며, 21일 완주 시 명예의 전당 등재 및 수료증 발급!',
+        '참여 방법: 가족구성원 이름과 4자리 비밀번호로 가정 등록 → 매일 가정예배 사진과 은혜 나눔 업로드',
+        '연속 완주: 하루라도 빠지면 오늘이 새로운 1일차가 되며, 21일 연속 완주 시 명예의 전당 등재 및 수료증 발급!',
         '시상 안내: 2027년 12월 25일 성탄감사예배 때 시상합니다.'
       ],
       updatedAt: '2027.01.01'
@@ -1097,7 +1185,8 @@
         currentFamilyId: '',
         loggedInAccount: null,
         posts: [],
-        notice: { ...DEFAULT_NOTICE }
+        notice: { ...DEFAULT_NOTICE },
+        churchLogo: ''
       };
     }
 
@@ -1106,48 +1195,85 @@
     let tempUploadedImage = '';
     let tempEditFamilyAvatar = '';
     let tempNewFamilyAvatar = '';
+    let tempChurchLogo = '';
     let pendingDeletePostId = null;
     let pendingDeleteFamilyId = null;
     let isAdminMode = false;
-    const ADMIN_PASSCODE = '231008';
+    let isAdminInitialSetup = false;
+    let cachedAdminPwHash = null;
     let selectedQuickFamilyId = null;
     let isUploadAutoRestart = false;
 
-    // 가정 프로필 사진 정사각형 압축 유틸리티 (200x200 JPEG)
-    function compressAvatarImage(file, onDone) {
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const img = new Image();
-        img.onload = function() {
-          const size = 200;
-          const minSide = Math.min(img.width, img.height);
-          const sx = Math.round((img.width - minSide) / 2);
-          const sy = Math.round((img.height - minSide) / 2);
-          const canvas = document.createElement('canvas');
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-          const dataUrl = canvas.toDataURL('image/jpeg', 0.8);
-          onDone(dataUrl);
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+    // 비밀번호 단방향 암호화 (SHA-256 해시) — 코드에 평문 비밀번호가 남지 않도록 처리
+    async function hashSecret(plainText) {
+      const salted = `dc-familyworship-2027::${String(plainText || '')}`;
+      if (window.crypto && window.crypto.subtle) {
+        const encoded = new TextEncoder().encode(salted);
+        const hashBuffer = await window.crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(hashBuffer))
+          .map(b => b.toString(16).padStart(2, '0'))
+          .join('');
+      }
+      // 비보안 환경(HTTP 로컬 등) 폴백 해시
+      let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+      for (let i = 0; i < salted.length; i++) {
+        const ch = salted.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
     }
 
-    // 가정 프로필 아바타 HTML 생성 (사진이 있으면 사진, 없으면 첫 글자 원형)
-    function renderFamilyAvatarHtml(family, fallbackName = '가', sizeClass = 'w-9 h-9', textClass = 'text-xs', fallbackBgClass = 'bg-cobalt-accentLight text-cobalt-accent') {
-      const name = family?.name || fallbackName || '가';
-      const initial = name.slice(0, 1);
-      if (family && family.avatar) {
-        return `<img src="${family.avatar}" alt="${name} 프로필" class="${sizeClass} rounded-full object-cover border border-cobalt-border shrink-0 bg-white" />`;
+    // Firebase에서 관리자 비밀번호 해시 조회
+    async function fetchAdminPasswordHash() {
+      if (fbUser && fbDb && window.__firebaseModules?.getDoc) {
+        try {
+          const { getDoc } = window.__firebaseModules;
+          const snap = await getDoc(getPublicDocRef('settings', 'security'));
+          if (snap.exists() && snap.data()?.adminPasswordHash) {
+            cachedAdminPwHash = snap.data().adminPasswordHash;
+            return cachedAdminPwHash;
+          }
+          cachedAdminPwHash = null;
+          return null;
+        } catch (err) {
+          console.warn('관리자 보안 설정 조회 오류:', err);
+        }
       }
-      return `<div class="${sizeClass} rounded-full ${fallbackBgClass} font-bold ${textClass} flex items-center justify-center shrink-0">${initial}</div>`;
+      try {
+        cachedAdminPwHash = localStorage.getItem('dc_fw_admin_hash') || null;
+      } catch (_) {}
+      return cachedAdminPwHash;
     }
+
+    // Firebase에 관리자 비밀번호 해시 저장
+    async function saveAdminPasswordHash(hashStr) {
+      cachedAdminPwHash = hashStr;
+      try {
+        localStorage.setItem('dc_fw_admin_hash', hashStr);
+      } catch (_) {}
+
+      if (fbUser && fbDb && window.__firebaseModules?.setDoc) {
+        const { setDoc } = window.__firebaseModules;
+        await setDoc(getPublicDocRef('settings', 'security'), {
+          adminPasswordHash: hashStr,
+          updatedAt: new Date().toISOString()
+        }, { merge: true });
+      }
+    }
+
+    // 입력한 관리자 비밀번호와 Firebase 저장 해시 비교 검증
+    async function verifyAdminPassword(plainPw) {
+      const storedHash = cachedAdminPwHash || await fetchAdminPasswordHash();
+      if (!storedHash) return false;
+      const enteredHash = await hashSecret(plainPw);
+      return enteredHash === storedHash;
+    }
+
     // =========================================================
-    // 3. Firebase Firestore 설정 및 실시간 동기화 (dc-familyworship)
+    // 3. Firebase Firestore 설정 및 실시간 동기화
     // =========================================================
     let fbApp = null;
     let fbAnalytics = null;
@@ -1195,7 +1321,7 @@
           updatedAt: new Date().toISOString()
         }, { merge: true });
       } catch (err) {
-        console.warn('사용자 세션 클라우드 저장 생략(로컬 유지):', err);
+        console.warn('세션 저장 생략:', err);
       }
     }
 
@@ -1207,12 +1333,12 @@
           id: family.id,
           name: family.name,
           startDate: family.startDate,
-          pin: family.pin || '0000',
-          representative: family.representative || family.name.replace(' 가정', ''),
+          pinHash: family.pinHash || '',
+          representative: family.representative || '',
           avatar: family.avatar || ''
         }, { merge: true });
       } catch (err) {
-        console.warn('가족 데이터 클라우드 저장 오류:', err);
+        console.warn('가족 데이터 저장 오류:', err);
       }
     }
 
@@ -1224,6 +1350,7 @@
           id: post.id,
           familyId: post.familyId,
           familyName: post.familyName,
+          familyAvatar: post.familyAvatar || '',
           day: Number(post.day),
           date: post.date,
           time: post.time || '',
@@ -1234,12 +1361,11 @@
           comments: Array.isArray(post.comments) ? post.comments : []
         }, { merge: true });
       } catch (err) {
-        console.warn('인증 게시물 클라우드 저장 오류:', err);
+        console.warn('게시물 저장 오류:', err);
       }
     }
 
     async function initFirebaseSync() {
-      // 먼저 로컬 빈 상태로 즉시 화면 표시
       renderAll();
 
       try {
@@ -1256,7 +1382,7 @@
         try {
           fbAnalytics = getAnalytics(fbApp);
         } catch (analyticsErr) {
-          console.warn('Firebase Analytics 초기화 생략:', analyticsErr);
+          console.warn('Analytics 생략:', analyticsErr);
         }
         fbAuth = getAuth(fbApp);
         fbDb = getFirestore(fbApp);
@@ -1280,6 +1406,23 @@
           }
         }, (err) => console.warn('공지사항 구독 대기:', err));
 
+        onSnapshot(getPublicDocRef('settings', 'branding'), (docSnap) => {
+          if (docSnap.exists()) {
+            const data = docSnap.data();
+            appState.churchLogo = data?.logoDataUrl || '';
+            renderHeaderLogo();
+            refreshIcons();
+          }
+        }, (err) => console.warn('로고 구독 대기:', err));
+
+        onSnapshot(getPublicDocRef('settings', 'security'), (docSnap) => {
+          if (docSnap.exists() && docSnap.data()?.adminPasswordHash) {
+            cachedAdminPwHash = docSnap.data().adminPasswordHash;
+          } else {
+            cachedAdminPwHash = null;
+          }
+        }, (err) => console.warn('보안 설정 구독 대기:', err));
+
         const sessionRef = getUserSessionDocRef();
         if (sessionRef) {
           onSnapshot(sessionRef, (docSnap) => {
@@ -1297,10 +1440,11 @@
           snapshot.forEach(docItem => list.push(docItem.data()));
           list.sort((a, b) => (a.startDate || '').localeCompare(b.startDate || '') || (a.name || '').localeCompare(b.name || ''));
           appState.families = list;
-          if (list.length === 0) {
-            appState.currentFamilyId = '';
+          if (appState.loggedInAccount && !list.some(f => f.id === appState.loggedInAccount.familyId)) {
             appState.loggedInAccount = null;
-          } else if (!list.some(f => f.id === appState.currentFamilyId)) {
+            appState.currentFamilyId = '';
+            if (currentTab === 'my') currentTab = 'all';
+          } else if (list.length > 0 && !list.some(f => f.id === appState.currentFamilyId)) {
             appState.currentFamilyId = list[0].id;
           }
           renderAll();
@@ -1323,21 +1467,34 @@
           list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '') || Number(b.day) - Number(a.day));
           appState.posts = list;
           renderAll();
-        }, (err) => console.warn('인증 피드 구독 대기:', err));
-
+        }, (err) => console.warn('피드 구독 대기:', err));
       } catch (err) {
-        console.warn('Firebase 연결 대기(로컬 미리보기 모드로 동작):', err);
+        console.warn('로컬 미리보기 모드로 동작:', err);
       }
     }
 
     // =========================================================
-    // 4. 데이터 조회 및 화면 렌더링 함수
+    // 4. 데이터 조회 및 렌더링
     // =========================================================
     function getCurrentFamily() {
-      if (!appState.families || appState.families.length === 0) {
-        return null;
+      if (!appState.families || appState.families.length === 0) return null;
+      if (appState.loggedInAccount) {
+        const loggedFam = appState.families.find(f => f.id === appState.loggedInAccount.familyId);
+        if (loggedFam) return loggedFam;
       }
       return appState.families.find(f => f.id === appState.currentFamilyId) || appState.families[0];
+    }
+
+    function getFamilyAvatar(familyId, fallbackAvatar = '') {
+      const fam = appState.families.find(f => f.id === familyId);
+      return fam?.avatar || fallbackAvatar || '';
+    }
+
+    function renderAvatarContentHtml(avatarUrl, nameStr) {
+      if (avatarUrl) {
+        return `<img src="${avatarUrl}" alt="${nameStr} 프로필" class="w-full h-full object-cover" />`;
+      }
+      return `${(nameStr || '가').slice(0, 1)}`;
     }
 
     function getPostsByFamily(familyId) {
@@ -1346,8 +1503,7 @@
     }
 
     function getCompletedDaysSet(familyId) {
-      const posts = getPostsByFamily(familyId);
-      return new Set(posts.map(p => Number(p.day)));
+      return new Set(getPostsByFamily(familyId).map(p => Number(p.day)));
     }
 
     function getCompletedFamilies() {
@@ -1360,11 +1516,8 @@
       return Boolean(appState.loggedInAccount && appState.loggedInAccount.familyId === post.familyId);
     }
 
-    function findPostById(postId) {
-      return appState.posts.find(p => p.id === postId) || null;
-    }
-
     function renderAll() {
+      renderHeaderLogo();
       renderHeaderAuthArea();
       renderNavTabs();
       renderHallBadge();
@@ -1376,51 +1529,138 @@
       refreshIcons();
     }
 
-    // 로그인 여부에 따라 상단 탭(3개 <-> 4개) 및 현재 뷰 동기화
+    function renderHeaderLogo() {
+      const box = document.getElementById('header-logo-box');
+      if (!box) return;
+
+      box.classList.toggle('cursor-pointer', isAdminMode);
+      box.classList.toggle('ring-2', isAdminMode);
+      box.classList.toggle('ring-amber-400', isAdminMode);
+      box.title = isAdminMode ? '클릭하여 타이틀 로고 이미지 변경' : '꿈꾸는교회 세 이레 가정예배';
+
+      const adminEditBadge = isAdminMode
+        ? '<span class="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-tl-md bg-amber-500 text-white flex items-center justify-center shadow-xs"><i data-lucide="pencil" class="w-2 h-2"></i></span>'
+        : '';
+
+      const applyFallbackIcon = () => {
+        box.classList.remove('bg-white', 'border', 'border-cobalt-border', 'p-1');
+        box.classList.add('bg-cobalt-accent', 'text-white');
+        box.innerHTML = `<i data-lucide="flame" class="w-5 h-5"></i>${adminEditBadge}`;
+        refreshIcons();
+      };
+
+      if (appState.churchLogo) {
+        box.classList.remove('bg-cobalt-accent', 'text-white');
+        box.classList.add('bg-white', 'border', 'border-cobalt-border', 'p-1');
+        box.innerHTML = `<img src="${appState.churchLogo}" alt="꿈꾸는교회 로고" class="w-full h-full object-contain" />${adminEditBadge}`;
+      } else {
+        box.classList.remove('bg-cobalt-accent', 'text-white');
+        box.classList.add('bg-white', 'border', 'border-cobalt-border', 'p-1');
+        box.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = './logo.png';
+        img.alt = '꿈꾸는교회 로고';
+        img.className = 'w-full h-full object-contain';
+        img.onerror = applyFallbackIcon;
+        box.appendChild(img);
+        if (adminEditBadge) {
+          box.insertAdjacentHTML('beforeend', adminEditBadge);
+        }
+      }
+    }
+
+    function handleHeaderLogoClick() {
+      if (isAdminMode) {
+        openLogoEditModal();
+      }
+    }
+
     function renderNavTabs() {
-      const isLoggedIn = Boolean(appState.loggedInAccount);
-      const mainNav = document.getElementById('main-nav');
-      const tabAll = document.getElementById('tab-all');
+      const navBar = document.getElementById('main-nav-bar');
       const tabMy = document.getElementById('tab-my');
+      const isLoggedIn = Boolean(appState.loggedInAccount);
+
+      if (isLoggedIn) {
+        navBar.classList.remove('grid-cols-3');
+        navBar.classList.add('grid-cols-4');
+        tabMy.classList.remove('hidden');
+      } else {
+        navBar.classList.remove('grid-cols-4');
+        navBar.classList.add('grid-cols-3');
+        tabMy.classList.add('hidden');
+        if (currentTab === 'my') {
+          currentTab = 'all';
+        }
+      }
+
+      const tabAll = document.getElementById('tab-all');
       const tabHall = document.getElementById('tab-hall');
       const tabGuide = document.getElementById('tab-guide');
       const viewAll = document.getElementById('view-all-feed');
       const viewMy = document.getElementById('view-my-family');
       const viewHall = document.getElementById('view-hall-of-fame');
       const viewGuide = document.getElementById('view-worship-guide');
-      const floatingUploadBar = document.getElementById('floating-upload-bar');
+      const floatingBar = document.getElementById('floating-upload-bar');
 
-      if (!isLoggedIn && currentTab === 'my') {
-        currentTab = 'all';
+      const activeCls = 'py-2.5 px-1 text-[11.5px] sm:text-sm font-semibold border-b-2 border-cobalt-accent text-cobalt-accent flex items-center justify-center gap-1 transition-colors whitespace-nowrap';
+      const inactiveCls = 'py-2.5 px-1 text-[11.5px] sm:text-sm font-medium border-b-2 border-transparent text-cobalt-muted hover:text-cobalt-ink flex items-center justify-center gap-1 transition-colors whitespace-nowrap';
+
+      tabAll.className = currentTab === 'all' ? activeCls : inactiveCls;
+      tabMy.className = `${isLoggedIn ? '' : 'hidden '}${currentTab === 'my' ? activeCls : inactiveCls}`;
+      tabHall.className = currentTab === 'hall' ? activeCls : inactiveCls;
+      tabGuide.className = currentTab === 'guide' ? activeCls : inactiveCls;
+
+      viewAll.classList.toggle('hidden', currentTab !== 'all');
+      viewMy.classList.toggle('hidden', currentTab !== 'my');
+      viewHall.classList.toggle('hidden', currentTab !== 'hall');
+      viewGuide.classList.toggle('hidden', currentTab !== 'guide');
+      floatingBar.classList.toggle('hidden', !(currentTab === 'my' && isLoggedIn));
+    }
+
+    function renderHeaderAuthArea() {
+      const container = document.getElementById('header-auth-area');
+      const family = getCurrentFamily();
+
+      const adminBtnHtml = isAdminMode
+        ? `<button onclick="toggleAdminMode()" title="관리자 모드 종료" class="flex items-center gap-1 bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 rounded-full text-[11px] font-extrabold shadow-xs transition-colors">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+            <span>관리자</span>
+          </button>`
+        : `<button onclick="openAdminLoginModal()" title="관리자 모드" class="flex items-center justify-center w-8 h-8 rounded-full border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-cobalt-muted hover:text-amber-700 transition-colors">
+            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+          </button>`;
+
+      if (!appState.loggedInAccount || !family) {
+        container.innerHTML = `
+          ${adminBtnHtml}
+          <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-3.5 py-2 rounded-full text-xs font-bold shadow-sm transition-colors">
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span>로그인</span>
+          </button>
+        `;
+      } else {
+        const avatarHtml = family.avatar
+          ? `<img src="${family.avatar}" alt="${family.name}" class="w-5 h-5 rounded-full object-cover shrink-0 border border-white" />`
+          : `<i data-lucide="home" class="w-3.5 h-3.5 shrink-0"></i>`;
+        container.innerHTML = `
+          ${adminBtnHtml}
+          <button onclick="openFamilyModal(false)" class="flex items-center gap-1.5 bg-cobalt-accentLight hover:bg-blue-100 border border-cobalt-border px-2.5 py-1.5 rounded-full text-xs font-bold text-cobalt-accent transition-colors">
+            ${avatarHtml}
+            <span class="max-w-[96px] sm:max-w-[140px] truncate">${family.name}</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 opacity-75"></i>
+          </button>
+        `;
       }
+    }
 
-      if (mainNav) {
-        mainNav.classList.toggle('grid-cols-4', isLoggedIn);
-        mainNav.classList.toggle('grid-cols-3', !isLoggedIn);
-      }
-
-      const activeClass = 'py-2.5 px-1 text-[11.5px] sm:text-sm font-semibold border-b-2 border-cobalt-accent text-cobalt-accent flex items-center justify-center gap-1 transition-colors whitespace-nowrap';
-      const inactiveClass = 'py-2.5 px-1 text-[11.5px] sm:text-sm font-medium border-b-2 border-transparent text-cobalt-muted hover:text-cobalt-ink flex items-center justify-center gap-1 transition-colors whitespace-nowrap';
-
-      if (tabAll) tabAll.className = currentTab === 'all' ? activeClass : inactiveClass;
-      if (tabMy) {
-        tabMy.className = currentTab === 'my' ? activeClass : inactiveClass;
-        tabMy.classList.toggle('hidden', !isLoggedIn);
-      }
-      if (tabHall) tabHall.className = currentTab === 'hall' ? activeClass : inactiveClass;
-      if (tabGuide) tabGuide.className = currentTab === 'guide' ? activeClass : inactiveClass;
-
-      if (viewAll) viewAll.classList.toggle('hidden', currentTab !== 'all');
-      if (viewMy) viewMy.classList.toggle('hidden', currentTab !== 'my');
-      if (viewHall) viewHall.classList.toggle('hidden', currentTab !== 'hall');
-      if (viewGuide) viewGuide.classList.toggle('hidden', currentTab !== 'guide');
-      if (floatingUploadBar) floatingUploadBar.classList.toggle('hidden', !(currentTab === 'my' && isLoggedIn));
+    function renderHallBadge() {
+      const badge = document.getElementById('hall-count-badge');
+      if (badge) badge.textContent = getCompletedFamilies().length;
     }
 
     function renderNoticeBoard() {
       const noticeSec = document.getElementById('notice-board-section');
       if (!noticeSec) return;
-
       if (currentTab !== 'all') {
         noticeSec.classList.add('hidden');
         return;
@@ -1446,17 +1686,23 @@
           </div>
           ${isAdminMode ? `
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <button onclick="openFamilyModal()" class="text-[11px] font-bold text-cobalt-accent bg-cobalt-accentLight hover:bg-blue-100 border border-cobalt-border px-2.5 py-1 rounded-lg transition-colors">
+              <button onclick="openLogoEditModal()" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-lg transition-colors">
+                로고 설정
+              </button>
+              <button onclick="openFamilyModal(true)" class="text-[11px] font-bold text-cobalt-accent bg-cobalt-accentLight hover:bg-blue-100 border border-cobalt-border px-2.5 py-1 rounded-lg transition-colors">
                 등록 가정 관리
-              </button>
-              <button onclick="openAdminResetEmptyModal()" class="text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 rounded-lg transition-colors">
-                전체 데이터 삭제
-              </button>
-              <button onclick="resetAllLikesToZero()" class="text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 px-2.5 py-1 rounded-lg transition-colors">
-                응원 수 초기화
               </button>
               <button onclick="openNoticeEditModal()" class="text-[11px] font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg transition-colors">
                 공지 수정
+              </button>
+              <button onclick="openChangeAdminPwModal()" class="text-[11px] font-bold text-amber-900 bg-amber-50 hover:bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg transition-colors">
+                비밀번호 변경
+              </button>
+              <button onclick="resetAllLikesToZero()" class="text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 px-2.5 py-1 rounded-lg transition-colors">
+                응원 초기화
+              </button>
+              <button onclick="openWipeAllConfirmModal()" class="text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 rounded-lg transition-colors">
+                전체 데이터 삭제
               </button>
             </div>
           ` : ''}
@@ -1467,89 +1713,10 @@
       `;
     }
 
-    function openNoticeEditModal() {
-      const notice = appState.notice || DEFAULT_NOTICE;
-      document.getElementById('notice-edit-title').value = notice.title || '';
-      document.getElementById('notice-edit-body').value = (notice.items || []).join('\n');
-      openModal('modal-notice-edit');
-    }
-
-    async function handleSaveNotice(e) {
-      e.preventDefault();
-      const title = document.getElementById('notice-edit-title').value.trim();
-      const rawBody = document.getElementById('notice-edit-body').value.trim();
-      const items = rawBody.split('\n').map(s => s.trim()).filter(Boolean);
-      if (!title || items.length === 0) return;
-
-      const updatedNotice = {
-        title,
-        items,
-        updatedAt: formatDateYMD(new Date())
-      };
-      appState.notice = updatedNotice;
-
-      if (fbUser && fbDb) {
-        const { setDoc } = window.__firebaseModules;
-        try {
-          await setDoc(getPublicDocRef('settings', 'notice'), updatedNotice, { merge: true });
-        } catch (err) {
-          console.warn('공지사항 저장 오류:', err);
-        }
-      }
-
-      closeModal('modal-notice-edit');
-      renderNoticeBoard();
-      refreshIcons();
-      showToast('공지사항이 저장되어 모든 성도 첫 화면에 반영되었습니다.');
-    }
-
-    function renderHeaderAuthArea() {
-      const container = document.getElementById('header-auth-area');
-      const family = getCurrentFamily();
-
-      const adminBtnHtml = isAdminMode
-        ? `<button onclick="toggleAdminMode()" title="관리자 모드 종료" class="flex items-center gap-1 bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 rounded-full text-[11px] font-extrabold shadow-xs transition-colors">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-            <span>관리자</span>
-          </button>`
-        : `<button onclick="openAdminLoginModal()" title="관리자 대리 사진 등록" class="flex items-center justify-center w-8 h-8 rounded-full border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-cobalt-muted hover:text-amber-700 transition-colors">
-            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
-          </button>`;
-
-      if (!appState.loggedInAccount || !family) {
-        container.innerHTML = `
-          ${adminBtnHtml}
-          <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-3.5 py-2 rounded-full text-xs font-bold shadow-sm transition-colors">
-            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-            <span>로그인</span>
-          </button>
-        `;
-      } else {
-        const headerAvatarHtml = family.avatar
-          ? `<img src="${family.avatar}" alt="${family.name}" class="w-5 h-5 rounded-full object-cover border border-white shrink-0" />`
-          : `<i data-lucide="home" class="w-3.5 h-3.5 shrink-0"></i>`;
-        container.innerHTML = `
-          ${adminBtnHtml}
-          <button onclick="openFamilyModal()" class="flex items-center gap-1.5 bg-cobalt-accentLight hover:bg-blue-100 border border-cobalt-border px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold text-cobalt-accent transition-colors">
-            ${headerAvatarHtml}
-            <span class="max-w-[100px] sm:max-w-[140px] truncate">${family.name}</span>
-            <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 opacity-75"></i>
-          </button>
-        `;
-      }
-    }
-
-    function renderHallBadge() {
-      const badge = document.getElementById('hall-count-badge');
-      if (!badge) return;
-      badge.textContent = getCompletedFamilies().length;
-    }
-
     function renderProgressBanner() {
       const banner = document.getElementById('progress-banner');
       const family = getCurrentFamily();
-
-      if (currentTab === 'hall' || currentTab === 'guide' || !family || (currentTab === 'all' && !appState.loggedInAccount)) {
+      if (!appState.loggedInAccount || !family || currentTab === 'hall' || currentTab === 'guide') {
         banner.classList.add('hidden');
         return;
       }
@@ -1558,12 +1725,10 @@
       const completedSet = getCompletedDaysSet(family.id);
       const count = completedSet.size;
       const percent = Math.min(100, Math.round((count / 21) * 100));
-      const isCompleted = count >= 21;
       const streak = getFamilyStreakStatus(family);
-
       const scheduleText = `시작일: ${formatKoreanDateWithDay(streak.startDate)} · 21일 완주 예정: ${formatKoreanDateWithDay(streak.plannedEndDate)}`;
 
-      if (isCompleted) {
+      if (streak.isCompleted) {
         banner.innerHTML = `
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="space-y-1">
@@ -1571,75 +1736,63 @@
                 <i data-lucide="award" class="w-3.5 h-3.5"></i>
                 <span>21일 세 이레 완주 · 명예의 전당 등재!</span>
               </div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h2 class="text-base sm:text-lg font-bold text-cobalt-ink">${family.name}, 영광의 21일 여정을 완주했습니다!</h2>
-                <button onclick="openEditFamilyModal()" class="text-[11px] font-semibold text-cobalt-accent hover:text-cobalt-accentHover bg-cobalt-accentLight px-2 py-0.5 rounded-lg inline-flex items-center gap-1 transition-colors">
-                  <i data-lucide="pencil" class="w-3 h-3"></i>
-                  <span>프로필·이름 수정</span>
-                </button>
-              </div>
+              <h2 class="text-base sm:text-lg font-bold text-cobalt-ink">${family.name}, 영광의 21일 여정을 완주했습니다!</h2>
               <p class="text-[11px] font-semibold text-cobalt-accent">${scheduleText}</p>
-              <p class="text-xs text-cobalt-muted">축하합니다! 명예의 전당에 기록되었으며 가정예배 수료 인증서를 발급받으실 수 있습니다.</p>
             </div>
-            <button onclick="openCertificateModal('${family.id}')" class="shrink-0 bg-cobalt-accent hover:bg-cobalt-accentHover text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-sm flex items-center justify-center gap-2 transition-colors">
-              <i data-lucide="file-badge" class="w-4 h-4"></i>
-              <span>수료 인증서 발급받기</span>
-            </button>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="openEditFamilyModal()" class="bg-slate-100 hover:bg-slate-200 text-cobalt-ink font-bold text-xs px-3 py-2.5 rounded-xl transition-colors">
+                프로필·이름 수정
+              </button>
+              <button onclick="openCertificateModal('${family.id}')" class="bg-cobalt-accent hover:bg-cobalt-accentHover text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition-colors">
+                <i data-lucide="file-badge" class="w-4 h-4"></i>
+                <span>수료 인증서 발급</span>
+              </button>
+            </div>
           </div>
         `;
       } else if (streak.isBroken) {
         const missedLabel = streak.missedDays.map(d => `${d}일차(${formatShortMonthDay(addDaysToYMD(streak.startDate, d - 1))})`).join(', ');
         const firstMissedDay = streak.missedDays[0] || 1;
-        const todayStr = getTodayYMD();
         banner.innerHTML = `
           <div class="space-y-3">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-rose-50 border border-rose-200 rounded-xl p-3.5">
               <div class="space-y-1">
                 <div class="inline-flex items-center gap-1.5 text-rose-700 text-xs font-bold">
                   <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
-                  <span>연속 21일 예배 기록이 중단되었습니다</span>
+                  <span>연속 예배 기록이 중단되어 오늘부터 새로 시작합니다</span>
                 </div>
                 <p class="text-xs text-rose-800 leading-relaxed">
-                  <strong>${missedLabel}</strong> 예배 인증이 빠졌습니다. 오늘(<strong>${formatKoreanDateWithDay(todayStr)}</strong>) 인증을 올리시면 <strong>오늘이 새로운 1일차(첫 날)</strong>로 자동 시작됩니다.
+                  <strong>${missedLabel}</strong> 예배 인증이 누락되었습니다. 오늘 인증을 올리면 <strong>오늘 날짜가 새로운 1일차</strong>로 자동 시작됩니다.
                 </p>
-                <p class="text-[11px] font-medium text-rose-700/80">${scheduleText}</p>
               </div>
               <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
                 ${isAdminMode ? `
-                  <button onclick="openUploadModal(${firstMissedDay}, '${family.id}')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition-colors">
-                    <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-                    <span>[관리자] ${firstMissedDay}일차 사진 등록</span>
+                  <button onclick="openUploadModal(${firstMissedDay}, '${family.id}')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition-colors">
+                    [관리자] ${firstMissedDay}일차 등록
                   </button>
                 ` : ''}
-                <button onclick="openUploadModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition-colors">
+                <button onclick="openUploadModal()" class="bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs px-3.5 py-2 rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition-colors">
                   <i data-lucide="camera" class="w-3.5 h-3.5"></i>
                   <span>오늘 날짜로 1일차 시작</span>
                 </button>
               </div>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full bg-rose-400 rounded-full transition-all duration-500" style="width: ${percent}%"></div>
             </div>
           </div>
         `;
       } else {
         const remaining = 21 - count;
         banner.innerHTML = `
-          <div class="flex items-center justify-between mb-1.5">
-            <div class="flex items-center gap-2.5 min-w-0">
-              ${renderFamilyAvatarHtml(family, family.name, 'w-10 h-10', 'text-sm')}
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-xs font-semibold text-cobalt-accent">${family.name}의 세 이레 여정</span>
-                  <button onclick="openEditFamilyModal()" class="text-[10.5px] font-semibold text-cobalt-muted hover:text-cobalt-accent bg-slate-100 hover:bg-cobalt-accentLight px-2 py-0.5 rounded-md inline-flex items-center gap-1 transition-colors">
-                    <i data-lucide="pencil" class="w-2.5 h-2.5"></i>
-                    <span>프로필·이름 수정</span>
-                  </button>
-                </div>
-                <h2 class="text-sm sm:text-base font-bold text-cobalt-ink mt-0.5">
-                  총 21일 중 <span class="text-cobalt-accent">${count}일차</span> 연속 완료 <span class="text-xs font-normal text-cobalt-muted">(${remaining}일 남음)</span>
-                </h2>
+          <div class="flex items-start justify-between gap-2 mb-1.5">
+            <div>
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-xs font-semibold text-cobalt-accent">${family.name}의 세 이레 여정</span>
+                <button onclick="openEditFamilyModal()" class="text-[10.5px] font-bold text-cobalt-muted hover:text-cobalt-accent bg-slate-100 hover:bg-cobalt-accentLight px-2 py-0.5 rounded-full transition-colors">
+                  프로필·이름 수정
+                </button>
               </div>
+              <h2 class="text-sm sm:text-base font-bold text-cobalt-ink mt-0.5">
+                총 21일 중 <span class="text-cobalt-accent">${count}일차</span> 완료 <span class="text-xs font-normal text-cobalt-muted">(${remaining}일 남음)</span>
+              </h2>
             </div>
             <span class="text-sm font-extrabold text-cobalt-accent bg-cobalt-accentLight px-2.5 py-1 rounded-lg shrink-0">${percent}%</span>
           </div>
@@ -1660,12 +1813,12 @@
 
       if (appState.posts.length === 0) {
         listEl.innerHTML = `
-          <div class="bg-white rounded-2xl p-10 text-center border border-cobalt-border space-y-2.5">
+          <div class="bg-white rounded-2xl p-10 text-center border border-cobalt-border space-y-2">
             <div class="w-12 h-12 rounded-full bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center mx-auto">
               <i data-lucide="camera" class="w-6 h-6"></i>
             </div>
-            <p class="text-sm font-bold text-cobalt-ink">아직 올라온 가정예배 인증이 없습니다</p>
-            <p class="text-xs text-cobalt-muted">우측 상단 로그인 후 첫 번째 가정예배 인증을 올려보세요!</p>
+            <p class="text-sm font-bold text-cobalt-ink">아직 올라온 예배 인증이 없습니다</p>
+            <p class="text-xs text-cobalt-muted">우측 상단 로그인에서 가정을 등록하고 첫 번째 가정예배 인증을 남겨보세요!</p>
           </div>
         `;
         return;
@@ -1682,15 +1835,17 @@
         </div>
       `).join('');
 
-      const postFamily = appState.families.find(f => f.id === post.familyId);
       const isPostFamilyCompleted = getCompletedDaysSet(post.familyId).size >= 21;
       const showManageBtns = canManagePost(post);
+      const avatarUrl = getFamilyAvatar(post.familyId, post.familyAvatar);
 
       return `
         <article class="bg-white rounded-2xl border border-cobalt-border shadow-sm overflow-hidden">
           <div class="px-4 py-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
-              ${renderFamilyAvatarHtml(postFamily, post.familyName, 'w-9 h-9', 'text-xs')}
+              <div class="w-9 h-9 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-cobalt-border/60">
+                ${renderAvatarContentHtml(avatarUrl, post.familyName)}
+              </div>
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-sm font-bold text-cobalt-ink">${post.familyName}</span>
@@ -1729,7 +1884,7 @@
                   : 'bg-slate-100 text-cobalt-muted hover:bg-cobalt-accentLight hover:text-cobalt-accent'
               }">
                 <i data-lucide="heart" class="w-3.5 h-3.5 ${post.likedByMe ? 'fill-current' : ''}"></i>
-                <span>아멘 · 응원해요 ${post.likes}</span>
+                <span>아멘 · 응원해요 ${post.likes || 0}</span>
               </button>
               <span class="text-xs text-cobalt-muted flex items-center gap-1">
                 <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
@@ -1752,44 +1907,18 @@
 
     function renderMyView() {
       const family = getCurrentFamily();
+      const myFeedList = document.getElementById('my-feed-list');
       const badgeEl = document.getElementById('my-start-date-badge');
       const countEl = document.getElementById('my-posts-count');
-      const boardContainer = document.getElementById('stamp-board-container');
-      const myFeedList = document.getElementById('my-feed-list');
-      const resetBar = document.getElementById('my-reset-bar');
+      const stampContainer = document.getElementById('stamp-board-container');
 
-      if (!family || (!appState.loggedInAccount && !isAdminMode)) {
-        if (badgeEl) badgeEl.innerHTML = '<span>로그인 후 확인 가능</span>';
+      if (!family) {
+        if (badgeEl) badgeEl.innerHTML = '로그인 필요';
         if (countEl) countEl.textContent = '0개의 기록';
-        if (resetBar) resetBar.classList.add('hidden');
-        if (boardContainer) {
-          boardContainer.innerHTML = `
-            <div class="rounded-2xl p-8 text-center bg-cobalt-accentLight/50 border border-dashed border-cobalt-border space-y-3">
-              <div class="w-11 h-11 rounded-full bg-white text-cobalt-accent flex items-center justify-center mx-auto shadow-xs">
-                <i data-lucide="user-plus" class="w-5 h-5"></i>
-              </div>
-              <div>
-                <p class="text-sm font-bold text-cobalt-ink">우리 가정 계정을 등록하거나 로그인해 주세요</p>
-                <p class="text-xs text-cobalt-muted mt-1">가정을 등록하면 21일 은혜 스탬프 보드와 예배 기록이 시작됩니다.</p>
-              </div>
-              <button onclick="openAccountLoginModal()" class="inline-flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-xs transition-colors">
-                <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-                <span>로그인 · 새 가정 등록하기</span>
-              </button>
-            </div>
-          `;
-        }
-        if (myFeedList) {
-          myFeedList.innerHTML = `
-            <div class="bg-white rounded-2xl p-8 text-center border border-cobalt-border">
-              <p class="text-xs text-cobalt-muted">가정 계정 로그인 후 우리 가족 예배 기록이 표시됩니다.</p>
-            </div>
-          `;
-        }
+        if (stampContainer) stampContainer.innerHTML = '';
+        if (myFeedList) myFeedList.innerHTML = '';
         return;
       }
-
-      if (resetBar) resetBar.classList.remove('hidden');
 
       const myPosts = getPostsByFamily(family.id);
       const streak = getFamilyStreakStatus(family);
@@ -1806,8 +1935,8 @@
       if (myPosts.length === 0) {
         myFeedList.innerHTML = `
           <div class="bg-white rounded-2xl p-8 text-center border border-cobalt-border">
-            <p class="text-sm font-semibold text-cobalt-ink mb-1">아직 등록된 우리 가족 예배 기록이 없습니다</p>
-            <p class="text-xs text-cobalt-muted">위 스탬프 보드의 1일차를 누르거나 하단 인증 버튼을 눌러 시작해 보세요.</p>
+            <p class="text-sm font-semibold text-cobalt-ink mb-1">아직 등록된 우리 가정 예배 기록이 없습니다</p>
+            <p class="text-xs text-cobalt-muted">하단의 '오늘의 가정예배 인증 올리기' 버튼을 눌러 시작해 보세요.</p>
           </div>
         `;
       } else {
@@ -1850,14 +1979,14 @@
           } else if (isMissed) {
             return isAdminMode
               ? `
-                <button onclick="openUploadModal(${day}, '${family.id}')" title="[관리자] ${day}일차 (${scheduledDateStr}) 누락 사진 대리 업로드" class="stamp-cell aspect-square rounded-xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 flex flex-col items-center justify-center text-amber-800 transition-colors p-0.5">
+                <button onclick="openUploadModal(${day}, '${family.id}')" title="[관리자] ${day}일차 (${scheduledDateStr}) 대리 등록" class="stamp-cell aspect-square rounded-xl border-2 border-amber-400 bg-amber-50 hover:bg-amber-100 flex flex-col items-center justify-center text-amber-800 transition-colors p-0.5">
                   <span class="text-[10px] font-bold leading-none">${day}일</span>
                   <span class="text-[8.5px] text-amber-700 leading-tight mt-0.5">${shortDateLabel}</span>
                   <span class="text-[8.5px] font-extrabold mt-0.5 bg-amber-600 text-white px-1.5 py-0.2 rounded-full">대리등록</span>
                 </button>
               `
               : `
-                <button onclick="openUploadModal()" title="${day}일차 (${scheduledDateStr}) 누락 — 오늘을 새로운 1일차로 인증하기" class="stamp-cell aspect-square rounded-xl border-2 border-rose-300 bg-rose-50 hover:bg-rose-100 flex flex-col items-center justify-center text-rose-600 transition-colors p-0.5">
+                <button onclick="openUploadModal()" title="${day}일차 (${scheduledDateStr}) 누락 — 오늘부터 1일차로 새로 시작" class="stamp-cell aspect-square rounded-xl border-2 border-rose-300 bg-rose-50 hover:bg-rose-100 flex flex-col items-center justify-center text-rose-600 transition-colors p-0.5">
                   <span class="text-[10px] font-bold leading-none">${day}일</span>
                   <span class="text-[8.5px] text-rose-400 leading-tight mt-0.5">${shortDateLabel}</span>
                   <span class="text-[9px] font-extrabold mt-0.5 bg-rose-600 text-white px-1.5 py-0.2 rounded-full">빠짐</span>
@@ -1937,14 +2066,14 @@
     }
 
     // =========================================================
-    // 5. 인터랙션 핸들러
+    // 5. 인터랙션 및 모달 핸들러
     // =========================================================
     function switchTab(tab) {
       if (tab === 'my' && !appState.loggedInAccount) {
-        currentTab = 'all';
-      } else {
-        currentTab = tab;
+        openAccountLoginModal();
+        return;
       }
+      currentTab = tab;
       renderNavTabs();
       renderNoticeBoard();
       renderProgressBanner();
@@ -1964,245 +2093,85 @@
       el.classList.add('hidden');
     }
 
-    function openFamilyModal() {
-      const listSection = document.getElementById('family-list-section');
-      const registerForm = document.getElementById('family-register-form');
-      const modalTitle = document.getElementById('family-modal-title');
-      const modalSubtitle = document.getElementById('family-modal-subtitle');
-      const listEl = document.getElementById('family-selector-list');
+    // 로그인 후 우리 가정 정보 모달 / 관리자 등록 가정 관리 모달
+    function openFamilyModal(forceAdminView = false) {
+      const showAdminPanel = Boolean(isAdminMode && forceAdminView);
+      const titleEl = document.getElementById('modal-family-title');
+      const subEl = document.getElementById('modal-family-subtitle');
       const statusBox = document.getElementById('family-modal-account-status');
-      const currentLoggedInFamId = appState.loggedInAccount?.familyId || '';
-      const isLoggedIn = Boolean(appState.loggedInAccount);
+      const adminSection = document.getElementById('family-modal-admin-section');
+      const listEl = document.getElementById('family-selector-list');
 
-      // 로그인 후에는 팝업창에 우리 가정 정보만 표시 (참여 가족 목록 및 시작 등록 폼 숨김)
-      const showOnlyMyFamily = isLoggedIn && !isAdminMode;
-
-      if (listSection) listSection.classList.toggle('hidden', showOnlyMyFamily);
-      if (registerForm) registerForm.classList.toggle('hidden', showOnlyMyFamily);
-
-      if (modalTitle) {
-        modalTitle.textContent = showOnlyMyFamily ? '우리 가정 정보' : '참여 가족 관리 및 시작 등록';
-      }
-      if (modalSubtitle) {
-        modalSubtitle.textContent = showOnlyMyFamily
-          ? '현재 로그인된 우리 가정의 정보 확인 및 이름 수정'
-          : '참여 중인 가족 목록 및 세 이레 가정예배 시작 등록';
-      }
-
-      const myFamily = getCurrentFamily();
-      if (isLoggedIn && myFamily) {
-        const doneDays = getCompletedDaysSet(myFamily.id).size;
-        const repName = myFamily.representative || appState.loggedInAccount.representative || myFamily.name.replace(' 가정', '');
-        statusBox.innerHTML = `
-          <div class="bg-cobalt-accentLight/60 border border-cobalt-border rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5 min-w-0">
-                ${renderFamilyAvatarHtml(myFamily, repName, 'w-11 h-11', 'text-sm', 'bg-cobalt-accent text-white')}
-                <div class="min-w-0">
-                  <p class="text-sm font-bold text-cobalt-ink truncate">${myFamily.name}</p>
-                  <p class="text-[11px] text-cobalt-muted truncate">가족구성원: ${repName} · ${doneDays}/21일 완료</p>
-                </div>
-              </div>
-              <span class="text-[10.5px] font-bold text-cobalt-accent bg-white border border-cobalt-border px-2.5 py-1 rounded-full shrink-0">접속중</span>
-            </div>
-            <div class="text-[11px] text-cobalt-muted bg-white/80 rounded-xl px-3 py-2 border border-cobalt-border/60">
-              시작일: <strong class="text-cobalt-ink">${formatKoreanDateWithDay(myFamily.startDate)}</strong>
-            </div>
-            <div class="flex gap-2">
-              <button type="button" onclick="openEditFamilyModal()" class="flex-1 py-2 rounded-xl bg-white hover:bg-cobalt-accentLight text-cobalt-accent border border-cobalt-border text-xs font-bold flex items-center justify-center gap-1 transition-colors">
-                <i data-lucide="user-pen" class="w-3.5 h-3.5"></i>
-                <span>프로필 · 이름 수정</span>
-              </button>
-              <button type="button" onclick="handleAccountLogout()" class="flex-1 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-bold flex items-center justify-center gap-1 transition-colors">
-                <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
-                <span>로그아웃</span>
-              </button>
-            </div>
-          </div>
-        `;
-      } else {
+      if (showAdminPanel) {
+        titleEl.textContent = '등록 가정 관리 (관리자)';
+        subEl.textContent = '참여 중인 모든 가정 확인·삭제 및 신규 등록';
+        adminSection.classList.remove('hidden');
         statusBox.innerHTML = '';
-      }
 
-      if (!showOnlyMyFamily) {
         if (appState.families.length === 0) {
-          listEl.innerHTML = `
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center">
-              <p class="text-xs font-semibold text-cobalt-muted">아직 등록된 참여 가정이 없습니다.</p>
-            </div>
-          `;
+          listEl.innerHTML = `<p class="text-xs text-cobalt-muted text-center py-4 bg-slate-50 rounded-xl border border-dashed border-slate-200">등록된 가정이 없습니다.</p>`;
         } else {
           listEl.innerHTML = appState.families.map(fam => {
-            const isCurrent = fam.id === appState.currentFamilyId;
             const doneCount = getCompletedDaysSet(fam.id).size;
-            const repName = fam.representative || fam.name.replace(' 가정', '');
-            const canSelect = isAdminMode || (currentLoggedInFamId && currentLoggedInFamId === fam.id);
-
             return `
-              <div onclick="${canSelect ? `selectFamily('${fam.id}')` : `closeModal('modal-family'); openAccountLoginModal('${fam.id}')`}" class="p-3 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-colors ${
-                isCurrent
-                  ? 'border-cobalt-accent bg-cobalt-accentLight/70'
-                  : 'border-slate-200 hover:bg-slate-50'
-              }">
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/50 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  ${renderFamilyAvatarHtml(fam, repName, 'w-9 h-9', 'text-xs')}
+                  <div class="w-8 h-8 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden">
+                    ${renderAvatarContentHtml(fam.avatar, fam.name)}
+                  </div>
                   <div class="min-w-0">
-                    <div class="flex items-center gap-1.5 flex-wrap">
-                      <p class="text-sm font-bold text-cobalt-ink truncate">${fam.name}</p>
-                      <span class="text-[10.5px] text-cobalt-muted">(구성원: ${repName})</span>
-                    </div>
-                    <p class="text-[11px] text-cobalt-muted">시작일: ${formatKoreanDateWithDay(fam.startDate)} · ${doneCount}/21일 완료</p>
+                    <p class="text-xs font-bold text-cobalt-ink truncate">${fam.name} <span class="text-cobalt-accent">(${doneCount}/21일)</span></p>
+                    <p class="text-[10.5px] text-cobalt-muted truncate">가족구성원: ${fam.representative || '-'} · 시작: ${fam.startDate}</p>
                   </div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  ${
-                    isCurrent
-                      ? '<span class="text-xs font-bold text-cobalt-accent">접속중</span>'
-                      : '<span class="text-xs font-semibold text-cobalt-accent flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>로그인</span>'
-                  }
-                  ${isAdminMode ? `
-                    <button type="button" onclick="event.stopPropagation(); openDeleteFamilyModal('${fam.id}')" title="등록 가정 삭제" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-[11px] font-bold flex items-center gap-1 transition-colors">
-                      <i data-lucide="trash-2" class="w-3 h-3"></i>
-                      <span>삭제</span>
-                    </button>
-                  ` : ''}
-                </div>
+                <button type="button" onclick="openDeleteFamilyModal('${fam.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-[11px] font-bold transition-colors">
+                  삭제
+                </button>
               </div>
             `;
           }).join('');
         }
 
         const startInput = document.getElementById('input-family-start');
-        if (startInput && !startInput.value) {
-          startInput.value = getTodayYMD();
-        }
+        if (startInput) startInput.value = getDefaultStartDateStr();
         updateRegisterSchedulePreview();
+      } else {
+        titleEl.textContent = '우리 가정 정보';
+        subEl.textContent = '로그인된 우리 가정의 프로필 및 진행 현황';
+        adminSection.classList.add('hidden');
+
+        const fam = getCurrentFamily();
+        if (fam) {
+          const doneCount = getCompletedDaysSet(fam.id).size;
+          const streak = getFamilyStreakStatus(fam);
+          statusBox.innerHTML = `
+            <div class="bg-cobalt-accentLight/60 border border-cobalt-border rounded-2xl p-4 space-y-3.5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full bg-cobalt-accent text-white font-bold text-base flex items-center justify-center shrink-0 overflow-hidden border-2 border-white shadow-xs">
+                  ${renderAvatarContentHtml(fam.avatar, fam.name)}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-sm font-bold text-cobalt-ink truncate">${fam.name}</p>
+                  <p class="text-xs text-cobalt-muted truncate">가족구성원: ${fam.representative || '-'}</p>
+                  <p class="text-[11px] font-semibold text-cobalt-accent mt-0.5">${doneCount}/21일 완료 · 시작일 ${formatKoreanDateWithDay(streak.startDate)}</p>
+                </div>
+              </div>
+              <div class="flex gap-2 pt-1">
+                <button type="button" onclick="closeModal('modal-family'); openEditFamilyModal();" class="flex-1 py-2.5 rounded-xl bg-white hover:bg-cobalt-accentLight text-cobalt-accent border border-cobalt-border text-xs font-bold transition-colors">
+                  프로필 · 이름 수정
+                </button>
+                <button type="button" onclick="handleAccountLogout()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-rose-50 text-cobalt-muted hover:text-rose-600 text-xs font-bold transition-colors">
+                  로그아웃
+                </button>
+              </div>
+            </div>
+          `;
+        } else {
+          statusBox.innerHTML = '';
+        }
       }
 
       openModal('modal-family');
-    }
-
-    function renderEditFamilyAvatarPreview() {
-      const previewEl = document.getElementById('edit-family-avatar-preview');
-      const resetBtn = document.getElementById('edit-family-avatar-reset');
-      const nameVal = document.getElementById('edit-family-name')?.value.trim() || '가';
-      if (!previewEl) return;
-
-      if (tempEditFamilyAvatar) {
-        previewEl.innerHTML = `<img src="${tempEditFamilyAvatar}" alt="프로필 미리보기" class="w-full h-full object-cover" />`;
-        if (resetBtn) resetBtn.classList.remove('hidden');
-      } else {
-        previewEl.textContent = nameVal.slice(0, 1);
-        if (resetBtn) resetBtn.classList.add('hidden');
-      }
-    }
-
-    function handleEditFamilyAvatarChange(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      compressAvatarImage(file, (dataUrl) => {
-        tempEditFamilyAvatar = dataUrl;
-        renderEditFamilyAvatarPreview();
-      });
-    }
-
-    function resetEditFamilyAvatar() {
-      tempEditFamilyAvatar = '';
-      const inputEl = document.getElementById('edit-family-avatar-input');
-      if (inputEl) inputEl.value = '';
-      renderEditFamilyAvatarPreview();
-    }
-
-    function renderNewAccAvatarPreview() {
-      const previewEl = document.getElementById('new-acc-avatar-preview');
-      const resetBtn = document.getElementById('new-acc-avatar-reset');
-      if (!previewEl) return;
-
-      if (tempNewFamilyAvatar) {
-        previewEl.innerHTML = `<img src="${tempNewFamilyAvatar}" alt="프로필 미리보기" class="w-full h-full object-cover" />`;
-        if (resetBtn) resetBtn.classList.remove('hidden');
-      } else {
-        previewEl.innerHTML = `<i data-lucide="camera" class="w-4 h-4"></i>`;
-        if (resetBtn) resetBtn.classList.add('hidden');
-        refreshIcons();
-      }
-    }
-
-    function handleNewAccAvatarChange(event) {
-      const file = event.target.files?.[0];
-      if (!file) return;
-      compressAvatarImage(file, (dataUrl) => {
-        tempNewFamilyAvatar = dataUrl;
-        renderNewAccAvatarPreview();
-      });
-    }
-
-    function resetNewAccAvatar() {
-      tempNewFamilyAvatar = '';
-      const inputEl = document.getElementById('new-acc-avatar-input');
-      if (inputEl) inputEl.value = '';
-      renderNewAccAvatarPreview();
-    }
-
-    function openEditFamilyModal() {
-      const family = getCurrentFamily();
-      if (!family) return;
-      document.getElementById('edit-family-rep').value = family.representative || family.name.replace(' 가정', '');
-      document.getElementById('edit-family-name').value = family.name || '';
-      tempEditFamilyAvatar = family.avatar || '';
-      const fileInput = document.getElementById('edit-family-avatar-input');
-      if (fileInput) fileInput.value = '';
-      renderEditFamilyAvatarPreview();
-      closeModal('modal-family');
-      openModal('modal-edit-family');
-    }
-
-    async function handleUpdateFamilyName(e) {
-      e.preventDefault();
-      const family = getCurrentFamily();
-      if (!family) return;
-
-      const newRep = document.getElementById('edit-family-rep').value.trim();
-      const newName = document.getElementById('edit-family-name').value.trim();
-      if (!newRep || !newName) return;
-
-      family.representative = newRep;
-      family.name = newName;
-      family.avatar = tempEditFamilyAvatar || '';
-
-      if (appState.loggedInAccount && appState.loggedInAccount.familyId === family.id) {
-        appState.loggedInAccount.familyName = newName;
-        appState.loggedInAccount.representative = newRep;
-      }
-
-      // 기존 게시물의 가정 이름도 함께 업데이트
-      const updatedPosts = [];
-      appState.posts.forEach(p => {
-        if (p.familyId === family.id) {
-          p.familyName = newName;
-          updatedPosts.push(p);
-        }
-      });
-
-      await saveFamilyToFirestore(family);
-      await persistUserSessionToFirestore();
-
-      if (fbUser && fbDb && updatedPosts.length > 0 && window.__firebaseModules?.writeBatch) {
-        try {
-          const { writeBatch } = window.__firebaseModules;
-          const batch = writeBatch(fbDb);
-          updatedPosts.forEach(p => {
-            batch.set(getPublicDocRef('posts', p.id), { familyName: newName }, { merge: true });
-          });
-          await batch.commit();
-        } catch (err) {
-          console.warn('피드 가정 이름 일괄 수정 오류:', err);
-        }
-      }
-
-      closeModal('modal-edit-family');
-      renderAll();
-      showToast(`'${newName}' 프로필 정보가 저장되었습니다.`);
     }
 
     function updateRegisterSchedulePreview() {
@@ -2217,17 +2186,128 @@
       previewEl.textContent = `일정: ${formatKoreanDateWithDay(startInput.value)} (1일차) ~ ${formatKoreanDateWithDay(endStr)} (21일 완주)`;
     }
 
-    async function selectFamily(familyId) {
-      const targetFam = appState.families.find(f => f.id === familyId);
-      if (!targetFam) return;
+    // 프로필 사진·이름 수정 모달
+    function renderEditFamilyAvatarPreview() {
+      const previewEl = document.getElementById('edit-family-avatar-preview');
+      const resetBtn = document.getElementById('edit-family-avatar-reset');
+      const nameVal = document.getElementById('edit-family-name')?.value?.trim() || '가';
+      if (!previewEl) return;
 
-      appState.currentFamilyId = familyId;
-      await persistUserSessionToFirestore();
-      closeModal('modal-family');
-      renderAll();
-      showToast(`${targetFam.name}으로 전환되었습니다.`);
+      if (tempEditFamilyAvatar) {
+        previewEl.innerHTML = `<img src="${tempEditFamilyAvatar}" alt="프로필 미리보기" class="w-full h-full object-cover" />`;
+        if (resetBtn) resetBtn.classList.remove('hidden');
+      } else {
+        previewEl.textContent = nameVal.slice(0, 1);
+        if (resetBtn) resetBtn.classList.add('hidden');
+      }
     }
 
+    function openEditFamilyModal() {
+      const fam = getCurrentFamily();
+      if (!fam) return;
+      tempEditFamilyAvatar = fam.avatar || '';
+      document.getElementById('edit-family-rep').value = fam.representative || '';
+      document.getElementById('edit-family-name').value = fam.name || '';
+      document.getElementById('edit-family-avatar-input').value = '';
+      renderEditFamilyAvatarPreview();
+      openModal('modal-edit-family');
+    }
+
+    function handleEditFamilyAvatarChange(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      compressAvatarImage(file, (dataUrl) => {
+        tempEditFamilyAvatar = dataUrl;
+        renderEditFamilyAvatarPreview();
+      });
+    }
+
+    function resetEditFamilyAvatar() {
+      tempEditFamilyAvatar = '';
+      document.getElementById('edit-family-avatar-input').value = '';
+      renderEditFamilyAvatarPreview();
+    }
+
+    async function handleUpdateFamilyName(e) {
+      e.preventDefault();
+      const fam = getCurrentFamily();
+      if (!fam) return;
+
+      const newRep = document.getElementById('edit-family-rep').value.trim();
+      const newName = document.getElementById('edit-family-name').value.trim();
+      if (!newRep || !newName) return;
+
+      fam.representative = newRep;
+      fam.name = newName;
+      fam.avatar = tempEditFamilyAvatar || '';
+
+      if (appState.loggedInAccount && appState.loggedInAccount.familyId === fam.id) {
+        appState.loggedInAccount.familyName = newName;
+        appState.loggedInAccount.representative = newRep;
+      }
+
+      const famPosts = appState.posts.filter(p => p.familyId === fam.id);
+      famPosts.forEach(p => {
+        p.familyName = newName;
+        p.familyAvatar = fam.avatar;
+      });
+
+      await saveFamilyToFirestore(fam);
+      await persistUserSessionToFirestore();
+
+      if (fbUser && fbDb && famPosts.length > 0 && window.__firebaseModules?.writeBatch) {
+        try {
+          const { writeBatch } = window.__firebaseModules;
+          const batch = writeBatch(fbDb);
+          famPosts.forEach(p => {
+            batch.set(getPublicDocRef('posts', p.id), {
+              familyName: newName,
+              familyAvatar: fam.avatar
+            }, { merge: true });
+          });
+          await batch.commit();
+        } catch (err) {
+          console.warn('피드 프로필 동기화 오류:', err);
+        }
+      }
+
+      closeModal('modal-edit-family');
+      renderAll();
+      showToast('가정 프로필과 이름이 저장되었습니다.');
+    }
+
+    // 신규 등록 프로필 사진 처리
+    function renderNewFamilyAvatarPreview() {
+      const previewEl = document.getElementById('new-acc-avatar-preview');
+      const resetBtn = document.getElementById('new-acc-avatar-reset');
+      if (!previewEl) return;
+
+      if (tempNewFamilyAvatar) {
+        previewEl.innerHTML = `<img src="${tempNewFamilyAvatar}" alt="프로필 미리보기" class="w-full h-full object-cover" />`;
+        if (resetBtn) resetBtn.classList.remove('hidden');
+      } else {
+        previewEl.innerHTML = `<i data-lucide="camera" class="w-4 h-4"></i>`;
+        if (resetBtn) resetBtn.classList.add('hidden');
+        refreshIcons();
+      }
+    }
+
+    function handleNewFamilyAvatarChange(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      compressAvatarImage(file, (dataUrl) => {
+        tempNewFamilyAvatar = dataUrl;
+        renderNewFamilyAvatarPreview();
+      });
+    }
+
+    function resetNewFamilyAvatar() {
+      tempNewFamilyAvatar = '';
+      document.getElementById('new-acc-avatar-input').value = '';
+      renderNewFamilyAvatarPreview();
+    }
+
+    // 관리자 폼에서 가족 추가
     async function handleRegisterFamily(e, modalToClose) {
       e.preventDefault();
       const rep = document.getElementById('input-family-rep').value.trim();
@@ -2241,46 +2321,33 @@
         return;
       }
 
-      const plannedEndDate = addDaysToYMD(startDate, 20);
-      if (startDate < SEASON_START_STR || plannedEndDate > SEASON_END_STR) {
-        showToast('운영 기한 내에 완주할 수 있는 시작일(최대 2027.12.11)을 선택해 주세요.');
-        return;
-      }
-
+      const pinHash = await hashSecret(pin);
       const newFam = {
         id: 'fam-' + Date.now(),
         name,
         startDate,
-        pin,
+        pinHash,
         representative: rep,
         avatar: ''
       };
       appState.families.push(newFam);
-      appState.currentFamilyId = newFam.id;
-      appState.loggedInAccount = {
-        familyId: newFam.id,
-        familyName: newFam.name,
-        representative: rep
-      };
-
       await saveFamilyToFirestore(newFam);
-      await persistUserSessionToFirestore();
 
       document.getElementById('input-family-rep').value = '';
       document.getElementById('input-family-name').value = '';
       document.getElementById('input-family-pin').value = '';
       if (modalToClose) closeModal(modalToClose);
       renderAll();
-      showToast(`${name} (${rep}) 계정이 등록되었습니다! 1일차 인증을 시작해보세요.`);
+      showToast(`${name}이(가) 등록되었습니다.`);
     }
 
+    // 로그인 팝업에서 세 이레 가정예배 시작 등록
     async function handleCreateNewAccountFromLogin(e) {
       e.preventDefault();
       const rep = document.getElementById('new-acc-rep').value.trim();
       const name = document.getElementById('new-acc-family').value.trim();
       const startDate = document.getElementById('new-acc-start').value;
       const pin = document.getElementById('new-acc-pin').value.trim();
-
       if (!rep || !name || !startDate) return;
 
       if (!/^\d{4}$/.test(pin)) {
@@ -2288,17 +2355,12 @@
         return;
       }
 
-      const plannedEndDate = addDaysToYMD(startDate, 20);
-      if (startDate < SEASON_START_STR || plannedEndDate > SEASON_END_STR) {
-        showToast('운영 기한 내에 완주할 수 있는 시작일(최대 2027.12.11)을 선택해 주세요.');
-        return;
-      }
-
+      const pinHash = await hashSecret(pin);
       const newFam = {
         id: 'fam-' + Date.now(),
         name,
         startDate,
-        pin,
+        pinHash,
         representative: rep,
         avatar: tempNewFamilyAvatar || ''
       };
@@ -2315,25 +2377,23 @@
 
       document.getElementById('new-acc-rep').value = '';
       document.getElementById('new-acc-family').value = '';
-      document.getElementById('new-acc-family').dataset.auto = '';
       document.getElementById('new-acc-pin').value = '';
-      resetNewAccAvatar();
+      resetNewFamilyAvatar();
       closeModal('modal-account-login');
+      currentTab = 'my';
       renderAll();
-      showToast(`${name} (${rep}) 계정이 등록되었습니다! 환영합니다.`);
+      showToast(`${name} 등록이 완료되었습니다! 우리 가정예배에서 1일차를 시작해 보세요.`);
     }
 
+    // 로그인 팝업 열기 (참여 중인 가족 목록 — 삭제 버튼 없음)
     function openAccountLoginModal(preselectFamilyId = null) {
       selectedQuickFamilyId = null;
       const pinForm = document.getElementById('quick-pin-form');
       if (pinForm) pinForm.classList.add('hidden');
 
-      resetNewAccAvatar();
-
       const newStartInput = document.getElementById('new-acc-start');
-      if (newStartInput && !newStartInput.value) {
-        newStartInput.value = getTodayYMD();
-      }
+      if (newStartInput) newStartInput.value = getDefaultStartDateStr();
+      resetNewFamilyAvatar();
 
       const quickListEl = document.getElementById('quick-account-list');
       if (quickListEl) {
@@ -2342,21 +2402,22 @@
         if (activeFamilies.length === 0) {
           quickListEl.innerHTML = `
             <div class="p-3.5 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center">
-              <p class="text-xs font-semibold text-cobalt-muted">현재 진행 중인 가정이 없습니다.</p>
-              <p class="text-[11px] text-cobalt-muted mt-0.5">아래 블록에서 세 이레 가정예배 시작 등록을 진행해 주세요.</p>
+              <p class="text-xs font-semibold text-cobalt-muted">현재 참여 중인 가정이 없습니다.</p>
+              <p class="text-[11px] text-cobalt-muted mt-0.5">아래 '세 이레 가정예배 시작 등록'에서 등록해 주세요.</p>
             </div>
           `;
         } else {
           quickListEl.innerHTML = activeFamilies.map(fam => {
-            const repName = fam.representative || fam.name.replace(' 가정', '');
             const doneDays = getCompletedDaysSet(fam.id).size;
             return `
               <button type="button" onclick="selectQuickAccount('${fam.id}')" class="w-full p-2.5 rounded-xl border border-slate-200 hover:border-cobalt-accent hover:bg-cobalt-accentLight/50 flex items-center justify-between text-left transition-colors">
                 <div class="flex items-center gap-2.5 min-w-0">
-                  ${renderFamilyAvatarHtml(fam, repName, 'w-8 h-8', 'text-xs')}
+                  <div class="w-8 h-8 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-cobalt-border/60">
+                    ${renderAvatarContentHtml(fam.avatar, fam.name)}
+                  </div>
                   <div class="min-w-0">
                     <p class="text-xs font-bold text-cobalt-ink truncate">${fam.name} <span class="text-[10px] font-semibold text-cobalt-accent">(${doneDays}/21일)</span></p>
-                    <p class="text-[10.5px] text-cobalt-muted truncate">가족구성원: ${repName}</p>
+                    <p class="text-[10.5px] text-cobalt-muted truncate">가족구성원: ${fam.representative || '-'}</p>
                   </div>
                 </div>
                 <span class="inline-flex items-center gap-1 text-[10px] font-bold text-cobalt-accent bg-cobalt-accentLight px-2 py-0.5 rounded-full shrink-0">
@@ -2383,21 +2444,16 @@
       const pinForm = document.getElementById('quick-pin-form');
       const targetLabel = document.getElementById('quick-pin-target-label');
       const pinInput = document.getElementById('quick-pin-input');
-      const pinHint = document.getElementById('quick-pin-hint');
 
-      const repName = targetFam.representative || targetFam.name.replace(' 가정', '');
-      targetLabel.textContent = `🔒 ${targetFam.name} (${repName}) 비밀번호`;
+      targetLabel.textContent = `🔒 ${targetFam.name} 비밀번호 입력`;
       pinInput.value = '';
-      pinHint.textContent = '가정 등록 시 설정한 4자리 비밀번호를 입력하세요.';
-
       pinForm.classList.remove('hidden');
       setTimeout(() => pinInput.focus(), 50);
     }
 
     function cancelQuickPin() {
       selectedQuickFamilyId = null;
-      const pinForm = document.getElementById('quick-pin-form');
-      if (pinForm) pinForm.classList.add('hidden');
+      document.getElementById('quick-pin-form')?.classList.add('hidden');
     }
 
     async function handleQuickPinSubmit(e) {
@@ -2408,25 +2464,31 @@
       if (!targetFam) return;
 
       const enteredPin = document.getElementById('quick-pin-input').value.trim();
-      const expectedPin = targetFam.pin || '0000';
+      let isPinValid = false;
+      if (targetFam.pinHash) {
+        const enteredHash = await hashSecret(enteredPin);
+        isPinValid = (enteredHash === targetFam.pinHash);
+      } else if (targetFam.pin) {
+        isPinValid = (enteredPin === targetFam.pin);
+      }
 
-      if (enteredPin !== expectedPin) {
+      if (!isPinValid) {
         showToast('비밀번호가 일치하지 않습니다. 다시 확인해 주세요.');
         document.getElementById('quick-pin-input').value = '';
         document.getElementById('quick-pin-input').focus();
         return;
       }
 
-      const repName = targetFam.representative || targetFam.name.replace(' 가정', '');
       appState.currentFamilyId = targetFam.id;
       appState.loggedInAccount = {
         familyId: targetFam.id,
         familyName: targetFam.name,
-        representative: repName
+        representative: targetFam.representative || ''
       };
 
       await persistUserSessionToFirestore();
       closeModal('modal-account-login');
+      currentTab = 'my';
       renderAll();
       showToast(`${targetFam.name}으로 로그인되었습니다. 환영합니다!`);
     }
@@ -2440,6 +2502,9 @@
       showToast('로그아웃되었습니다.');
     }
 
+    // =========================================================
+    // 6. 인증 업로드 (오늘 날짜 자동 + 빠짐 시 오늘이 1일차)
+    // =========================================================
     function getUploadTargetFamily() {
       if (isAdminMode) {
         const adminSelect = document.getElementById('upload-admin-family-select');
@@ -2456,11 +2521,10 @@
       const dateInput = document.getElementById('upload-date-input');
       if (!family || !daySelect || !dateInput) return;
 
-      if (isUploadAutoRestart && !isAdminMode) {
+      if (isUploadAutoRestart) {
         dateInput.value = getTodayYMD();
         return;
       }
-
       const selectedDay = Number(daySelect.value) || 1;
       const calculatedDate = addDaysToYMD(family.startDate, selectedDay - 1);
       dateInput.value = calculatedDate <= SEASON_END_STR ? calculatedDate : SEASON_END_STR;
@@ -2468,38 +2532,7 @@
 
     function handleAdminTargetFamilyChange() {
       const targetFam = getUploadTargetFamily();
-      if (targetFam) {
-        populateUploadModalForFamily(targetFam, null);
-      }
-    }
-
-    function openAdminLoginModal() {
-      const input = document.getElementById('admin-password-input');
-      if (input) input.value = '';
-      openModal('modal-admin-login');
-    }
-
-    function handleAdminLogin(e) {
-      e.preventDefault();
-      const pw = document.getElementById('admin-password-input').value.trim();
-      if (pw !== ADMIN_PASSCODE) {
-        showToast('관리자 비밀번호가 일치하지 않습니다.');
-        return;
-      }
-      isAdminMode = true;
-      closeModal('modal-admin-login');
-      renderAll();
-      showToast('관리자 모드가 활성화되었습니다.');
-    }
-
-    function toggleAdminMode() {
-      if (isAdminMode) {
-        isAdminMode = false;
-        renderAll();
-        showToast('관리자 모드가 종료되었습니다.');
-      } else {
-        openAdminLoginModal();
-      }
+      if (targetFam) populateUploadModalForFamily(targetFam, null);
     }
 
     function openUploadModal(targetDay = null, targetFamilyId = null) {
@@ -2509,23 +2542,22 @@
         return;
       }
 
-      if (appState.families.length === 0) {
-        showToast('등록된 가정이 없습니다. 먼저 가정을 등록해 주세요.');
-        openAccountLoginModal();
-        return;
-      }
-
       const initialFamily = (isAdminMode && targetFamilyId)
         ? (appState.families.find(f => f.id === targetFamilyId) || getCurrentFamily())
         : getCurrentFamily();
 
-      if (!initialFamily) return;
-
-      if (!isAdminMode && appState.loggedInAccount?.familyId !== initialFamily.id) {
-        showToast('로그인한 본인 가정의 인증만 업로드할 수 있습니다.');
-        openAccountLoginModal(initialFamily.id);
+      if (!initialFamily) {
+        showToast('먼저 가정을 등록해 주세요.');
+        openAccountLoginModal();
         return;
       }
+
+      const streak = getFamilyStreakStatus(initialFamily);
+      // 일반 사용자이고 하루라도 빠진 날이 있으면 -> 오늘 날짜가 새로운 1일차로 자동 재시작
+      isUploadAutoRestart = Boolean(!isAdminMode && streak.isBroken);
+
+      const restartNotice = document.getElementById('upload-restart-notice');
+      if (restartNotice) restartNotice.classList.toggle('hidden', !isUploadAutoRestart);
 
       const adminBadge = document.getElementById('upload-admin-badge');
       const adminWrapper = document.getElementById('upload-admin-family-wrapper');
@@ -2536,8 +2568,8 @@
         adminWrapper.classList.remove('hidden');
         adminFamSelect.innerHTML = appState.families.map(f => {
           const st = getFamilyStreakStatus(f);
-          const statusTag = st.isBroken ? ` (누락 ${st.missedDays.length}일)` : ` (${getCompletedDaysSet(f.id).size}/21일)`;
-          return `<option value="${f.id}" ${f.id === initialFamily.id ? 'selected' : ''}>${f.name}${statusTag}</option>`;
+          const tag = st.isBroken ? ` (누락 ${st.missedDays.length}일)` : ` (${getCompletedDaysSet(f.id).size}/21일)`;
+          return `<option value="${f.id}" ${f.id === initialFamily.id ? 'selected' : ''}>${f.name}${tag}</option>`;
         }).join('');
       } else {
         adminBadge.classList.add('hidden');
@@ -2552,69 +2584,58 @@
       const completedSet = getCompletedDaysSet(family.id);
       const streak = getFamilyStreakStatus(family);
       const todayStr = getTodayYMD();
-      const restartNotice = document.getElementById('upload-restart-notice');
-      const restartNoticeDesc = document.getElementById('upload-restart-notice-desc');
-      const selectEl = document.getElementById('upload-day-select');
-      const dateInput = document.getElementById('upload-date-input');
 
-      // 하루라도 빠졌으면 오늘 날짜가 새로운 1일차(첫 날)가 되도록 자동 세팅
-      isUploadAutoRestart = !isAdminMode && streak.isBroken;
+      document.getElementById('upload-family-subtitle').textContent = isUploadAutoRestart
+        ? `${family.name} · 오늘(${formatKoreanDateWithDay(todayStr)})부터 새로운 1일차 시작`
+        : `${family.name} · 시작일 ${formatKoreanDateWithDay(family.startDate)}`;
+
+      const selectEl = document.getElementById('upload-day-select');
+      let defaultDay = targetDay;
 
       if (isUploadAutoRestart) {
-        if (restartNotice) restartNotice.classList.remove('hidden');
-        if (restartNoticeDesc) {
-          restartNoticeDesc.textContent = `하루 이상 빠진 날이 있어 저장 시 이전 기록이 초기화되고, 오늘(${formatKoreanDateWithDay(todayStr)})이 새로운 1일차로 시작됩니다.`;
+        defaultDay = 1;
+      } else if (!defaultDay) {
+        if (isAdminMode && streak.missedDays.length > 0) {
+          defaultDay = streak.missedDays[0];
+        } else {
+          // 오늘 날짜에 해당하는 일차를 우선 선택
+          const todayDiff = diffDaysYMD(family.startDate, todayStr);
+          if (todayDiff >= 0 && todayDiff < 21) {
+            defaultDay = todayDiff + 1;
+          } else {
+            defaultDay = streak.nextRequiredDay || 1;
+          }
         }
-        document.getElementById('upload-family-subtitle').textContent = `${family.name} · 오늘(${formatKoreanDateWithDay(todayStr)})부터 새 1일차 시작`;
-        selectEl.innerHTML = `<option value="1" selected>1일차 (${formatShortMonthDay(todayStr)} · 새 시작)</option>`;
+      }
+
+      const baseStartDate = isUploadAutoRestart ? todayStr : family.startDate;
+      selectEl.innerHTML = Array.from({ length: 21 }, (_, idx) => {
+        const d = idx + 1;
+        const isDone = !isUploadAutoRestart && completedSet.has(d);
+        const isMiss = !isUploadAutoRestart && !isDone && streak.missedDays.includes(d);
+        const statusMark = isDone ? ' (인증됨)' : (isMiss ? ' [누락]' : '');
+        const dateHint = formatShortMonthDay(addDaysToYMD(baseStartDate, d - 1));
+        return `<option value="${d}" ${d === defaultDay ? 'selected' : ''}>${d}일차 (${dateHint})${statusMark}</option>`;
+      }).join('');
+
+      const dateInput = document.getElementById('upload-date-input');
+      if (isUploadAutoRestart || !targetDay) {
         dateInput.value = todayStr;
       } else {
-        if (restartNotice) restartNotice.classList.add('hidden');
-        document.getElementById('upload-family-subtitle').textContent = `${family.name} · 시작일 ${formatKoreanDateWithDay(family.startDate)}`;
-
-        let defaultDay = targetDay;
-        if (!defaultDay) {
-          if (isAdminMode && streak.missedDays.length > 0) {
-            defaultDay = streak.missedDays[0];
-          } else {
-            defaultDay = streak.expectedDayToday;
-          }
-          if (!defaultDay) defaultDay = 1;
-        }
-
-        selectEl.innerHTML = Array.from({ length: 21 }, (_, idx) => {
-          const d = idx + 1;
-          const isDone = completedSet.has(d);
-          const isMiss = !isDone && streak.missedDays.includes(d);
-          const statusMark = isDone ? ' (인증됨)' : (isMiss ? ' [미업로드·누락]' : '');
-          const dateHint = formatShortMonthDay(addDaysToYMD(family.startDate, d - 1));
-          return `<option value="${d}" ${d === defaultDay ? 'selected' : ''}>${d}일차 (${dateHint})${statusMark}</option>`;
-        }).join('');
-
-        // 오늘의 가정예배 인증 올리기 버튼(targetDay === null)을 누르면 오늘 날짜로 바로 세팅
-        if (!targetDay && !isAdminMode) {
-          dateInput.value = todayStr;
-        } else {
-          syncUploadDateWithSelectedDay();
-        }
+        syncUploadDateWithSelectedDay();
       }
 
-      const activeDay = Number(selectEl.value) || 1;
       const existingPost = isUploadAutoRestart
         ? null
-        : appState.posts.find(p => p.familyId === family.id && Number(p.day) === activeDay);
+        : appState.posts.find(p => p.familyId === family.id && Number(p.day) === defaultDay);
 
-      const timeInput = document.getElementById('upload-time-input');
-      if (timeInput) {
-        timeInput.value = existingPost?.time || formatTimeHM(new Date());
-      }
-
+      document.getElementById('upload-time-input').value = existingPost?.time || formatTimeHM(new Date());
       tempUploadedImage = existingPost ? existingPost.image : '';
+
       const previewImg = document.getElementById('upload-preview-img');
       const placeholder = document.getElementById('upload-placeholder');
-
       if (tempUploadedImage) {
-        previewImg.onerror = () => handleWorshipImgError(previewImg, activeDay);
+        previewImg.onerror = () => handleWorshipImgError(previewImg, defaultDay);
         previewImg.src = tempUploadedImage;
         previewImg.classList.remove('hidden');
         placeholder.classList.add('hidden');
@@ -2625,10 +2646,7 @@
         placeholder.classList.remove('hidden');
       }
 
-      const defaultAdminNote = (!existingPost && isAdminMode && streak.missedDays.includes(activeDay))
-        ? `[관리자 확인 등록] ${formatKoreanDateWithDay(addDaysToYMD(family.startDate, activeDay - 1))} 가정예배를 은혜 가운데 드렸습니다.`
-        : '';
-      document.getElementById('upload-note-input').value = existingPost ? existingPost.note : defaultAdminNote;
+      document.getElementById('upload-note-input').value = existingPost ? existingPost.note : '';
       document.getElementById('upload-photo-file').value = '';
     }
 
@@ -2666,8 +2684,93 @@
       reader.readAsDataURL(file);
     }
 
+    async function handleUploadPost(e) {
+      e.preventDefault();
+      const family = getUploadTargetFamily();
+      if (!family) return;
+
+      const wasCompletedBefore = getCompletedDaysSet(family.id).size >= 21;
+      let day = Number(document.getElementById('upload-day-select').value);
+      const date = document.getElementById('upload-date-input').value;
+      const time = document.getElementById('upload-time-input').value || formatTimeHM(new Date());
+      const note = document.getElementById('upload-note-input').value.trim();
+
+      // 하루 이상 빠져서 자동 재시작인 경우: 이전 기록 정리 후 오늘이 새로운 1일차
+      if (isUploadAutoRestart) {
+        day = 1;
+        const oldPosts = appState.posts.filter(p => p.familyId === family.id);
+        appState.posts = appState.posts.filter(p => p.familyId !== family.id);
+        family.startDate = date;
+        await saveFamilyToFirestore(family);
+
+        if (fbUser && fbDb && oldPosts.length > 0 && window.__firebaseModules?.writeBatch) {
+          try {
+            const { writeBatch } = window.__firebaseModules;
+            const batch = writeBatch(fbDb);
+            oldPosts.forEach(p => batch.delete(getPublicDocRef('posts', p.id)));
+            await batch.commit();
+          } catch (err) {
+            console.warn('이전 기록 정리 오류:', err);
+          }
+        }
+        isUploadAutoRestart = false;
+      } else if (day === 1 && date && getCompletedDaysSet(family.id).size === 0) {
+        family.startDate = date;
+        await saveFamilyToFirestore(family);
+      }
+
+      const existingIndex = appState.posts.findIndex(p => p.familyId === family.id && Number(p.day) === day);
+      let savedPost = null;
+
+      if (existingIndex >= 0) {
+        appState.posts[existingIndex] = {
+          ...appState.posts[existingIndex],
+          familyName: family.name,
+          familyAvatar: family.avatar || '',
+          date,
+          time,
+          image: tempUploadedImage || appState.posts[existingIndex].image,
+          note
+        };
+        savedPost = appState.posts[existingIndex];
+      } else {
+        savedPost = {
+          id: 'post-' + Date.now(),
+          familyId: family.id,
+          familyName: family.name,
+          familyAvatar: family.avatar || '',
+          day,
+          date,
+          time,
+          image: tempUploadedImage || createWorshipSvgDataUrl((day - 1) % 4, day),
+          note,
+          likes: 0,
+          likedByMe: false,
+          likedByUids: [],
+          comments: []
+        };
+        appState.posts.unshift(savedPost);
+      }
+
+      appState.posts.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '') || Number(b.day) - Number(a.day));
+      await savePostToFirestore(savedPost);
+      closeModal('modal-upload');
+      renderAll();
+
+      const completedNow = getCompletedDaysSet(family.id).size;
+      if (!wasCompletedBefore && completedNow >= 21) {
+        showToast(`축하합니다! ${family.name}의 21일 세 이레 완주가 기록되었습니다!`);
+        setTimeout(() => openCertificateModal(family.id), 450);
+      } else {
+        showToast(`${family.name}의 ${day}일차 가정예배 인증이 저장되었습니다!`);
+      }
+    }
+
+    // =========================================================
+    // 7. 응원, 댓글, 상세 보기, 삭제 (관리자 비밀번호 재확인 포함)
+    // =========================================================
     async function toggleLike(postId) {
-      const post = findPostById(postId);
+      const post = appState.posts.find(p => p.id === postId);
       if (!post) return;
 
       const uid = fbUser?.uid || 'local-user';
@@ -2687,6 +2790,374 @@
       await savePostToFirestore(post);
     }
 
+    async function handleAddComment(e, postId) {
+      e.preventDefault();
+      const input = document.getElementById(`comment-input-${postId}`);
+      if (!input) return;
+      const text = input.value.trim();
+      if (!text) return;
+
+      const post = appState.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const fam = getCurrentFamily();
+      const authorName = appState.loggedInAccount?.familyName || fam?.name || '꿈꾸는성도';
+      if (!Array.isArray(post.comments)) post.comments = [];
+      post.comments.push({ author: authorName, text });
+      input.value = '';
+      renderAll();
+      await savePostToFirestore(post);
+      showToast('응원 댓글이 등록되었습니다.');
+    }
+
+    function openPostDetailModal(postId) {
+      const post = appState.posts.find(p => p.id === postId);
+      if (!post) return;
+
+      const detailImg = document.getElementById('detail-post-img');
+      detailImg.onerror = () => handleWorshipImgError(detailImg, post.day);
+      detailImg.src = post.image;
+      document.getElementById('detail-post-badge').textContent = `${post.day}일차`;
+      document.getElementById('detail-post-family').textContent = post.familyName;
+      document.getElementById('detail-post-date').textContent = formatPostDateTime(post);
+      document.getElementById('detail-post-note').textContent = post.note;
+
+      const avatarEl = document.getElementById('detail-post-avatar');
+      const avatarUrl = getFamilyAvatar(post.familyId, post.familyAvatar);
+      avatarEl.innerHTML = renderAvatarContentHtml(avatarUrl, post.familyName);
+
+      const editBtn = document.getElementById('detail-edit-btn');
+      const deleteBtn = document.getElementById('detail-delete-btn');
+      const canManage = canManagePost(post);
+
+      editBtn.classList.toggle('hidden', !canManage);
+      editBtn.onclick = () => {
+        closeModal('modal-post-detail');
+        openUploadModal(Number(post.day), post.familyId);
+      };
+
+      deleteBtn.classList.toggle('hidden', !canManage);
+      deleteBtn.onclick = () => openDeletePostModal(post.id);
+
+      openModal('modal-post-detail');
+    }
+
+    function openDeletePostModal(postId) {
+      const post = appState.posts.find(p => p.id === postId);
+      if (!post) return;
+      if (!canManagePost(post)) {
+        showToast('본인 가정의 피드 또는 관리자만 삭제할 수 있습니다.');
+        return;
+      }
+
+      pendingDeletePostId = postId;
+      document.getElementById('delete-post-confirm-desc').textContent =
+        `${post.familyName}의 ${post.day}일차 (${formatPostDateTime(post)}) 예배 기록이 영구 삭제됩니다.`;
+
+      const adminPwBox = document.getElementById('delete-post-admin-pw-box');
+      const adminPwInput = document.getElementById('delete-post-admin-pw');
+      if (isAdminMode) {
+        adminPwBox.classList.remove('hidden');
+        adminPwInput.required = true;
+        adminPwInput.value = '';
+      } else {
+        adminPwBox.classList.add('hidden');
+        adminPwInput.required = false;
+        adminPwInput.value = '';
+      }
+
+      openModal('modal-delete-post-confirm');
+    }
+
+    async function confirmDeletePost(e) {
+      if (e) e.preventDefault();
+      if (!pendingDeletePostId) return;
+
+      if (isAdminMode) {
+        const pw = document.getElementById('delete-post-admin-pw').value.trim();
+        const isValid = await verifyAdminPassword(pw);
+        if (!isValid) {
+          showToast('관리자 비밀번호가 일치하지 않습니다.');
+          return;
+        }
+      }
+
+      const postId = pendingDeletePostId;
+      pendingDeletePostId = null;
+      appState.posts = appState.posts.filter(p => p.id !== postId);
+      closeModal('modal-delete-post-confirm');
+      closeModal('modal-post-detail');
+      renderAll();
+
+      if (fbUser && fbDb && window.__firebaseModules?.deleteDoc) {
+        try {
+          const { deleteDoc } = window.__firebaseModules;
+          await deleteDoc(getPublicDocRef('posts', postId));
+        } catch (err) {
+          console.warn('피드 삭제 오류:', err);
+        }
+      }
+      showToast('예배 피드가 삭제되었습니다.');
+    }
+
+    function openResetConfirmModal() {
+      const dateInput = document.getElementById('reset-new-start-date');
+      if (dateInput) dateInput.value = getTodayYMD();
+      openModal('modal-reset-confirm');
+    }
+
+    async function handleResetFamilyProgress(e) {
+      e.preventDefault();
+      const family = getCurrentFamily();
+      if (!family) return;
+      const newStartDate = document.getElementById('reset-new-start-date').value;
+      if (!newStartDate) return;
+
+      const targetPosts = appState.posts.filter(p => p.familyId === family.id);
+      appState.posts = appState.posts.filter(p => p.familyId !== family.id);
+      family.startDate = newStartDate;
+
+      if (fbUser && fbDb && window.__firebaseModules?.writeBatch) {
+        try {
+          const { writeBatch } = window.__firebaseModules;
+          const batch = writeBatch(fbDb);
+          targetPosts.forEach(p => batch.delete(getPublicDocRef('posts', p.id)));
+          batch.set(getPublicDocRef('families', family.id), {
+            startDate: newStartDate
+          }, { merge: true });
+          await batch.commit();
+        } catch (err) {
+          console.warn('리셋 저장 오류:', err);
+        }
+      }
+
+      closeModal('modal-reset-confirm');
+      renderAll();
+      showToast(`${family.name}의 기록이 초기화되어 ${formatKoreanDateWithDay(newStartDate)}부터 다시 시작합니다.`);
+    }
+
+    // =========================================================
+    // 8. 관리자 기능 (로그인, 비밀번호 변경, 로고, 공지, 삭제)
+    // =========================================================
+    async function openAdminLoginModal() {
+      const pwInput = document.getElementById('admin-password-input');
+      const confirmBox = document.getElementById('admin-password-confirm-box');
+      const confirmInput = document.getElementById('admin-password-confirm-input');
+      const titleEl = document.getElementById('admin-login-title');
+      const subEl = document.getElementById('admin-login-subtitle');
+      const labelEl = document.getElementById('admin-password-label');
+      const submitBtn = document.getElementById('admin-login-submit-btn');
+
+      pwInput.value = '';
+      confirmInput.value = '';
+
+      const storedHash = await fetchAdminPasswordHash();
+      isAdminInitialSetup = !storedHash;
+
+      if (isAdminInitialSetup) {
+        titleEl.textContent = '최초 관리자 비밀번호 설정';
+        subEl.textContent = 'Firebase에 저장할 관리자 비밀번호를 설정해 주세요';
+        labelEl.textContent = '새 관리자 비밀번호 (4자 이상)';
+        pwInput.placeholder = '사용할 관리자 비밀번호 입력';
+        confirmBox.classList.remove('hidden');
+        confirmInput.required = true;
+        submitBtn.textContent = '비밀번호 저장 후 관리자 모드 시작';
+      } else {
+        titleEl.textContent = '관리자 모드 인증';
+        subEl.textContent = '교역자·담당자 전용 관리 기능';
+        labelEl.textContent = '관리자 비밀번호 입력';
+        pwInput.placeholder = '관리자 비밀번호 입력';
+        confirmBox.classList.add('hidden');
+        confirmInput.required = false;
+        submitBtn.textContent = '관리자 모드 활성화';
+      }
+
+      openModal('modal-admin-login');
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const pw = document.getElementById('admin-password-input').value.trim();
+
+      if (isAdminInitialSetup) {
+        const confirmPw = document.getElementById('admin-password-confirm-input').value.trim();
+        if (pw.length < 4) {
+          showToast('관리자 비밀번호는 4자 이상으로 설정해 주세요.');
+          return;
+        }
+        if (pw !== confirmPw) {
+          showToast('비밀번호 확인이 일치하지 않습니다.');
+          return;
+        }
+        try {
+          const hashStr = await hashSecret(pw);
+          await saveAdminPasswordHash(hashStr);
+          isAdminInitialSetup = false;
+          isAdminMode = true;
+          closeModal('modal-admin-login');
+          renderAll();
+          showToast('관리자 비밀번호가 Firebase에 안전하게 저장되었습니다.');
+        } catch (err) {
+          console.warn('관리자 비밀번호 저장 오류:', err);
+          showToast('비밀번호 저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.');
+        }
+        return;
+      }
+
+      const isValid = await verifyAdminPassword(pw);
+      if (!isValid) {
+        showToast('관리자 비밀번호가 일치하지 않습니다.');
+        return;
+      }
+      isAdminMode = true;
+      closeModal('modal-admin-login');
+      renderAll();
+      showToast('관리자 모드가 활성화되었습니다.');
+    }
+
+    function openChangeAdminPwModal() {
+      if (!isAdminMode) return;
+      document.getElementById('change-admin-pw-current').value = '';
+      document.getElementById('change-admin-pw-new').value = '';
+      document.getElementById('change-admin-pw-confirm').value = '';
+      openModal('modal-admin-pw-change');
+    }
+
+    async function handleChangeAdminPassword(e) {
+      e.preventDefault();
+      if (!isAdminMode) return;
+
+      const currentPw = document.getElementById('change-admin-pw-current').value.trim();
+      const newPw = document.getElementById('change-admin-pw-new').value.trim();
+      const confirmPw = document.getElementById('change-admin-pw-confirm').value.trim();
+
+      const isCurrentValid = await verifyAdminPassword(currentPw);
+      if (!isCurrentValid) {
+        showToast('현재 관리자 비밀번호가 일치하지 않습니다.');
+        return;
+      }
+      if (newPw.length < 4) {
+        showToast('새 비밀번호는 4자 이상으로 입력해 주세요.');
+        return;
+      }
+      if (newPw !== confirmPw) {
+        showToast('새 비밀번호 확인이 일치하지 않습니다.');
+        return;
+      }
+
+      try {
+        const newHash = await hashSecret(newPw);
+        await saveAdminPasswordHash(newHash);
+        closeModal('modal-admin-pw-change');
+        showToast('관리자 비밀번호가 변경되어 Firebase에 저장되었습니다.');
+      } catch (err) {
+        console.warn('관리자 비밀번호 변경 오류:', err);
+        showToast('비밀번호 변경 중 오류가 발생했습니다.');
+      }
+    }
+
+    function toggleAdminMode() {
+      if (isAdminMode) {
+        isAdminMode = false;
+        renderAll();
+        showToast('관리자 모드가 종료되었습니다.');
+      } else {
+        openAdminLoginModal();
+      }
+    }
+
+    // 타이틀 로고 설정 모달
+    function renderLogoEditPreview() {
+      const box = document.getElementById('logo-edit-preview-box');
+      if (!box) return;
+      if (tempChurchLogo) {
+        box.className = 'w-10 h-10 rounded-xl bg-white border border-cobalt-border p-1 flex items-center justify-center shrink-0 overflow-hidden';
+        box.innerHTML = `<img src="${tempChurchLogo}" alt="로고 미리보기" class="w-full h-full object-contain" />`;
+      } else {
+        box.className = 'w-10 h-10 rounded-xl bg-cobalt-accent text-white flex items-center justify-center shrink-0 overflow-hidden';
+        box.innerHTML = `<i data-lucide="flame" class="w-5 h-5"></i>`;
+        refreshIcons();
+      }
+    }
+
+    function openLogoEditModal() {
+      if (!isAdminMode) return;
+      tempChurchLogo = appState.churchLogo || '';
+      document.getElementById('logo-edit-file-input').value = '';
+      renderLogoEditPreview();
+      openModal('modal-logo-edit');
+    }
+
+    function handleLogoFileChange(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      compressLogoImage(file, (dataUrl) => {
+        tempChurchLogo = dataUrl;
+        renderLogoEditPreview();
+      });
+    }
+
+    function resetTempLogo() {
+      tempChurchLogo = '';
+      document.getElementById('logo-edit-file-input').value = '';
+      renderLogoEditPreview();
+    }
+
+    async function handleSaveLogo(e) {
+      e.preventDefault();
+      if (!isAdminMode) return;
+      appState.churchLogo = tempChurchLogo || '';
+
+      if (fbUser && fbDb) {
+        const { setDoc } = window.__firebaseModules;
+        try {
+          await setDoc(getPublicDocRef('settings', 'branding'), {
+            logoDataUrl: appState.churchLogo,
+            updatedAt: new Date().toISOString()
+          }, { merge: true });
+        } catch (err) {
+          console.warn('로고 저장 오류:', err);
+        }
+      }
+
+      closeModal('modal-logo-edit');
+      renderHeaderLogo();
+      refreshIcons();
+      showToast(appState.churchLogo ? '타이틀 로고 이미지가 저장되었습니다.' : '기본 아이콘으로 복원되었습니다.');
+    }
+
+    // 공지사항 수정
+    function openNoticeEditModal() {
+      const notice = appState.notice || DEFAULT_NOTICE;
+      document.getElementById('notice-edit-title').value = notice.title || '';
+      document.getElementById('notice-edit-body').value = (notice.items || []).join('\n');
+      openModal('modal-notice-edit');
+    }
+
+    async function handleSaveNotice(e) {
+      e.preventDefault();
+      const title = document.getElementById('notice-edit-title').value.trim();
+      const items = document.getElementById('notice-edit-body').value.trim().split('\n').map(s => s.trim()).filter(Boolean);
+      if (!title || items.length === 0) return;
+
+      const updatedNotice = { title, items, updatedAt: getTodayYMD() };
+      appState.notice = updatedNotice;
+
+      if (fbUser && fbDb) {
+        const { setDoc } = window.__firebaseModules;
+        try {
+          await setDoc(getPublicDocRef('settings', 'notice'), updatedNotice, { merge: true });
+        } catch (err) {
+          console.warn('공지 저장 오류:', err);
+        }
+      }
+
+      closeModal('modal-notice-edit');
+      renderNoticeBoard();
+      refreshIcons();
+      showToast('공지사항이 저장되었습니다.');
+    }
+
     async function resetAllLikesToZero() {
       if (!isAdminMode) return;
       appState.posts.forEach(p => {
@@ -2701,169 +3172,51 @@
           const { writeBatch } = window.__firebaseModules;
           const batch = writeBatch(fbDb);
           appState.posts.forEach(p => {
-            batch.set(getPublicDocRef('posts', p.id), {
-              likes: 0,
-              likedByUids: []
-            }, { merge: true });
+            batch.set(getPublicDocRef('posts', p.id), { likes: 0, likedByUids: [] }, { merge: true });
           });
           await batch.commit();
         } catch (err) {
-          console.warn('응원 수 초기화 저장 오류:', err);
+          console.warn('응원 초기화 오류:', err);
         }
       }
-      showToast('모든 피드의 아멘 · 응원해요 숫자가 0으로 초기화되었습니다.');
+      showToast('모든 피드의 응원 수가 0으로 초기화되었습니다.');
     }
 
-    function openDeletePostModal(postId) {
-      const post = findPostById(postId);
-      if (!post) return;
-      if (!canManagePost(post)) {
-        showToast('본인 가정의 피드 또는 관리자만 삭제할 수 있습니다.');
-        return;
-      }
-      pendingDeletePostId = postId;
-      const descEl = document.getElementById('delete-post-confirm-desc');
-      if (descEl) {
-        descEl.textContent = `${post.familyName}의 ${post.day}일차 (${formatPostDateTime(post)}) 예배 기록이 영구 삭제됩니다.`;
-      }
-
-      const pwWrap = document.getElementById('delete-post-admin-pw-wrap');
-      const pwInput = document.getElementById('delete-post-admin-pw');
-      if (pwWrap && pwInput) {
-        pwInput.value = '';
-        if (isAdminMode) {
-          pwWrap.classList.remove('hidden');
-          pwInput.required = true;
-        } else {
-          pwWrap.classList.add('hidden');
-          pwInput.required = false;
-        }
-      }
-
-      openModal('modal-delete-post-confirm');
-    }
-
-    async function confirmDeletePost(e) {
-      if (e) e.preventDefault();
-      if (!pendingDeletePostId) return;
-
-      if (isAdminMode) {
-        const pw = document.getElementById('delete-post-admin-pw')?.value.trim() || '';
-        if (pw !== ADMIN_PASSCODE) {
-          showToast('관리자 비밀번호가 일치하지 않습니다.');
-          return;
-        }
-      }
-
-      const postId = pendingDeletePostId;
-      const targetPost = findPostById(postId);
-      pendingDeletePostId = null;
-
-      appState.posts = appState.posts.filter(p => p.id !== postId);
-      closeModal('modal-delete-post-confirm');
-      closeModal('modal-post-detail');
-      renderAll();
-
-      if (fbUser && fbDb && window.__firebaseModules?.deleteDoc) {
-        try {
-          const { deleteDoc } = window.__firebaseModules;
-          await deleteDoc(getPublicDocRef('posts', postId));
-        } catch (err) {
-          console.warn('피드 클라우드 삭제 오류:', err);
-        }
-      }
-
-      if (targetPost) {
-        showToast(`${targetPost.familyName}의 ${targetPost.day}일차 피드가 삭제되었습니다.`);
-      } else {
-        showToast('피드가 삭제되었습니다.');
-      }
-    }
-
-    function openAdminResetEmptyModal() {
-      if (!isAdminMode) return;
-      const pwInput = document.getElementById('reset-all-admin-pw');
-      if (pwInput) pwInput.value = '';
-      openModal('modal-admin-reset-example');
-    }
-
-    async function confirmResetAllDataEmpty(e) {
-      if (e) e.preventDefault();
-      if (!isAdminMode) return;
-
-      const pw = document.getElementById('reset-all-admin-pw')?.value.trim() || '';
-      if (pw !== ADMIN_PASSCODE) {
-        showToast('관리자 비밀번호가 일치하지 않습니다.');
-        return;
-      }
-
-      appState.families = [];
-      appState.posts = [];
-      appState.currentFamilyId = '';
-      appState.loggedInAccount = null;
-      currentTab = 'all';
-
-      if (fbUser && fbDb && window.__firebaseModules?.getDocs && window.__firebaseModules?.writeBatch) {
-        try {
-          const { getDocs, writeBatch } = window.__firebaseModules;
-          const famSnap = await getDocs(getPublicColRef('families'));
-          const postSnap = await getDocs(getPublicColRef('posts'));
-          const batch = writeBatch(fbDb);
-          famSnap.forEach(docItem => batch.delete(docItem.ref));
-          postSnap.forEach(docItem => batch.delete(docItem.ref));
-          await batch.commit();
-        } catch (err) {
-          console.warn('전체 데이터 삭제 클라우드 오류:', err);
-        }
-      }
-
-      await persistUserSessionToFirestore();
-      closeModal('modal-admin-reset-example');
-      renderAll();
-      showToast('모든 참여 가정과 예배 사진 데이터가 완전히 삭제되었습니다.');
-    }
-
+    // 개별 등록 가정 삭제 (비밀번호 재확인)
     function openDeleteFamilyModal(familyId) {
       if (!isAdminMode) return;
       const fam = appState.families.find(f => f.id === familyId);
       if (!fam) return;
-
       pendingDeleteFamilyId = familyId;
-      const descEl = document.getElementById('delete-family-confirm-desc');
-      const postCount = getPostsByFamily(familyId).length;
-      if (descEl) {
-        descEl.textContent = `'${fam.name}' 계정과 등록된 예배 기록 ${postCount}건이 모두 영구 삭제됩니다.`;
-      }
-      const pwInput = document.getElementById('delete-family-admin-pw');
-      if (pwInput) pwInput.value = '';
-
+      document.getElementById('delete-family-confirm-desc').textContent =
+        `"${fam.name}" 및 해당 가정의 모든 예배 기록이 영구 삭제됩니다.`;
+      document.getElementById('delete-family-admin-pw').value = '';
       openModal('modal-delete-family-confirm');
     }
 
     async function confirmDeleteFamily(e) {
-      if (e) e.preventDefault();
+      e.preventDefault();
       if (!isAdminMode || !pendingDeleteFamilyId) return;
 
-      const pw = document.getElementById('delete-family-admin-pw')?.value.trim() || '';
-      if (pw !== ADMIN_PASSCODE) {
+      const pw = document.getElementById('delete-family-admin-pw').value.trim();
+      const isValid = await verifyAdminPassword(pw);
+      if (!isValid) {
         showToast('관리자 비밀번호가 일치하지 않습니다.');
         return;
       }
 
       const famId = pendingDeleteFamilyId;
-      const targetFam = appState.families.find(f => f.id === famId);
-      const targetPosts = appState.posts.filter(p => p.familyId === famId);
       pendingDeleteFamilyId = null;
 
+      const targetPosts = appState.posts.filter(p => p.familyId === famId);
       appState.families = appState.families.filter(f => f.id !== famId);
       appState.posts = appState.posts.filter(p => p.familyId !== famId);
 
-      if (appState.loggedInAccount && appState.loggedInAccount.familyId === famId) {
+      if (appState.loggedInAccount?.familyId === famId) {
         appState.loggedInAccount = null;
-        currentTab = 'all';
-      }
-      if (appState.currentFamilyId === famId) {
-        appState.currentFamilyId = appState.families[0]?.id || '';
+        appState.currentFamilyId = '';
+        if (currentTab === 'my') currentTab = 'all';
+        await persistUserSessionToFirestore();
       }
 
       if (fbUser && fbDb && window.__firebaseModules?.writeBatch) {
@@ -2874,228 +3227,63 @@
           targetPosts.forEach(p => batch.delete(getPublicDocRef('posts', p.id)));
           await batch.commit();
         } catch (err) {
-          console.warn('등록 가정 클라우드 삭제 오류:', err);
+          console.warn('가정 삭제 오류:', err);
         }
       }
 
-      await persistUserSessionToFirestore();
       closeModal('modal-delete-family-confirm');
       closeModal('modal-family');
       renderAll();
-      showToast(`${targetFam ? targetFam.name : '선택한 가정'}이(가) 삭제되었습니다.`);
+      showToast('선택한 가정과 기록이 삭제되었습니다.');
     }
 
-    function openResetConfirmModal() {
-      const dateInput = document.getElementById('reset-new-start-date');
-      if (dateInput) {
-        dateInput.value = getTodayYMD();
-      }
-      openModal('modal-reset-confirm');
+    // 전체 데이터 삭제 (비밀번호 재확인)
+    function openWipeAllConfirmModal() {
+      if (!isAdminMode) return;
+      document.getElementById('wipe-all-admin-pw').value = '';
+      openModal('modal-wipe-all-confirm');
     }
 
-    async function handleResetFamilyProgress(e) {
+    async function confirmWipeAllData(e) {
       e.preventDefault();
-      const family = getCurrentFamily();
-      if (!family) return;
-      const newStartDate = document.getElementById('reset-new-start-date').value;
-      if (!newStartDate) return;
+      if (!isAdminMode) return;
 
-      if (newStartDate < SEASON_START_STR || addDaysToYMD(newStartDate, 20) > SEASON_END_STR) {
-        showToast('운영 기한 내에 완주할 수 있는 시작일을 선택해 주세요.');
+      const pw = document.getElementById('wipe-all-admin-pw').value.trim();
+      const isValid = await verifyAdminPassword(pw);
+      if (!isValid) {
+        showToast('관리자 비밀번호가 일치하지 않습니다.');
         return;
       }
 
-      const targetPosts = appState.posts.filter(p => p.familyId === family.id);
-      appState.posts = appState.posts.filter(p => p.familyId !== family.id);
-      family.startDate = newStartDate;
-
-      if (fbUser && fbDb && window.__firebaseModules?.writeBatch) {
+      if (fbUser && fbDb && window.__firebaseModules?.getDocs && window.__firebaseModules?.writeBatch) {
         try {
-          const { writeBatch } = window.__firebaseModules;
+          const { getDocs, writeBatch } = window.__firebaseModules;
           const batch = writeBatch(fbDb);
-          targetPosts.forEach(p => {
-            batch.delete(getPublicDocRef('posts', p.id));
-          });
-          batch.set(getPublicDocRef('families', family.id), {
-            id: family.id,
-            name: family.name,
-            startDate: newStartDate,
-            pin: family.pin || '0000',
-            representative: family.representative || family.name.replace(' 가정', ''),
-            avatar: family.avatar || ''
-          }, { merge: true });
+          const famSnap = await getDocs(getPublicColRef('families'));
+          famSnap.forEach(d => batch.delete(d.ref));
+          const postSnap = await getDocs(getPublicColRef('posts'));
+          postSnap.forEach(d => batch.delete(d.ref));
           await batch.commit();
         } catch (err) {
-          console.warn('리셋 클라우드 저장 오류:', err);
+          console.warn('전체 삭제 오류:', err);
         }
       }
 
-      closeModal('modal-reset-confirm');
+      appState.families = [];
+      appState.posts = [];
+      appState.loggedInAccount = null;
+      appState.currentFamilyId = '';
+      currentTab = 'all';
+      await persistUserSessionToFirestore();
+
+      closeModal('modal-wipe-all-confirm');
       renderAll();
-      showToast(`${family.name}의 기록이 초기화되었습니다. ${formatKoreanDateWithDay(newStartDate)}부터 1일차를 다시 시작합니다.`);
+      showToast('모든 가정 및 피드 데이터가 완전히 삭제되었습니다.');
     }
 
-    async function handleUploadPost(e) {
-      e.preventDefault();
-      const family = getUploadTargetFamily();
-      if (!family) return;
-
-      const wasCompletedBefore = getCompletedDaysSet(family.id).size >= 21;
-      let day = Number(document.getElementById('upload-day-select').value) || 1;
-      const date = document.getElementById('upload-date-input').value;
-      const time = document.getElementById('upload-time-input')?.value || formatTimeHM(new Date());
-      const note = document.getElementById('upload-note-input').value.trim();
-
-      if (date < SEASON_START_STR || date > SEASON_END_STR) {
-        showToast('예배 인증 날짜는 운영 기한 내여야 합니다.');
-        return;
-      }
-
-      // 하루라도 빠진 상태에서 올리면 이전 기록을 정리하고 오늘(선택 날짜)이 새로운 1일차(첫 날)가 됨
-      if (isUploadAutoRestart && !isAdminMode) {
-        if (addDaysToYMD(date, 20) > SEASON_END_STR) {
-          showToast('운영 기한 내 완주를 위해 2027년 12월 11일 이전 시작일이어야 합니다.');
-          return;
-        }
-        const prevPosts = appState.posts.filter(p => p.familyId === family.id);
-        appState.posts = appState.posts.filter(p => p.familyId !== family.id);
-        family.startDate = date;
-        day = 1;
-
-        if (fbUser && fbDb && window.__firebaseModules?.writeBatch) {
-          try {
-            const { writeBatch } = window.__firebaseModules;
-            const batch = writeBatch(fbDb);
-            prevPosts.forEach(p => batch.delete(getPublicDocRef('posts', p.id)));
-            await batch.commit();
-          } catch (err) {
-            console.warn('이전 기록 자동 초기화 오류:', err);
-          }
-        }
-        await saveFamilyToFirestore(family);
-      } else if (day === 1 && date && getCompletedDaysSet(family.id).size === 0) {
-        if (addDaysToYMD(date, 20) > SEASON_END_STR) {
-          showToast('운영 기한 내 완주를 위해 2027년 12월 11일 이전 시작일이어야 합니다.');
-          return;
-        }
-        family.startDate = date;
-        await saveFamilyToFirestore(family);
-      }
-
-      const existingIndex = appState.posts.findIndex(p => p.familyId === family.id && Number(p.day) === day);
-      let savedPost = null;
-
-      if (existingIndex >= 0) {
-        appState.posts[existingIndex] = {
-          ...appState.posts[existingIndex],
-          date,
-          time,
-          image: tempUploadedImage || appState.posts[existingIndex].image,
-          note
-        };
-        savedPost = appState.posts[existingIndex];
-      } else {
-        savedPost = {
-          id: 'post-' + Date.now(),
-          familyId: family.id,
-          familyName: family.name,
-          day,
-          date,
-          time,
-          image: tempUploadedImage || createWorshipSvgDataUrl((day - 1) % 4, day),
-          note,
-          likes: 0,
-          likedByMe: false,
-          likedByUids: [],
-          comments: []
-        };
-        appState.posts.unshift(savedPost);
-      }
-
-      appState.posts.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '') || Number(b.day) - Number(a.day));
-
-      const restartedNow = isUploadAutoRestart && !isAdminMode;
-      isUploadAutoRestart = false;
-
-      await savePostToFirestore(savedPost);
-      closeModal('modal-upload');
-      renderAll();
-
-      const completedNow = getCompletedDaysSet(family.id).size;
-      if (!wasCompletedBefore && completedNow >= 21) {
-        showToast(`축하합니다! ${family.name}의 21일 세 이레 완주가 기록되었습니다!`);
-        setTimeout(() => {
-          openCertificateModal(family.id);
-        }, 450);
-      } else if (restartedNow) {
-        showToast(`${formatKoreanDateWithDay(date)}이 새로운 1일차(첫 날)로 시작되었습니다!`);
-      } else if (isAdminMode) {
-        showToast(`[관리자 등록 완료] ${family.name}의 ${day}일차 예배 사진이 등록되었습니다.`);
-      } else {
-        showToast(`${family.name}의 ${day}일차 가정예배 인증이 저장되었습니다!`);
-      }
-    }
-
-    async function handleAddComment(e, postId) {
-      e.preventDefault();
-      const input = document.getElementById(`comment-input-${postId}`);
-      if (!input) return;
-      const text = input.value.trim();
-      if (!text) return;
-
-      const post = findPostById(postId);
-      if (!post) return;
-
-      const currentFamily = getCurrentFamily();
-      const authorName = appState.loggedInAccount?.familyName || currentFamily?.name || (isAdminMode ? '관리자' : '꿈꾸는성도');
-      if (!Array.isArray(post.comments)) post.comments = [];
-      post.comments.push({
-        author: authorName,
-        text
-      });
-      input.value = '';
-      renderAll();
-      await savePostToFirestore(post);
-      showToast('응원 댓글이 등록되었습니다.');
-    }
-
-    function openPostDetailModal(postId) {
-      const post = findPostById(postId);
-      if (!post) return;
-
-      const postFamily = appState.families.find(f => f.id === post.familyId);
-      const detailImg = document.getElementById('detail-post-img');
-      detailImg.onerror = () => handleWorshipImgError(detailImg, post.day);
-      detailImg.src = post.image;
-      document.getElementById('detail-post-badge').textContent = `${post.day}일차`;
-      const detailAvatarEl = document.getElementById('detail-post-avatar');
-      if (detailAvatarEl) {
-        detailAvatarEl.innerHTML = renderFamilyAvatarHtml(postFamily, post.familyName, 'w-8 h-8', 'text-xs');
-      }
-      document.getElementById('detail-post-family').textContent = post.familyName;
-      document.getElementById('detail-post-date').textContent = formatPostDateTime(post);
-      document.getElementById('detail-post-note').textContent = post.note;
-
-      const editBtn = document.getElementById('detail-edit-btn');
-      const deleteBtn = document.getElementById('detail-delete-btn');
-      const canManage = canManagePost(post);
-
-      editBtn.classList.toggle('hidden', !canManage);
-      editBtn.onclick = () => {
-        closeModal('modal-post-detail');
-        openUploadModal(Number(post.day), post.familyId);
-      };
-
-      if (deleteBtn) {
-        deleteBtn.classList.toggle('hidden', !canManage);
-        deleteBtn.onclick = () => {
-          openDeletePostModal(post.id);
-        };
-      }
-
-      openModal('modal-post-detail');
-    }
-
+    // =========================================================
+    // 9. 수료증 모달 및 이미지 저장 / 토스트 알림
+    // =========================================================
     function openCertificateModal(targetFamilyId = null) {
       const family = targetFamilyId
         ? (appState.families.find(f => f.id === targetFamilyId) || getCurrentFamily())
@@ -3111,7 +3299,6 @@
 
       const [ey, em, ed] = endDateStr.split('-');
       document.getElementById('cert-issue-date').textContent = `${ey}년 ${Number(em)}월 ${Number(ed)}일`;
-
       openModal('modal-certificate');
     }
 
