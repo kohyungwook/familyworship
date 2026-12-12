@@ -15,13 +15,11 @@
   <!-- Firebase SDK (v11.6.1 Modular) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     window.__firebaseModules = {
       initializeApp,
-      getAnalytics,
       getAuth,
       signInAnonymously,
       signInWithCustomToken,
@@ -108,14 +106,6 @@
       .no-print {
         display: none !important;
       }
-    }
-
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
     }
   </style>
 </head>
@@ -318,6 +308,123 @@
   </div>
 
   <!-- ========================================================= -->
+  <!-- 모달 1: 우리 가정 정보 / 관리자 등록 가정 관리 모달       -->
+  <!-- ========================================================= -->
+  <div id="modal-family" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border max-h-[92vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center">
+            <i data-lucide="home" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 id="modal-family-title" class="text-base font-bold text-cobalt-ink">우리 가정 정보</h3>
+            <p id="modal-family-subtitle" class="text-[11px] text-cobalt-muted">로그인된 우리 가정의 프로필 및 진행 현황</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-family')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div id="family-modal-account-status"></div>
+
+      <div id="family-modal-admin-section" class="hidden space-y-4">
+        <div>
+          <p class="text-xs font-bold text-cobalt-ink mb-2">등록된 가정 목록</p>
+          <div id="family-selector-list" class="space-y-2 max-h-52 overflow-y-auto pr-1"></div>
+        </div>
+
+        <form onsubmit="handleRegisterFamily(event, 'modal-family')" class="pt-3.5 border-t border-slate-100 space-y-2.5">
+          <p class="text-xs font-bold text-cobalt-ink">세 이레 가정예배 시작 등록 (관리자)</p>
+          <div>
+            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족구성원 이름(이름만 모두 적어주세요)</label>
+            <input type="text" id="input-family-rep" required placeholder="예 : 정주의정주원" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족 이름</label>
+            <input type="text" id="input-family-name" required placeholder="예: 은혜가득 가정" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">시작일</label>
+              <input type="date" id="input-family-start" required min="2026-01-01" max="2027-12-11" onchange="updateRegisterSchedulePreview()" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">비밀번호 (숫자 4자리)</label>
+              <input type="password" id="input-family-pin" required maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="예: 1234" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+            </div>
+          </div>
+          <p id="register-schedule-preview" class="text-[11px] font-medium text-cobalt-accent"></p>
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
+            가정 등록하기
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 모달 1-2: 가정 프로필 사진 · 이름 수정 모달               -->
+  <!-- ========================================================= -->
+  <div id="modal-edit-family" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-xl bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center">
+            <i data-lucide="user-pen" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-cobalt-ink">가정 프로필 · 이름 수정</h3>
+            <p class="text-[11px] text-cobalt-muted">변경 시 기존 피드에도 함께 반영됩니다</p>
+          </div>
+        </div>
+        <button onclick="closeModal('modal-edit-family')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleUpdateFamilyName(event)" class="space-y-3">
+        <div class="flex items-center gap-3 p-3 rounded-xl bg-cobalt-accentLight/50 border border-cobalt-border">
+          <div id="edit-family-avatar-preview" class="w-12 h-12 rounded-full bg-cobalt-accent text-white font-bold text-base flex items-center justify-center shrink-0 overflow-hidden border-2 border-white shadow-xs">
+            가
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-bold text-cobalt-ink">가정 프로필 사진</p>
+            <div class="flex items-center gap-1.5 mt-1">
+              <label for="edit-family-avatar-input" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-cobalt-accentLight text-cobalt-accent border border-cobalt-border text-[11px] font-bold transition-colors">
+                <span>사진 변경</span>
+              </label>
+              <button type="button" id="edit-family-avatar-reset" onclick="resetEditFamilyAvatar()" class="hidden px-2 py-1 rounded-lg bg-slate-200/70 text-cobalt-muted hover:text-rose-600 text-[11px] font-semibold">
+                삭제
+              </button>
+            </div>
+            <input type="file" id="edit-family-avatar-input" accept="image/*" onchange="handleEditFamilyAvatarChange(event)" class="hidden" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-cobalt-ink mb-1">가족구성원 이름(이름만 모두 적어주세요)</label>
+          <input type="text" id="edit-family-rep" required placeholder="예 : 정주의정주원" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-cobalt-ink mb-1">가족 이름</label>
+          <input type="text" id="edit-family-name" required oninput="renderEditFamilyAvatarPreview()" placeholder="예: 은혜가득 가정" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('modal-edit-family')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+            취소
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
+            저장하기
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
   <!-- 모달 7: 관리자 인증 / 최초 비밀번호 설정 모달             -->
   <!-- ========================================================= -->
   <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -421,27 +528,27 @@
         </button>
       </div>
 
-      <!-- [위 블록] 참여 중인 가족 목록 (삭제 버튼 없음) -->
-      <div class="bg-white rounded-2xl p-4 border border-cobalt-border shadow-xs space-y-2.5">
+      <!-- [위 블록] 참여 중인 가족 목록 (코발트색 박스 · 삭제 버튼 없음) -->
+      <div class="bg-cobalt-accentLight/80 rounded-2xl p-4 border-2 border-cobalt-accent/40 shadow-sm space-y-2.5">
         <div class="flex items-center justify-between">
           <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-cobalt-accent">
-            <span class="w-5 h-5 rounded-full bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center text-[11px]">1</span>
+            <span class="w-5 h-5 rounded-full bg-cobalt-accent text-white flex items-center justify-center text-[11px] shadow-2xs">1</span>
             <span>참여 중인 가족 목록</span>
           </span>
-          <span class="text-[10.5px] font-medium text-cobalt-muted">비밀번호 4자리 로그인</span>
+          <span class="text-[10.5px] font-semibold text-cobalt-accent bg-white border border-cobalt-border px-2 py-0.5 rounded-full">비밀번호 4자리 로그인</span>
         </div>
-        <p class="text-[11px] text-cobalt-muted">진행 중인 가정을 선택하신 후 4자리 비밀번호를 입력해 주세요.</p>
+        <p class="text-[11px] text-cobalt-deep/80">진행 중인 가정을 선택하신 후 4자리 비밀번호를 입력해 주세요.</p>
 
         <div id="quick-account-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
 
         <!-- 비밀번호 입력 폼 -->
-        <form id="quick-pin-form" onsubmit="handleQuickPinSubmit(event)" class="hidden mt-2.5 p-3.5 rounded-xl bg-cobalt-accentLight/80 border border-cobalt-border space-y-2.5">
+        <form id="quick-pin-form" onsubmit="handleQuickPinSubmit(event)" class="hidden mt-2.5 p-3.5 rounded-xl bg-white border border-cobalt-accent/40 shadow-2xs space-y-2.5">
           <div class="flex items-center justify-between">
             <span id="quick-pin-target-label" class="text-xs font-bold text-cobalt-ink">🔒 비밀번호 입력</span>
             <button type="button" onclick="cancelQuickPin()" class="text-[11px] text-cobalt-muted hover:text-cobalt-ink">취소</button>
           </div>
           <div class="flex gap-2">
-            <input type="password" id="quick-pin-input" maxlength="4" inputmode="numeric" pattern="\d{4}" required placeholder="숫자 4자리 입력" class="flex-1 px-3 py-2 text-sm text-center tracking-widest font-bold rounded-xl border border-cobalt-border bg-white focus:outline-none focus:border-cobalt-accent" />
+            <input type="password" id="quick-pin-input" maxlength="4" inputmode="numeric" pattern="\d{4}" required placeholder="숫자 4자리 입력" class="flex-1 px-3 py-2 text-sm text-center tracking-widest font-bold rounded-xl border border-cobalt-border bg-cobalt-accentLight/40 focus:outline-none focus:border-cobalt-accent" />
             <button type="submit" class="px-4 py-2 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shrink-0">
               로그인
             </button>
@@ -449,25 +556,25 @@
         </form>
       </div>
 
-      <!-- [아래 블록] 세 이레 가정예배 시작 등록 -->
-      <form onsubmit="handleCreateNewAccountFromLogin(event)" class="bg-white rounded-2xl p-4 border border-cobalt-border shadow-xs space-y-3">
+      <!-- [아래 블록] 세 이레 가정예배 시작 등록 (주황색 박스) -->
+      <form onsubmit="handleCreateNewAccountFromLogin(event)" class="bg-orange-50/90 rounded-2xl p-4 border-2 border-orange-300 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
-          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-cobalt-deep">
-            <span class="w-5 h-5 rounded-full bg-cobalt-deep text-white flex items-center justify-center text-[11px]">2</span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-700">
+            <span class="w-5 h-5 rounded-full bg-orange-500 text-white flex items-center justify-center text-[11px] shadow-2xs">2</span>
             <span>세 이레 가정예배 시작 등록</span>
           </span>
-          <span class="text-[10.5px] font-semibold text-cobalt-accent bg-cobalt-accentLight px-2 py-0.5 rounded-full">신규 참여</span>
+          <span class="text-[10.5px] font-semibold text-orange-700 bg-white border border-orange-200 px-2 py-0.5 rounded-full">신규 참여</span>
         </div>
 
         <!-- 가정 프로필 사진 선택 -->
-        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div id="new-acc-avatar-preview" class="w-11 h-11 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden border border-cobalt-border">
+        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white border border-orange-200">
+          <div id="new-acc-avatar-preview" class="w-11 h-11 rounded-full bg-orange-100 text-orange-600 font-bold text-sm flex items-center justify-center shrink-0 overflow-hidden border border-orange-200">
             <i data-lucide="camera" class="w-4 h-4"></i>
           </div>
           <div class="min-w-0 flex-1">
             <p class="text-[11px] font-bold text-cobalt-ink">가정 프로필 사진 (선택)</p>
             <div class="flex items-center gap-1.5 mt-1">
-              <label for="new-acc-avatar-input" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white hover:bg-cobalt-accentLight text-cobalt-accent border border-cobalt-border text-[10.5px] font-bold transition-colors">
+              <label for="new-acc-avatar-input" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 text-[10.5px] font-bold transition-colors">
                 <span>사진 선택</span>
               </label>
               <button type="button" id="new-acc-avatar-reset" onclick="resetNewFamilyAvatar()" class="hidden px-2 py-1 rounded-lg bg-slate-200/70 text-cobalt-muted hover:text-rose-600 text-[10.5px] font-semibold">
@@ -479,24 +586,24 @@
         </div>
 
         <div>
-          <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족구성원 이름(이름만 모두 적어주세요)</label>
-          <input type="text" id="new-acc-rep" required placeholder="예 : 정주의정주원" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+          <label class="block text-[11px] font-semibold text-orange-950 mb-1">가족구성원 이름(이름만 모두 적어주세요)</label>
+          <input type="text" id="new-acc-rep" required placeholder="예 : 정주의정주원" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white focus:outline-none focus:border-orange-500" />
         </div>
         <div>
-          <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족 이름</label>
-          <input type="text" id="new-acc-family" required placeholder="예: 은혜가득 가정" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+          <label class="block text-[11px] font-semibold text-orange-950 mb-1">가족 이름</label>
+          <input type="text" id="new-acc-family" required placeholder="예: 은혜가득 가정" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white focus:outline-none focus:border-orange-500" />
         </div>
         <div class="grid grid-cols-2 gap-2">
           <div>
-            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">시작일</label>
-            <input type="date" id="new-acc-start" required min="2026-01-01" max="2027-12-11" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+            <label class="block text-[11px] font-semibold text-orange-950 mb-1">시작일</label>
+            <input type="date" id="new-acc-start" required min="2026-01-01" max="2027-12-11" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white focus:outline-none focus:border-orange-500" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">비밀번호 (숫자 4자리)</label>
-            <input type="password" id="new-acc-pin" required maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="예: 1234" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+            <label class="block text-[11px] font-semibold text-orange-950 mb-1">비밀번호 (숫자 4자리)</label>
+            <input type="password" id="new-acc-pin" required maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="예: 1234" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white focus:outline-none focus:border-orange-500" />
           </div>
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition-colors">
           세 이레 가정예배 시작 등록하기
         </button>
       </form>
@@ -726,38 +833,6 @@
             초기화 후 다시 시작
           </button>
         </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- 모달 7: 관리자 인증 모달                                  -->
-  <!-- ========================================================= -->
-  <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-amber-200 space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
-            <i data-lucide="shield" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-cobalt-ink">관리자 모드 인증</h3>
-            <p class="text-[11px] text-cobalt-muted">교역자·담당자 전용 관리 기능</p>
-          </div>
-        </div>
-        <button onclick="closeModal('modal-admin-login')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold text-cobalt-ink mb-1">관리자 코드 입력</label>
-          <input type="password" id="admin-password-input" required placeholder="관리자 비밀번호 입력" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-amber-500" />
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-colors">
-          관리자 모드 활성화
-        </button>
       </form>
     </div>
   </div>
@@ -1276,7 +1351,6 @@
     // 3. Firebase Firestore 설정 및 실시간 동기화
     // =========================================================
     let fbApp = null;
-    let fbAnalytics = null;
     let fbAuth = null;
     let fbDb = null;
     let fbUser = null;
@@ -1373,17 +1447,12 @@
           await new Promise(resolve => window.addEventListener('firebase-modules-ready', resolve, { once: true }));
         }
         const {
-          initializeApp, getAnalytics, getAuth, signInAnonymously, signInWithCustomToken,
+          initializeApp, getAuth, signInAnonymously, signInWithCustomToken,
           getFirestore, onSnapshot
         } = window.__firebaseModules;
 
         fbAppId = 'dc-familyworship-2027';
         fbApp = initializeApp(CHURCH_FIREBASE_CONFIG);
-        try {
-          fbAnalytics = getAnalytics(fbApp);
-        } catch (analyticsErr) {
-          console.warn('Analytics 생략:', analyticsErr);
-        }
         fbAuth = getAuth(fbApp);
         fbDb = getFirestore(fbApp);
 
@@ -2401,16 +2470,16 @@
 
         if (activeFamilies.length === 0) {
           quickListEl.innerHTML = `
-            <div class="p-3.5 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center">
+            <div class="p-3.5 rounded-xl bg-white/90 border border-dashed border-cobalt-border text-center">
               <p class="text-xs font-semibold text-cobalt-muted">현재 참여 중인 가정이 없습니다.</p>
-              <p class="text-[11px] text-cobalt-muted mt-0.5">아래 '세 이레 가정예배 시작 등록'에서 등록해 주세요.</p>
+              <p class="text-[11px] text-cobalt-muted mt-0.5">아래 주황색 '세 이레 가정예배 시작 등록'에서 등록해 주세요.</p>
             </div>
           `;
         } else {
           quickListEl.innerHTML = activeFamilies.map(fam => {
             const doneDays = getCompletedDaysSet(fam.id).size;
             return `
-              <button type="button" onclick="selectQuickAccount('${fam.id}')" class="w-full p-2.5 rounded-xl border border-slate-200 hover:border-cobalt-accent hover:bg-cobalt-accentLight/50 flex items-center justify-between text-left transition-colors">
+              <button type="button" onclick="selectQuickAccount('${fam.id}')" class="w-full p-2.5 rounded-xl border border-cobalt-border bg-white hover:border-cobalt-accent hover:bg-blue-50/70 flex items-center justify-between text-left transition-colors shadow-2xs">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-8 h-8 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-cobalt-border/60">
                     ${renderAvatarContentHtml(fam.avatar, fam.name)}
