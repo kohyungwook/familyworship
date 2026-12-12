@@ -2240,28 +2240,21 @@
             const repName = fam.representative || fam.name.replace(' 가정', '');
             const doneDays = getCompletedDaysSet(fam.id).size;
             return `
-              <div class="w-full p-2.5 rounded-xl border border-slate-200 hover:border-cobalt-accent hover:bg-cobalt-accentLight/50 flex items-center justify-between gap-2 transition-colors">
-                <button type="button" onclick="selectQuickAccount('${fam.id}')" class="flex-1 flex items-center justify-between text-left min-w-0">
-                  <div class="flex items-center gap-2.5 min-w-0">
-                    <div class="w-7 h-7 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0">
-                      ${repName.slice(0, 1)}
-                    </div>
-                    <div class="min-w-0">
-                      <p class="text-xs font-bold text-cobalt-ink truncate">${fam.name} <span class="text-[10px] font-semibold text-cobalt-accent">(${doneDays}/21일)</span></p>
-                      <p class="text-[10.5px] text-cobalt-muted truncate">대표자: ${repName}</p>
-                    </div>
+              <button type="button" onclick="selectQuickAccount('${fam.id}')" class="w-full p-2.5 rounded-xl border border-slate-200 hover:border-cobalt-accent hover:bg-cobalt-accentLight/50 flex items-center justify-between text-left transition-colors">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <div class="w-7 h-7 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0">
+                    ${repName.slice(0, 1)}
                   </div>
-                  <span class="inline-flex items-center gap-1 text-[10px] font-bold text-cobalt-accent bg-cobalt-accentLight px-2 py-0.5 rounded-full shrink-0 ml-2">
-                    <i data-lucide="lock" class="w-2.5 h-2.5"></i>
-                    <span>선택</span>
-                  </span>
-                </button>
-                ${isAdminMode ? `
-                  <button type="button" onclick="openDeleteFamilyModal('${fam.id}')" title="등록 가정 삭제" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-[10.5px] font-bold shrink-0 transition-colors">
-                    삭제
-                  </button>
-                ` : ''}
-              </div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-bold text-cobalt-ink truncate">${fam.name} <span class="text-[10px] font-semibold text-cobalt-accent">(${doneDays}/21일)</span></p>
+                    <p class="text-[10.5px] text-cobalt-muted truncate">대표자: ${repName}</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-1 text-[10px] font-bold text-cobalt-accent bg-cobalt-accentLight px-2 py-0.5 rounded-full shrink-0 ml-2">
+                  <i data-lucide="lock" class="w-2.5 h-2.5"></i>
+                  <span>선택</span>
+                </span>
+              </button>
             `;
           }).join('');
         }
