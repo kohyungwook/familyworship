@@ -660,101 +660,18 @@
           <p id="delete-post-confirm-desc" class="text-xs text-cobalt-muted mt-0.5">삭제된 인증 사진과 댓글은 복구할 수 없습니다.</p>
         </div>
       </div>
-      <div class="flex gap-2 pt-1">
-        <button type="button" onclick="closeModal('modal-delete-post-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
-          취소
-        </button>
-        <button type="button" onclick="confirmDeletePost()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
-          삭제하기
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- 모달 5: 세 이레 가정예배 수료 인증서 모달                 -->
-  <!-- ========================================================= -->
-  <div id="modal-certificate" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl max-h-[94vh] overflow-y-auto space-y-4">
-      <div class="flex items-center justify-between no-print">
-        <h3 class="text-base font-bold text-cobalt-ink flex items-center gap-1.5">
-          <i data-lucide="award" class="w-4 h-4 text-cobalt-accent"></i>
-          <span>세 이레 가정예배 수료 인증서</span>
-        </h3>
-        <button onclick="closeModal('modal-certificate')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-
-      <!-- 인쇄 및 캡처 대상 수료증 영역 -->
-      <div id="certificate-printable" class="cert-frame rounded-2xl p-3 sm:p-4">
-        <div class="cert-inner-border rounded-xl p-5 sm:p-8 text-center space-y-4">
-          <p class="text-[10px] sm:text-xs font-extrabold tracking-[0.22em] text-cobalt-accent uppercase">Certificate of Completion</p>
-          <h2 class="font-serif text-xl sm:text-2xl font-bold text-cobalt-deep">꿈꾸는교회 세 이레 가정예배 수료증</h2>
-
-          <div class="py-2">
-            <p class="text-xs text-cobalt-muted mb-1">수여 가정</p>
-            <p id="cert-family-name" class="font-serif text-2xl sm:text-3xl font-bold text-cobalt-ink underline decoration-cobalt-accent/40 underline-offset-8">참여 가정</p>
-          </div>
-
-          <p class="font-serif text-xs sm:text-sm text-cobalt-ink/90 leading-relaxed max-w-md mx-auto">
-            "온전케 하시는 이의 예수를 바라보자" (히 12:2)의 말씀 아래,<br/>
-            21일 동안 매일 가정의 제단을 쌓으며 세 이레 가정예배의 여정을<br/>
-            온전히 완주하였기에 기쁨과 축복의 마음을 담아 이 수료증을 드립니다.
-          </p>
-
-          <div class="bg-cobalt-accentLight/80 border border-cobalt-border rounded-xl py-3 px-4 max-w-sm mx-auto space-y-1">
-            <p id="cert-period" class="text-xs font-semibold text-cobalt-ink">2027.01.01 ~ 2027.01.21 (21일 완주)</p>
-            <p class="text-xs font-bold text-cobalt-accent">인증 완료 일수: 21일 / 21일 (100% 완주)</p>
-          </div>
-
-          <div class="pt-3 flex items-center justify-between text-xs sm:text-sm font-serif font-bold text-cobalt-ink border-t border-cobalt-border/70">
-            <span id="cert-issue-date">2027년 1월 21일</span>
-            <span class="text-cobalt-deep">꿈꾸는교회 세 이레 가정예배 위원회</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 하단 저장 및 인쇄 버튼 -->
-      <div class="flex flex-col sm:flex-row gap-2 no-print">
-        <button onclick="downloadCertificateImage()" class="flex-1 py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>수료증 이미지 저장 (PNG)</span>
-        </button>
-        <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl border border-cobalt-border bg-cobalt-accentLight/50 hover:bg-cobalt-accentLight text-cobalt-accent text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
-          <i data-lucide="printer" class="w-4 h-4"></i>
-          <span>인쇄하기</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- 모달 6: 1일차부터 처음부터 다시 시작(리셋) 확인 모달     -->
-  <!-- ========================================================= -->
-  <div id="modal-reset-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
-      <div class="flex items-center gap-2.5 text-rose-600">
-        <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
-          <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h3 class="text-base font-bold text-cobalt-ink">1일차부터 다시 시작할까요?</h3>
-          <p class="text-xs text-cobalt-muted">기존 인증 기록이 초기화되고 새롭게 시작합니다.</p>
-        </div>
-      </div>
-
-      <form onsubmit="handleResetFamilyProgress(event)" class="space-y-3">
-        <div>
-          <label class="block text-xs font-semibold text-cobalt-ink mb-1">새로운 1일차 시작일</label>
-          <input type="date" id="reset-new-start-date" required min="2026-01-01" max="2027-12-11" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-rose-500" />
+      <form onsubmit="confirmDeletePost(event)" class="space-y-3">
+        <!-- 관리자 모드일 때만 표시되는 비밀번호 재확인 입력칸 -->
+        <div id="delete-post-admin-pw-wrap" class="hidden bg-rose-50/70 border border-rose-200 rounded-xl p-3 space-y-1.5">
+          <label for="delete-post-admin-pw" class="block text-[11px] font-bold text-rose-700">관리자 비밀번호 재확인</label>
+          <input type="password" id="delete-post-admin-pw" placeholder="삭제를 위해 관리자 비밀번호 입력" class="w-full px-3 py-2 text-xs rounded-xl border border-rose-200 bg-white focus:outline-none focus:border-rose-500" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-reset-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-delete-post-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
           <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
-            초기화 후 다시 시작
+            삭제하기
           </button>
         </div>
       </form>
@@ -844,14 +761,53 @@
           </p>
         </div>
       </div>
-      <div class="flex gap-2 pt-1">
-        <button type="button" onclick="closeModal('modal-admin-reset-example')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
-          취소
-        </button>
-        <button type="button" onclick="confirmResetAllDataEmpty()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
-          전체 데이터 삭제
-        </button>
+      <form onsubmit="confirmResetAllDataEmpty(event)" class="space-y-3">
+        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3 space-y-1.5">
+          <label for="reset-all-admin-pw" class="block text-[11px] font-bold text-rose-700">관리자 비밀번호 재확인</label>
+          <input type="password" id="reset-all-admin-pw" required placeholder="삭제를 위해 관리자 비밀번호 입력" class="w-full px-3 py-2 text-xs rounded-xl border border-rose-200 bg-white focus:outline-none focus:border-rose-500" />
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('modal-admin-reset-example')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+            취소
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
+            전체 데이터 삭제
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 모달 10: [관리자] 개별 등록 가정 삭제 확인 모달           -->
+  <!-- ========================================================= -->
+  <div id="modal-delete-family-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
+      <div class="flex items-start gap-2.5 text-rose-600">
+        <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-cobalt-ink">등록 가정을 삭제할까요?</h3>
+          <p id="delete-family-confirm-desc" class="text-xs text-cobalt-muted mt-1 leading-relaxed">
+            선택한 가정과 해당 가정의 모든 예배 인증 기록이 함께 삭제됩니다.
+          </p>
+        </div>
       </div>
+      <form onsubmit="confirmDeleteFamily(event)" class="space-y-3">
+        <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3 space-y-1.5">
+          <label for="delete-family-admin-pw" class="block text-[11px] font-bold text-rose-700">관리자 비밀번호 재확인</label>
+          <input type="password" id="delete-family-admin-pw" required placeholder="삭제를 위해 관리자 비밀번호 입력" class="w-full px-3 py-2 text-xs rounded-xl border border-rose-200 bg-white focus:outline-none focus:border-rose-500" />
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeModal('modal-delete-family-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+            취소
+          </button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
+            가정 삭제하기
+          </button>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -2392,7 +2348,10 @@
 
     function openAdminResetEmptyModal() {
       if (!isAdminMode) return;
+      const pwInput = document.getElementById('reset-all-admin-pw');
+      if (pwInput) pwInput.value = '';
       openModal('modal-admin-reset-example');
+      if (pwInput) setTimeout(() => pwInput.focus(), 50);
     }
 
     // [관리자] 개별 등록 가정 삭제 확인 모달 열기
@@ -2409,12 +2368,28 @@
       if (descEl) {
         descEl.textContent = `'${fam.name}' 가정과 해당 가정의 예배 인증 기록 ${postCount}건이 모두 삭제되며 복구할 수 없습니다.`;
       }
+      const pwInput = document.getElementById('delete-family-admin-pw');
+      if (pwInput) pwInput.value = '';
       openModal('modal-delete-family-confirm');
+      if (pwInput) setTimeout(() => pwInput.focus(), 50);
     }
 
     // [관리자] 개별 등록 가정 및 해당 가정 피드 일괄 삭제 실행
-    async function confirmDeleteFamily() {
+    async function confirmDeleteFamily(e) {
+      if (e) e.preventDefault();
       if (!isAdminMode || !pendingDeleteFamilyId) return;
+
+      const pwInput = document.getElementById('delete-family-admin-pw');
+      const enteredPw = pwInput ? pwInput.value.trim() : '';
+      if (enteredPw !== ADMIN_PASSCODE) {
+        showToast('관리자 비밀번호가 일치하지 않습니다. 다시 확인해 주세요.');
+        if (pwInput) {
+          pwInput.value = '';
+          pwInput.focus();
+        }
+        return;
+      }
+
       const familyId = pendingDeleteFamilyId;
       const targetFam = appState.families.find(f => f.id === familyId);
       pendingDeleteFamilyId = null;
@@ -2464,8 +2439,20 @@
       showToast(`'${targetFam.name}' 가정이 삭제되었습니다.`);
     }
 
-    async function confirmResetAllDataEmpty() {
+    async function confirmResetAllDataEmpty(e) {
+      if (e) e.preventDefault();
       if (!isAdminMode) return;
+
+      const pwInput = document.getElementById('reset-all-admin-pw');
+      const enteredPw = pwInput ? pwInput.value.trim() : '';
+      if (enteredPw !== ADMIN_PASSCODE) {
+        showToast('관리자 비밀번호가 일치하지 않습니다. 다시 확인해 주세요.');
+        if (pwInput) {
+          pwInput.value = '';
+          pwInput.focus();
+        }
+        return;
+      }
 
       const oldFamilies = [...appState.families];
       const oldPosts = [...appState.posts];
@@ -2726,11 +2713,37 @@
       if (descEl) {
         descEl.textContent = `${post.familyName}의 ${post.day}일차 (${formatPostDateTime(post)}) 예배 기록이 영구 삭제됩니다.`;
       }
+      const pwWrap = document.getElementById('delete-post-admin-pw-wrap');
+      const pwInput = document.getElementById('delete-post-admin-pw');
+      if (pwWrap && pwInput) {
+        pwWrap.classList.toggle('hidden', !isAdminMode);
+        pwInput.required = isAdminMode;
+        pwInput.value = '';
+      }
       openModal('modal-delete-post-confirm');
+      if (isAdminMode && pwInput) {
+        setTimeout(() => pwInput.focus(), 50);
+      }
     }
 
-    async function confirmDeletePost() {
+    async function confirmDeletePost(e) {
+      if (e) e.preventDefault();
       if (!pendingDeletePostId) return;
+
+      // 관리자 모드에서 삭제 시 비밀번호 재확인
+      if (isAdminMode) {
+        const pwInput = document.getElementById('delete-post-admin-pw');
+        const enteredPw = pwInput ? pwInput.value.trim() : '';
+        if (enteredPw !== ADMIN_PASSCODE) {
+          showToast('관리자 비밀번호가 일치하지 않습니다. 다시 확인해 주세요.');
+          if (pwInput) {
+            pwInput.value = '';
+            pwInput.focus();
+          }
+          return;
+        }
+      }
+
       const postId = pendingDeletePostId;
       const targetPost = appState.posts.find(p => p.id === postId);
       pendingDeletePostId = null;
