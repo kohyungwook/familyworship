@@ -15,11 +15,13 @@
   <!-- Firebase SDK (v11.6.1 Modular) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-analytics.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import { getFirestore, doc, setDoc, onSnapshot, collection, getDocs, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     window.__firebaseModules = {
       initializeApp,
+      getAnalytics,
       getAuth,
       signInAnonymously,
       signInWithCustomToken,
@@ -156,7 +158,7 @@
         <button id="tab-hall" onclick="switchTab('hall')" class="py-2.5 px-1 text-[11.5px] sm:text-sm font-medium border-b-2 border-transparent text-cobalt-muted hover:text-cobalt-ink flex items-center justify-center gap-1 transition-colors whitespace-nowrap">
           <i data-lucide="trophy" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
           <span>명예의 전당</span>
-          <span id="hall-count-badge" class="bg-cobalt-accentLight text-cobalt-accent text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">1</span>
+          <span id="hall-count-badge" class="bg-cobalt-accentLight text-cobalt-accent text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
         </button>
         <button id="tab-guide" onclick="switchTab('guide')" class="py-2.5 px-1 text-[11.5px] sm:text-sm font-medium border-b-2 border-transparent text-cobalt-muted hover:text-cobalt-ink flex items-center justify-center gap-1 transition-colors whitespace-nowrap">
           <i data-lucide="book-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
@@ -609,7 +611,7 @@
 
           <div class="py-2">
             <p class="text-xs text-cobalt-muted mb-1">수여 가정</p>
-            <p id="cert-family-name" class="font-serif text-2xl sm:text-3xl font-bold text-cobalt-ink underline decoration-cobalt-accent/40 underline-offset-8">김믿음 가정</p>
+            <p id="cert-family-name" class="font-serif text-2xl sm:text-3xl font-bold text-cobalt-ink underline decoration-cobalt-accent/40 underline-offset-8">꿈꾸는교회가정</p>
           </div>
 
           <p class="font-serif text-xs sm:text-sm text-cobalt-ink/90 leading-relaxed max-w-md mx-auto">
@@ -791,6 +793,14 @@
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
     }
 
+    // 이미지 파일이 없는 환경(미리보기 등)에서 깨지지 않도록 기본 말씀 카드로 대체
+    function handleWorshipImgError(imgEl, dayNum) {
+      if (!imgEl) return;
+      imgEl.onerror = null;
+      const d = Number(dayNum) || 1;
+      imgEl.src = createWorshipSvgDataUrl((d - 1) % 4, d);
+    }
+
     function formatDateYMD(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
@@ -883,7 +893,7 @@
     }
 
     // =========================================================
-    // 2. 초기 샘플 데이터 생성
+    // 2. 초기 예시 데이터 생성 ('꿈꾸는교회가정' 예시)
     // =========================================================
     const DEFAULT_NOTICE = {
       title: '2027 꿈꾸는교회 세 이레 가정예배 참여 안내',
@@ -897,111 +907,99 @@
     };
 
     function createInitialData() {
-      const fam1Start = '2027-01-01';
-      const fam2Start = '2027-01-15';
-      const fam3Start = '2027-01-01';
-
+      const dreamStart = '2027-01-19';
       const families = [
-        { id: 'fam-1', name: '김믿음 가정', startDate: fam1Start, pin: '1111', representative: '김믿음' },
-        { id: 'fam-2', name: '이은혜 가정', startDate: fam2Start, pin: '2222', representative: '이은혜' },
-        { id: 'fam-3', name: '박평안 가정', startDate: fam3Start, pin: '3333', representative: '박평안' }
+        {
+          id: 'fam-dream',
+          name: '꿈꾸는교회가정',
+          startDate: dreamStart,
+          pin: '1234',
+          representative: '꿈꾸는'
+        }
       ];
 
-      const sampleNotes = [
-        '온 가족이 거실에 둘러앉아 시편 23편을 읽고 서로를 위해 축복 기도했습니다.',
-        '바쁜 하루를 마치고 잠들기 전 10분, 함께 찬송가 부르며 감사를 나누었어요.',
-        '아이들이 직접 성경 말씀을 읽고 기도제목을 나누는 귀한 시간이었습니다.',
-        '하나님의 인도하심을 구하며 우리 가정의 평안과 이웃을 위해 기도했습니다.'
+      const posts = [
+        {
+          id: 'post-dream-3',
+          familyId: 'fam-dream',
+          familyName: '꿈꾸는교회가정',
+          day: 3,
+          date: addDaysToYMD(dreamStart, 2),
+          image: createWorshipSvgDataUrl(2, 3),
+          note: '셋째 날 가정예배! 아이들이 직접 기도제목을 나누고 함께 주기도문으로 마무리했습니다. 매일 저녁 10분이 기다려져요.',
+          likes: 5,
+          likedByMe: false,
+          likedByUids: [],
+          comments: [
+            { author: '꿈꾸는교회가정', text: '21일 완주까지 끝까지 함께 힘내요! 아멘!' }
+          ]
+        },
+        {
+          id: 'post-dream-2',
+          familyId: 'fam-dream',
+          familyName: '꿈꾸는교회가정',
+          day: 2,
+          date: addDaysToYMD(dreamStart, 1),
+          image: createWorshipSvgDataUrl(1, 2),
+          note: '둘째 날 찬양으로 마음을 열고 오늘의 성경 본문을 함께 읽었습니다. 서로를 축복하며 기도하는 따뜻한 시간이었습니다.',
+          likes: 4,
+          likedByMe: false,
+          likedByUids: [],
+          comments: []
+        },
+        {
+          id: 'post-dream-1',
+          familyId: 'fam-dream',
+          familyName: '꿈꾸는교회가정',
+          day: 1,
+          date: dreamStart,
+          image: './IMG_4589.PNG',
+          note: '세 이레 가정예배 첫날을 기쁨으로 시작합니다! 온 가족이 거실에 둘러앉아 말씀을 읽고 감사와 축복의 기도를 올렸습니다.',
+          likes: 7,
+          likedByMe: true,
+          likedByUids: [],
+          comments: [
+            { author: '꿈꾸는교회가정', text: '세 이레 가정예배 첫 걸음을 축복합니다!' }
+          ]
+        }
       ];
-
-      const posts = [];
-
-      // 박평안 가정: 1~21일차 전체 완주 (명예의 전당 샘플)
-      for (let d = 1; d <= 21; d++) {
-        posts.push({
-          id: `post-fam3-${d}`,
-          familyId: 'fam-3',
-          familyName: '박평안 가정',
-          day: d,
-          date: addDaysToYMD(fam3Start, d - 1),
-          image: createWorshipSvgDataUrl((d + 1) % 4, d),
-          note: d === 21
-            ? '21일 세 이레 가정예배를 완주했습니다! 매일 말씀으로 지켜주신 하나님께 모든 영광을 올려드립니다.'
-            : sampleNotes[(d + 1) % sampleNotes.length],
-          likes: d === 21 ? 14 : 3 + (d % 4),
-          likedByMe: d === 21,
-          comments: d === 21
-            ? [{ author: '김믿음 가정', text: '박평안 가정의 21일 완주를 진심으로 축하드립니다! 저희도 오늘 마무리합니다!' }]
-            : []
-        });
-      }
-
-      // 김믿음 가정: 1~20일차까지 완료
-      for (let d = 1; d <= 20; d++) {
-        posts.push({
-          id: `post-fam1-${d}`,
-          familyId: 'fam-1',
-          familyName: '김믿음 가정',
-          day: d,
-          date: addDaysToYMD(fam1Start, d - 1),
-          image: createWorshipSvgDataUrl((d - 1) % 4, d),
-          note: sampleNotes[(d - 1) % sampleNotes.length],
-          likes: 3 + (d % 5),
-          likedByMe: d === 20,
-          comments: d === 20
-            ? [{ author: '이은혜 가정', text: '벌써 20일차시네요! 마지막 21일차 완주까지 함께 응원합니다!' }]
-            : []
-        });
-      }
-
-      // 이은혜 가정: 1~7일차 완료
-      for (let d = 1; d <= 7; d++) {
-        posts.push({
-          id: `post-fam2-${d}`,
-          familyId: 'fam-2',
-          familyName: '이은혜 가정',
-          day: d,
-          date: addDaysToYMD(fam2Start, d - 1),
-          image: createWorshipSvgDataUrl((d + 2) % 4, d),
-          note: sampleNotes[(d + 2) % sampleNotes.length],
-          likes: 4 + (d % 3),
-          likedByMe: d === 7,
-          comments: d === 7
-            ? [{ author: '김믿음 가정', text: '첫째 이레 완주 축하드려요! 아멘!' }]
-            : []
-        });
-      }
-
-      posts.sort((a, b) => b.date.localeCompare(a.date) || b.day - a.day);
 
       return {
         families,
-        currentFamilyId: 'fam-1',
+        currentFamilyId: 'fam-dream',
         loggedInAccount: null,
         posts,
         notice: { ...DEFAULT_NOTICE }
       };
     }
 
-    let appState = {
-      families: [],
-      currentFamilyId: 'fam-1',
-      loggedInAccount: null,
-      posts: [],
-      notice: { ...DEFAULT_NOTICE }
-    };
+    // 초기 상태로 바로 화면을 표시할 수 있게 예시 데이터 로드
+    let appState = createInitialData();
     let currentTab = 'all';
     let feedFilterFamily = 'all';
     let tempUploadedImage = '';
     let isAdminMode = false;
     const ADMIN_PASSCODE = '1220';
 
-    // Firebase Firestore 인스턴스
+    // =========================================================
+    // 3. Firebase Firestore 설정 및 실시간 동기화 (dc-familyworship)
+    // =========================================================
     let fbApp = null;
+    let fbAnalytics = null;
     let fbAuth = null;
     let fbDb = null;
     let fbUser = null;
-    let fbAppId = 'default-app-id';
+    let fbAppId = 'dc-familyworship-2027';
+
+    const CHURCH_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCKL39q_XCv6nQS6ESvCXc5j9DiEe9iAgo",
+      authDomain: "dc-familyworship.firebaseapp.com",
+      projectId: "dc-familyworship",
+      storageBucket: "dc-familyworship.firebasestorage.app",
+      messagingSenderId: "309915227883",
+      appId: "1:309915227883:web:0c7a62149b5c790a7e10ae",
+      measurementId: "G-G9Q5HXKCTQ"
+    };
 
     function getPublicColRef(collectionName) {
       const { collection } = window.__firebaseModules;
@@ -1032,7 +1030,7 @@
           updatedAt: new Date().toISOString()
         }, { merge: true });
       } catch (err) {
-        console.error('사용자 세션 저장 오류:', err);
+        console.warn('사용자 세션 클라우드 저장 생략(로컬 유지):', err);
       }
     }
 
@@ -1048,8 +1046,7 @@
           representative: family.representative || family.name.replace(' 가정', '')
         }, { merge: true });
       } catch (err) {
-        console.error('가족 데이터 저장 오류:', err);
-        showToast('클라우드 저장 중 오류가 발생했습니다.');
+        console.warn('가족 데이터 클라우드 저장 오류:', err);
       }
     }
 
@@ -1070,8 +1067,7 @@
           comments: Array.isArray(post.comments) ? post.comments : []
         }, { merge: true });
       } catch (err) {
-        console.error('인증 게시물 저장 오류:', err);
-        showToast('인증 데이터 저장 중 오류가 발생했습니다.');
+        console.warn('인증 게시물 클라우드 저장 오류:', err);
       }
     }
 
@@ -1097,25 +1093,25 @@
     }
 
     async function initFirebaseSync() {
+      // 먼저 로컬 예시 데이터로 즉시 화면 표시 (빠른 미리보기)
+      renderAll();
+
       try {
         if (!window.__firebaseModules) {
           await new Promise(resolve => window.addEventListener('firebase-modules-ready', resolve, { once: true }));
         }
         const {
-          initializeApp, getAuth, signInAnonymously, signInWithCustomToken,
+          initializeApp, getAnalytics, getAuth, signInAnonymously, signInWithCustomToken,
           getFirestore, onSnapshot
         } = window.__firebaseModules;
 
-        fbAppId = typeof __app_id !== 'undefined' ? __app_id : 'dream-church-seire-2027';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-
-        if (!firebaseConfig) {
-          appState = createInitialData();
-          renderAll();
-          return;
+        fbAppId = 'dc-familyworship-2027';
+        fbApp = initializeApp(CHURCH_FIREBASE_CONFIG);
+        try {
+          fbAnalytics = getAnalytics(fbApp);
+        } catch (analyticsErr) {
+          console.warn('Firebase Analytics 초기화 생략:', analyticsErr);
         }
-
-        fbApp = initializeApp(firebaseConfig);
         fbAuth = getAuth(fbApp);
         fbDb = getFirestore(fbApp);
 
@@ -1138,7 +1134,7 @@
               refreshIcons();
             }
           }
-        }, (err) => console.error('공지사항 구독 오류:', err));
+        }, (err) => console.warn('공지사항 구독 대기:', err));
 
         const sessionRef = getUserSessionDocRef();
         if (sessionRef) {
@@ -1149,19 +1145,21 @@
               if (data.loggedInAccount !== undefined) appState.loggedInAccount = data.loggedInAccount;
               renderAll();
             }
-          }, (err) => console.error('세션 구독 오류:', err));
+          }, (err) => console.warn('세션 구독 대기:', err));
         }
 
         onSnapshot(getPublicColRef('families'), (snapshot) => {
           const list = [];
           snapshot.forEach(docItem => list.push(docItem.data()));
-          list.sort((a, b) => (a.startDate || '').localeCompare(b.startDate || '') || (a.name || '').localeCompare(b.name || ''));
-          appState.families = list;
-          if (list.length > 0 && !list.some(f => f.id === appState.currentFamilyId)) {
-            appState.currentFamilyId = list[0].id;
+          if (list.length > 0) {
+            list.sort((a, b) => (a.startDate || '').localeCompare(b.startDate || '') || (a.name || '').localeCompare(b.name || ''));
+            appState.families = list;
+            if (!list.some(f => f.id === appState.currentFamilyId)) {
+              appState.currentFamilyId = list[0].id;
+            }
+            renderAll();
           }
-          renderAll();
-        }, (err) => console.error('가족 목록 구독 오류:', err));
+        }, (err) => console.warn('가족 목록 구독 대기:', err));
 
         onSnapshot(getPublicColRef('posts'), (snapshot) => {
           const currentUid = fbUser?.uid || '';
@@ -1176,21 +1174,24 @@
               comments: Array.isArray(p.comments) ? p.comments : []
             });
           });
-          list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.day) - Number(a.day));
-          appState.posts = list;
-          renderAll();
-        }, (err) => console.error('인증 피드 구독 오류:', err));
+          if (list.length > 0) {
+            list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.day) - Number(a.day));
+            appState.posts = list;
+            renderAll();
+          }
+        }, (err) => console.warn('인증 피드 구독 대기:', err));
 
       } catch (err) {
-        console.error('Firebase 초기화 실패:', err);
-        appState = createInitialData();
-        renderAll();
+        console.warn('Firebase 연결 대기(로컬 미리보기 모드로 동작):', err);
       }
     }
 
+    // =========================================================
+    // 4. 데이터 조회 및 화면 렌더링 함수
+    // =========================================================
     function getCurrentFamily() {
       if (!appState.families || appState.families.length === 0) {
-        return { id: 'fam-default', name: '꿈꾸는 가정', startDate: SEASON_START_STR, representative: '대표자', pin: '0000' };
+        return { id: 'fam-dream', name: '꿈꾸는교회가정', startDate: '2027-01-19', representative: '꿈꾸는', pin: '1234' };
       }
       return appState.families.find(f => f.id === appState.currentFamilyId) || appState.families[0];
     }
@@ -1219,7 +1220,6 @@
       refreshIcons();
     }
 
-    // 공지사항 카드 렌더링
     function renderNoticeBoard() {
       const noticeSec = document.getElementById('notice-board-section');
       if (!noticeSec) return;
@@ -1285,7 +1285,7 @@
         try {
           await setDoc(getPublicDocRef('settings', 'notice'), updatedNotice, { merge: true });
         } catch (err) {
-          console.error('공지사항 저장 오류:', err);
+          console.warn('공지사항 저장 오류:', err);
         }
       }
 
@@ -1295,7 +1295,6 @@
       showToast('공지사항이 저장되어 모든 성도 첫 화면에 반영되었습니다.');
     }
 
-    // 상단 우측 단일 버튼 (로그인 전: 로그인 버튼 / 로그인 후: 가정 이름만 표시 + 관리자 모드 버튼)
     function renderHeaderAuthArea() {
       const container = document.getElementById('header-auth-area');
       const family = getCurrentFamily();
@@ -1435,7 +1434,7 @@
         listEl.innerHTML = `
           <div class="bg-white rounded-2xl p-10 text-center border border-cobalt-border">
             <p class="text-sm font-semibold text-cobalt-ink mb-1">아직 올라온 예배 인증이 없습니다</p>
-            <p class="text-xs text-cobalt-muted">하단 버튼을 눌러 첫 번째 가정예배 인증을 남겨보세요!</p>
+            <p class="text-xs text-cobalt-muted">우측 상단 로그인 후 첫 번째 가정예배 인증을 남겨보세요!</p>
           </div>
         `;
         return;
@@ -1480,7 +1479,7 @@
           </div>
 
           <div onclick="openPostDetailModal('${post.id}')" class="cursor-pointer bg-slate-100 relative overflow-hidden">
-            <img src="${post.image}" alt="${post.familyName} ${post.day}일차 예배 인증" class="w-full max-h-[380px] object-cover" loading="lazy" />
+            <img src="${post.image}" onerror="handleWorshipImgError(this, ${post.day})" alt="${post.familyName} ${post.day}일차 예배 인증" class="w-full max-h-[380px] object-cover" loading="lazy" />
           </div>
 
           <div class="p-4 space-y-3">
@@ -1563,7 +1562,7 @@
           if (post) {
             return `
               <button onclick="openPostDetailModal('${post.id}')" title="${day}일차 (${post.date}) 인증 사진 보기" class="stamp-cell aspect-square rounded-xl overflow-hidden relative border-2 border-cobalt-accent shadow-xs group bg-slate-100">
-                <img src="${post.image}" alt="${day}일차 인증" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                <img src="${post.image}" onerror="handleWorshipImgError(this, ${day})" alt="${day}일차 인증" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
                 <div class="absolute inset-x-0 top-0 bg-gradient-to-b from-black/75 via-black/30 to-transparent px-1.5 pt-1 pb-2.5 flex items-center justify-between">
                   <span class="text-[10px] font-extrabold text-white drop-shadow-xs">${day}일</span>
                   <span class="text-[8.5px] font-medium text-white/90">${formatShortMonthDay(post.date)}</span>
@@ -1663,7 +1662,7 @@
     }
 
     // =========================================================
-    // 4. 인터랙션 핸들러
+    // 5. 인터랙션 핸들러
     // =========================================================
     function switchTab(tab) {
       currentTab = tab;
@@ -1696,12 +1695,6 @@
       refreshIcons();
     }
 
-    function setFeedFilter(familyId) {
-      feedFilterFamily = familyId;
-      renderAllFeed();
-      refreshIcons();
-    }
-
     function openModal(id) {
       const el = document.getElementById(id);
       if (!el) return;
@@ -1715,7 +1708,6 @@
       el.classList.add('hidden');
     }
 
-    // 가족 전환/등록 모달 열기
     function openFamilyModal() {
       const listEl = document.getElementById('family-selector-list');
       const currentLoggedInFamId = appState.loggedInAccount?.familyId || '';
@@ -1801,7 +1793,6 @@
       showToast(`${targetFam.name}으로 전환되었습니다.`);
     }
 
-    // 새 가족 등록 처리
     async function handleRegisterFamily(e, modalToClose) {
       e.preventDefault();
       const rep = document.getElementById('input-family-rep').value.trim();
@@ -1904,7 +1895,6 @@
 
     let selectedQuickFamilyId = null;
 
-    // 가정 계정 로그인 모달 열기
     function openAccountLoginModal(preselectFamilyId = null) {
       selectedQuickFamilyId = null;
       const pinForm = document.getElementById('quick-pin-form');
@@ -1917,7 +1907,6 @@
 
       const quickListEl = document.getElementById('quick-account-list');
       if (quickListEl) {
-        // 21일 여정을 마친 가정은 선택 로그인 목록에서 제외 (명예의 전당에 등재됨)
         const activeFamilies = appState.families.filter(fam => getCompletedDaysSet(fam.id).size < 21);
 
         if (activeFamilies.length === 0) {
@@ -1972,10 +1961,8 @@
       targetLabel.textContent = `🔒 ${targetFam.name} (대표: ${repName}) 비밀번호`;
       pinInput.value = '';
 
-      if (targetFam.id === 'fam-1') {
-        pinHint.textContent = '샘플 체험용 비밀번호: 1111';
-      } else if (targetFam.id === 'fam-2') {
-        pinHint.textContent = '샘플 체험용 비밀번호: 2222';
+      if (targetFam.id === 'fam-dream') {
+        pinHint.textContent = '예시 가정 비밀번호: 1234';
       } else {
         pinHint.textContent = '가정 등록 시 설정한 4자리 비밀번호를 입력하세요.';
       }
@@ -2168,10 +2155,12 @@
       const placeholder = document.getElementById('upload-placeholder');
 
       if (tempUploadedImage) {
+        previewImg.onerror = () => handleWorshipImgError(previewImg, defaultDay);
         previewImg.src = tempUploadedImage;
         previewImg.classList.remove('hidden');
         placeholder.classList.add('hidden');
       } else {
+        previewImg.onerror = null;
         previewImg.src = '';
         previewImg.classList.add('hidden');
         placeholder.classList.remove('hidden');
@@ -2208,6 +2197,7 @@
           tempUploadedImage = canvas.toDataURL('image/jpeg', 0.78);
           const previewImg = document.getElementById('upload-preview-img');
           const placeholder = document.getElementById('upload-placeholder');
+          previewImg.onerror = null;
           previewImg.src = tempUploadedImage;
           previewImg.classList.remove('hidden');
           placeholder.classList.add('hidden');
@@ -2277,7 +2267,7 @@
           }, { merge: true });
           await batch.commit();
         } catch (err) {
-          console.error('리셋 저장 오류:', err);
+          console.warn('리셋 클라우드 저장 오류:', err);
         }
       }
 
@@ -2380,7 +2370,9 @@
       const post = appState.posts.find(p => p.id === postId);
       if (!post) return;
 
-      document.getElementById('detail-post-img').src = post.image;
+      const detailImg = document.getElementById('detail-post-img');
+      detailImg.onerror = () => handleWorshipImgError(detailImg, post.day);
+      detailImg.src = post.image;
       document.getElementById('detail-post-badge').textContent = `${post.day}일차`;
       document.getElementById('detail-post-family').textContent = post.familyName;
       document.getElementById('detail-post-date').textContent = post.date;
