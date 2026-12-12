@@ -855,6 +855,33 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- 모달 10: [관리자] 개별 등록 가정 삭제 확인 모달           -->
+  <!-- ========================================================= -->
+  <div id="modal-delete-family-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
+      <div class="flex items-start gap-2.5 text-rose-600">
+        <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-cobalt-ink">등록 가정을 삭제할까요?</h3>
+          <p id="delete-family-confirm-desc" class="text-xs text-cobalt-muted mt-1 leading-relaxed">
+            선택한 가정과 해당 가정의 모든 예배 인증 기록이 함께 삭제됩니다.
+          </p>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeModal('modal-delete-family-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          취소
+        </button>
+        <button type="button" onclick="confirmDeleteFamily()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
+          가정 삭제하기
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 메시지 박스 (alert 대신 사용) -->
   <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
     <div class="bg-cobalt-deep text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
@@ -1074,6 +1101,7 @@
     let currentTab = 'all';
     let tempUploadedImage = '';
     let pendingDeletePostId = null;
+    let pendingDeleteFamilyId = null;
     let isAdminMode = false;
     const ADMIN_PASSCODE = '231008';
     let selectedQuickFamilyId = null;
@@ -1377,6 +1405,9 @@
           </div>
           ${isAdminMode ? `
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button onclick="openFamilyModal()" class="text-[11px] font-bold text-cobalt-accent bg-cobalt-accentLight hover:bg-blue-100 border border-cobalt-border px-2.5 py-1 rounded-lg transition-colors">
+                등록 가정 관리
+              </button>
               <button onclick="openAdminResetEmptyModal()" class="text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 rounded-lg transition-colors">
                 전체 데이터 삭제
               </button>
@@ -1964,23 +1995,31 @@
             const canSelect = isAdminMode || (currentLoggedInFamId && currentLoggedInFamId === fam.id);
 
             return `
-              <div onclick="${canSelect ? `selectFamily('${fam.id}')` : `closeModal('modal-family'); openAccountLoginModal('${fam.id}')`}" class="p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-colors ${
+              <div onclick="${canSelect ? `selectFamily('${fam.id}')` : `closeModal('modal-family'); openAccountLoginModal('${fam.id}')`}" class="p-3 rounded-xl border flex items-center justify-between gap-2 cursor-pointer transition-colors ${
                 isCurrent
                   ? 'border-cobalt-accent bg-cobalt-accentLight/70'
                   : 'border-slate-200 hover:bg-slate-50'
               }">
-                <div>
-                  <div class="flex items-center gap-1.5">
-                    <p class="text-sm font-bold text-cobalt-ink">${fam.name}</p>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <p class="text-sm font-bold text-cobalt-ink truncate">${fam.name}</p>
                     <span class="text-[10.5px] text-cobalt-muted">(대표: ${repName})</span>
                   </div>
                   <p class="text-[11px] text-cobalt-muted">시작일: ${formatKoreanDateWithDay(fam.startDate)} · ${doneCount}/21일 완료</p>
                 </div>
-                ${
-                  isCurrent
-                    ? '<span class="text-xs font-bold text-cobalt-accent">접속중</span>'
-                    : '<span class="text-xs font-semibold text-cobalt-accent flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>로그인</span>'
-                }
+                <div class="flex items-center gap-1.5 shrink-0">
+                  ${
+                    isCurrent
+                      ? '<span class="text-xs font-bold text-cobalt-accent">접속중</span>'
+                      : '<span class="text-xs font-semibold text-cobalt-accent flex items-center gap-1"><i data-lucide="lock" class="w-3 h-3"></i>로그인</span>'
+                  }
+                  ${isAdminMode ? `
+                    <button type="button" onclick="event.stopPropagation(); openDeleteFamilyModal('${fam.id}')" title="등록 가정 삭제" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-[11px] font-bold flex items-center gap-1 transition-colors">
+                      <i data-lucide="trash-2" class="w-3 h-3"></i>
+                      <span>삭제</span>
+                    </button>
+                  ` : ''}
+                </div>
               </div>
             `;
           }).join('');
@@ -2201,21 +2240,28 @@
             const repName = fam.representative || fam.name.replace(' 가정', '');
             const doneDays = getCompletedDaysSet(fam.id).size;
             return `
-              <button type="button" onclick="selectQuickAccount('${fam.id}')" class="w-full p-2.5 rounded-xl border border-slate-200 hover:border-cobalt-accent hover:bg-cobalt-accentLight/50 flex items-center justify-between text-left transition-colors">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-7 h-7 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0">
-                    ${repName.slice(0, 1)}
+              <div class="w-full p-2.5 rounded-xl border border-slate-200 hover:border-cobalt-accent hover:bg-cobalt-accentLight/50 flex items-center justify-between gap-2 transition-colors">
+                <button type="button" onclick="selectQuickAccount('${fam.id}')" class="flex-1 flex items-center justify-between text-left min-w-0">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-7 h-7 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0">
+                      ${repName.slice(0, 1)}
+                    </div>
+                    <div class="min-w-0">
+                      <p class="text-xs font-bold text-cobalt-ink truncate">${fam.name} <span class="text-[10px] font-semibold text-cobalt-accent">(${doneDays}/21일)</span></p>
+                      <p class="text-[10.5px] text-cobalt-muted truncate">대표자: ${repName}</p>
+                    </div>
                   </div>
-                  <div class="min-w-0">
-                    <p class="text-xs font-bold text-cobalt-ink truncate">${fam.name} <span class="text-[10px] font-semibold text-cobalt-accent">(${doneDays}/21일)</span></p>
-                    <p class="text-[10.5px] text-cobalt-muted truncate">대표자: ${repName}</p>
-                  </div>
-                </div>
-                <span class="inline-flex items-center gap-1 text-[10px] font-bold text-cobalt-accent bg-cobalt-accentLight px-2 py-0.5 rounded-full shrink-0">
-                  <i data-lucide="lock" class="w-2.5 h-2.5"></i>
-                  <span>선택</span>
-                </span>
-              </button>
+                  <span class="inline-flex items-center gap-1 text-[10px] font-bold text-cobalt-accent bg-cobalt-accentLight px-2 py-0.5 rounded-full shrink-0 ml-2">
+                    <i data-lucide="lock" class="w-2.5 h-2.5"></i>
+                    <span>선택</span>
+                  </span>
+                </button>
+                ${isAdminMode ? `
+                  <button type="button" onclick="openDeleteFamilyModal('${fam.id}')" title="등록 가정 삭제" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white border border-rose-200 text-[10.5px] font-bold shrink-0 transition-colors">
+                    삭제
+                  </button>
+                ` : ''}
+              </div>
             `;
           }).join('');
         }
@@ -2354,6 +2400,75 @@
     function openAdminResetEmptyModal() {
       if (!isAdminMode) return;
       openModal('modal-admin-reset-example');
+    }
+
+    // [관리자] 개별 등록 가정 삭제 확인 모달 열기
+    function openDeleteFamilyModal(familyId) {
+      if (!isAdminMode) {
+        showToast('관리자 모드에서만 등록 가정을 삭제할 수 있습니다.');
+        return;
+      }
+      const fam = appState.families.find(f => f.id === familyId);
+      if (!fam) return;
+      pendingDeleteFamilyId = familyId;
+      const postCount = getPostsByFamily(familyId).length;
+      const descEl = document.getElementById('delete-family-confirm-desc');
+      if (descEl) {
+        descEl.textContent = `'${fam.name}' 가정과 해당 가정의 예배 인증 기록 ${postCount}건이 모두 삭제되며 복구할 수 없습니다.`;
+      }
+      openModal('modal-delete-family-confirm');
+    }
+
+    // [관리자] 개별 등록 가정 및 해당 가정 피드 일괄 삭제 실행
+    async function confirmDeleteFamily() {
+      if (!isAdminMode || !pendingDeleteFamilyId) return;
+      const familyId = pendingDeleteFamilyId;
+      const targetFam = appState.families.find(f => f.id === familyId);
+      pendingDeleteFamilyId = null;
+
+      if (!targetFam) {
+        closeModal('modal-delete-family-confirm');
+        return;
+      }
+
+      const famPosts = appState.posts.filter(p => p.familyId === familyId);
+      appState.families = appState.families.filter(f => f.id !== familyId);
+      appState.posts = appState.posts.filter(p => p.familyId !== familyId);
+
+      if (appState.loggedInAccount && appState.loggedInAccount.familyId === familyId) {
+        appState.loggedInAccount = null;
+      }
+      if (appState.currentFamilyId === familyId) {
+        appState.currentFamilyId = appState.families[0]?.id || '';
+      }
+
+      if (fbUser && fbDb && window.__firebaseModules?.writeBatch) {
+        try {
+          const { writeBatch } = window.__firebaseModules;
+          const batch = writeBatch(fbDb);
+          batch.delete(getPublicDocRef('families', familyId));
+          famPosts.forEach(p => batch.delete(getPublicDocRef('posts', p.id)));
+          await batch.commit();
+          await persistUserSessionToFirestore();
+        } catch (err) {
+          console.warn('등록 가정 클라우드 삭제 오류:', err);
+        }
+      }
+
+      closeModal('modal-delete-family-confirm');
+      renderAll();
+
+      // 열려 있는 목록 모달이 있다면 최신 상태로 즉시 갱신
+      const familyModal = document.getElementById('modal-family');
+      if (familyModal && !familyModal.classList.contains('hidden')) {
+        openFamilyModal();
+      }
+      const loginModal = document.getElementById('modal-account-login');
+      if (loginModal && !loginModal.classList.contains('hidden')) {
+        openAccountLoginModal();
+      }
+
+      showToast(`'${targetFam.name}' 가정이 삭제되었습니다.`);
     }
 
     async function confirmResetAllDataEmpty() {
