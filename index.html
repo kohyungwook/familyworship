@@ -519,7 +519,7 @@
           <select id="upload-admin-family-select" onchange="handleAdminTargetFamilyChange()" class="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-amber-300 bg-white focus:outline-none"></select>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
             <label class="block text-xs font-semibold text-cobalt-ink mb-1">인증 일차 (1~21일)</label>
             <select id="upload-day-select" onchange="syncUploadDateWithSelectedDay()" class="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent"></select>
@@ -527,6 +527,10 @@
           <div>
             <label class="block text-xs font-semibold text-cobalt-ink mb-1">예배 드린 날짜</label>
             <input type="date" id="upload-date-input" required min="2027-01-01" max="2027-12-31" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-cobalt-ink mb-1">예배 드린 시간</label>
+            <input type="time" id="upload-time-input" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
           </div>
         </div>
 
@@ -573,7 +577,10 @@
       </div>
       <div class="p-5 space-y-3">
         <div class="flex items-center justify-between">
-          <h4 id="detail-post-family" class="text-base font-bold text-cobalt-ink"></h4>
+          <div class="flex items-center gap-1.5">
+            <h4 id="detail-post-family" class="text-base font-bold text-cobalt-ink"></h4>
+            <span id="detail-post-example-badge" class="hidden bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-extrabold px-2 py-0.5 rounded-full">예시</span>
+          </div>
           <span id="detail-post-date" class="text-xs text-cobalt-muted"></span>
         </div>
         <p id="detail-post-note" class="text-sm text-cobalt-ink/90 leading-relaxed whitespace-pre-line bg-cobalt-accentLight/40 p-3.5 rounded-xl border border-cobalt-border"></p>
@@ -641,7 +648,7 @@
 
           <div class="py-2">
             <p class="text-xs text-cobalt-muted mb-1">수여 가정</p>
-            <p id="cert-family-name" class="font-serif text-2xl sm:text-3xl font-bold text-cobalt-ink underline decoration-cobalt-accent/40 underline-offset-8">꿈꾸는교회가정</p>
+            <p id="cert-family-name" class="font-serif text-2xl sm:text-3xl font-bold text-cobalt-ink underline decoration-cobalt-accent/40 underline-offset-8">꿈교가정</p>
           </div>
 
           <p class="font-serif text-xs sm:text-sm text-cobalt-ink/90 leading-relaxed max-w-md mx-auto">
@@ -720,7 +727,7 @@
           </div>
           <div>
             <h3 class="text-base font-bold text-cobalt-ink">관리자 모드 인증</h3>
-            <p class="text-[11px] text-cobalt-muted">교역자·담당자 전용 대리 사진 등록 기능</p>
+            <p class="text-[11px] text-cobalt-muted">교역자·담당자 전용 대리 사진 등록 및 관리</p>
           </div>
         </div>
         <button onclick="closeModal('modal-admin-login')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100">
@@ -775,6 +782,33 @@
     </div>
   </div>
 
+  <!-- ========================================================= -->
+  <!-- 모달 9: [관리자] 기존 초기 멤버 일괄 삭제 & 예시 초기화   -->
+  <!-- ========================================================= -->
+  <div id="modal-admin-reset-example" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
+      <div class="flex items-start gap-2.5 text-rose-600">
+        <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0 mt-0.5">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-cobalt-ink">초기 멤버를 모두 삭제할까요?</h3>
+          <p class="text-xs text-cobalt-muted mt-1 leading-relaxed">
+            현재 저장된 모든 참여 가정과 피드를 삭제하고, <strong>[예시] 꿈교가정</strong> 1일차 예시 피드만 깨끗하게 남깁니다.
+          </p>
+        </div>
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button type="button" onclick="closeModal('modal-admin-reset-example')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          취소
+        </button>
+        <button type="button" onclick="confirmResetToExampleOnly()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
+          삭제 후 예시만 남기기
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- 토스트 메시지 박스 (alert 대신 사용) -->
   <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
     <div class="bg-cobalt-deep text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
@@ -823,10 +857,53 @@
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
     }
 
-    // 이미지 파일이 없는 환경(미리보기 등)에서 깨지지 않도록 기본 말씀 카드로 대체
+    // 이미지 파일이 없는 환경(미리보기 등)에서 깨지지 않도록 대체 이미지 제공
+    function createDreamFamilyFallbackSvg() {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
+          <defs>
+            <linearGradient id="warmBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FDF8F3"/>
+              <stop offset="100%" stop-color="#EFF6FF"/>
+            </linearGradient>
+          </defs>
+          <rect width="800" height="560" fill="url(#warmBg)"/>
+          <rect x="0" y="425" width="800" height="135" fill="#E6C79C" opacity="0.65"/>
+          <rect x="65" y="455" width="160" height="55" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3"/>
+          <line x1="145" y1="455" x2="145" y2="510" stroke="#CBD5E1" stroke-width="2"/>
+          <rect x="575" y="455" width="160" height="55" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
+          <line x1="655" y1="455" x2="655" y2="510" stroke="#CBD5E1" stroke-width="2"/>
+          <circle cx="215" cy="240" r="46" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
+          <circle cx="325" cy="215" r="40" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
+          <circle cx="445" cy="225" r="42" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
+          <circle cx="575" cy="245" r="44" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
+          <rect x="335" y="340" width="130" height="85" rx="14" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="3"/>
+          <line x1="380" y1="305" x2="380" y2="340" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
+          <line x1="400" y1="295" x2="400" y2="340" stroke="#EC4899" stroke-width="5" stroke-linecap="round"/>
+          <line x1="420" y1="305" x2="420" y2="340" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="380" cy="296" r="6" fill="#F97316"/>
+          <circle cx="400" cy="286" r="6" fill="#F97316"/>
+          <circle cx="420" cy="296" r="6" fill="#F97316"/>
+          <rect x="165" y="42" width="470" height="52" rx="26" fill="#1D4ED8" opacity="0.92"/>
+          <text x="400" y="75" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">[예시] 꿈교가정 · 1일차 첫 가정예배 인증</text>
+          <text x="400" y="540" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">GitHub에 IMG_4589_2.PNG를 함께 올리면 실제 가족 사진이 표시됩니다</text>
+        </svg>
+      `;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
+    }
+
     function handleWorshipImgError(imgEl, dayNum) {
       if (!imgEl) return;
+      const originalSrc = imgEl.getAttribute('src') || '';
+      if (originalSrc.includes('IMG_4589_2.PNG')) {
+        imgEl.src = './IMG_4589.PNG';
+        return;
+      }
       imgEl.onerror = null;
+      if (originalSrc.includes('IMG_4589.PNG')) {
+        imgEl.src = createDreamFamilyFallbackSvg();
+        return;
+      }
       const d = Number(dayNum) || 1;
       imgEl.src = createWorshipSvgDataUrl((d - 1) % 4, d);
     }
@@ -836,6 +913,30 @@
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
       const d = String(dateObj.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
+    }
+
+    function formatTimeHM(dateObj) {
+      const hh = String(dateObj.getHours()).padStart(2, '0');
+      const mm = String(dateObj.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm}`;
+    }
+
+    function formatKoreanTime(timeStr) {
+      if (!timeStr || !timeStr.includes(':')) return '';
+      const [hStr, mStr] = timeStr.split(':');
+      const h = Number(hStr);
+      const m = String(Number(mStr || 0)).padStart(2, '0');
+      if (Number.isNaN(h)) return '';
+      const period = h < 12 ? '오전' : '오후';
+      const displayHour = h % 12 === 0 ? 12 : h % 12;
+      return `${period} ${displayHour}:${m}`;
+    }
+
+    function formatPostDateTime(post) {
+      if (!post) return '';
+      const dateText = post.date || '';
+      const timeText = formatKoreanTime(post.time || '');
+      return timeText ? `${dateText} ${timeText}` : dateText;
     }
 
     function addDaysToYMD(ymdStr, daysToAdd) {
@@ -865,6 +966,12 @@
       if (!ymdStr) return '';
       const [, m, d] = ymdStr.split('-').map(Number);
       return `${m}/${d}`;
+    }
+
+    // 예시 가정 여부 판별 헬퍼
+    function isExampleEntity(item) {
+      if (!item) return false;
+      return Boolean(item.isExample || item.id === 'fam-dream' || item.familyId === 'fam-dream');
     }
 
     // 공식 참여 및 인증 기한 상수 (2027년 1월 1일 ~ 2027년 12월 31일)
@@ -923,7 +1030,7 @@
     }
 
     // =========================================================
-    // 2. 초기 예시 데이터 생성 ('꿈꾸는교회가정' 예시)
+    // 2. 초기 예시 데이터 생성 (초기 멤버 제거 · '꿈교가정' 예시만 유지)
     // =========================================================
     const DEFAULT_NOTICE = {
       title: '2027 꿈꾸는교회 세 이레 가정예배 참여 안내',
@@ -941,55 +1048,30 @@
       const families = [
         {
           id: 'fam-dream',
-          name: '꿈꾸는교회가정',
+          name: '꿈교가정',
           startDate: dreamStart,
           pin: '1234',
-          representative: '꿈꾸는'
+          representative: '꿈교',
+          isExample: true
         }
       ];
 
       const posts = [
         {
-          id: 'post-dream-3',
-          familyId: 'fam-dream',
-          familyName: '꿈꾸는교회가정',
-          day: 3,
-          date: addDaysToYMD(dreamStart, 2),
-          image: createWorshipSvgDataUrl(2, 3),
-          note: '셋째 날 가정예배! 아이들이 직접 기도제목을 나누고 함께 주기도문으로 마무리했습니다. 매일 저녁 10분이 기다려져요.',
-          likes: 0,
-          likedByMe: false,
-          likedByUids: [],
-          comments: [
-            { author: '꿈꾸는교회가정', text: '21일 완주까지 끝까지 함께 힘내요! 아멘!' }
-          ]
-        },
-        {
-          id: 'post-dream-2',
-          familyId: 'fam-dream',
-          familyName: '꿈꾸는교회가정',
-          day: 2,
-          date: addDaysToYMD(dreamStart, 1),
-          image: createWorshipSvgDataUrl(1, 2),
-          note: '둘째 날 찬양으로 마음을 열고 오늘의 성경 본문을 함께 읽었습니다. 서로를 축복하며 기도하는 따뜻한 시간이었습니다.',
-          likes: 0,
-          likedByMe: false,
-          likedByUids: [],
-          comments: []
-        },
-        {
           id: 'post-dream-1',
           familyId: 'fam-dream',
-          familyName: '꿈꾸는교회가정',
+          familyName: '꿈교가정',
+          isExample: true,
           day: 1,
           date: dreamStart,
-          image: './IMG_4589.PNG',
-          note: '세 이레 가정예배 첫날을 기쁨으로 시작합니다! 온 가족이 거실에 둘러앉아 말씀을 읽고 감사와 축복의 기도를 올렸습니다.',
+          time: '20:30',
+          image: './IMG_4589_2.PNG',
+          note: '[예시] 세 이레 가정예배 첫날을 기쁨으로 시작합니다! 온 가족이 성경책을 펴고 둘러앉아 말씀을 읽고 감사와 축복의 기도를 올렸습니다. 성도님들도 이렇게 인증샷과 은혜 나눔을 올려주세요!',
           likes: 0,
           likedByMe: false,
           likedByUids: [],
           comments: [
-            { author: '꿈꾸는교회가정', text: '세 이레 가정예배 첫 걸음을 축복합니다!' }
+            { author: '꿈교가정', text: '예시 피드입니다. 우측 상단 로그인 후 우리 가족의 첫 가정예배를 올려보세요!' }
           ]
         }
       ];
@@ -1074,7 +1156,8 @@
           name: family.name,
           startDate: family.startDate,
           pin: family.pin || '0000',
-          representative: family.representative || family.name.replace(' 가정', '')
+          representative: family.representative || family.name.replace(' 가정', ''),
+          isExample: Boolean(family.isExample)
         }, { merge: true });
       } catch (err) {
         console.warn('가족 데이터 클라우드 저장 오류:', err);
@@ -1089,8 +1172,10 @@
           id: post.id,
           familyId: post.familyId,
           familyName: post.familyName,
+          isExample: Boolean(post.isExample),
           day: Number(post.day),
           date: post.date,
+          time: post.time || '',
           image: post.image,
           note: post.note,
           likes: Number(post.likes || 0),
@@ -1207,7 +1292,7 @@
               comments: Array.isArray(p.comments) ? p.comments : []
             });
           });
-          list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.day) - Number(a.day));
+          list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '') || Number(b.day) - Number(a.day));
           appState.posts = list;
           renderAll();
         }, (err) => console.warn('인증 피드 구독 대기:', err));
@@ -1222,7 +1307,7 @@
     // =========================================================
     function getCurrentFamily() {
       if (!appState.families || appState.families.length === 0) {
-        return { id: 'fam-dream', name: '꿈꾸는교회가정', startDate: '2027-01-19', representative: '꿈꾸는', pin: '1234' };
+        return { id: 'fam-dream', name: '꿈교가정', startDate: '2027-01-19', representative: '꿈교', pin: '1234', isExample: true };
       }
       return appState.families.find(f => f.id === appState.currentFamilyId) || appState.families[0];
     }
@@ -1276,7 +1361,7 @@
       `).join('');
 
       noticeSec.innerHTML = `
-        <div class="flex items-start justify-between gap-2 mb-2.5">
+        <div class="flex flex-wrap items-start justify-between gap-2 mb-2.5">
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center gap-1 bg-cobalt-accent text-white text-[10.5px] font-bold px-2.5 py-0.5 rounded-full">
               <i data-lucide="megaphone" class="w-3 h-3"></i>
@@ -1285,7 +1370,10 @@
             <h2 class="text-sm sm:text-base font-bold text-cobalt-ink">${notice.title}</h2>
           </div>
           ${isAdminMode ? `
-            <div class="flex items-center gap-1.5 shrink-0">
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <button onclick="openModal('modal-admin-reset-example')" class="text-[11px] font-bold text-white bg-rose-600 hover:bg-rose-700 px-2.5 py-1 rounded-lg transition-colors">
+                초기 멤버 삭제·예시만 남기기
+              </button>
               <button onclick="resetAllLikesToZero()" class="text-[11px] font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-2.5 py-1 rounded-lg transition-colors">
                 응원 수 초기화
               </button>
@@ -1495,6 +1583,7 @@
 
       const isPostFamilyCompleted = getCompletedDaysSet(post.familyId).size >= 21;
       const showManageBtns = canManagePost(post);
+      const isExamplePost = isExampleEntity(post);
 
       return `
         <article class="bg-white rounded-2xl border border-cobalt-border shadow-sm overflow-hidden">
@@ -1506,6 +1595,11 @@
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-sm font-bold text-cobalt-ink">${post.familyName}</span>
+                  ${isExamplePost ? `
+                    <span class="bg-amber-100 text-amber-800 border border-amber-200 text-[10.5px] font-extrabold px-2 py-0.5 rounded-full">
+                      예시
+                    </span>
+                  ` : ''}
                   <span class="bg-cobalt-accentLight text-cobalt-accent text-[11px] font-bold px-2 py-0.5 rounded-full">
                     ${post.day}일차
                   </span>
@@ -1516,7 +1610,7 @@
                     </button>
                   ` : ''}
                 </div>
-                <p class="text-[11px] text-cobalt-muted">${post.date}</p>
+                <p class="text-[11px] text-cobalt-muted">${formatPostDateTime(post)}</p>
               </div>
             </div>
             ${showManageBtns ? `
@@ -1766,6 +1860,7 @@
         const doneCount = getCompletedDaysSet(fam.id).size;
         const repName = fam.representative || fam.name.replace(' 가정', '');
         const canSelect = isAdminMode || (currentLoggedInFamId && currentLoggedInFamId === fam.id);
+        const isExample = isExampleEntity(fam);
 
         return `
           <div onclick="${canSelect ? `selectFamily('${fam.id}')` : `closeModal('modal-family'); openAccountLoginModal('${fam.id}')`}" class="p-3 rounded-xl border flex items-center justify-between cursor-pointer transition-colors ${
@@ -1776,6 +1871,7 @@
             <div>
               <div class="flex items-center gap-1.5">
                 <p class="text-sm font-bold text-cobalt-ink">${fam.name}</p>
+                ${isExample ? '<span class="bg-amber-100 text-amber-800 border border-amber-200 text-[9.5px] font-extrabold px-1.5 py-0.2 rounded-full">예시</span>' : ''}
                 <span class="text-[10.5px] text-cobalt-muted">(대표: ${repName})</span>
               </div>
               <p class="text-[11px] text-cobalt-muted">시작일: ${formatKoreanDateWithDay(fam.startDate)} · ${doneCount}/21일 완료</p>
@@ -1866,7 +1962,8 @@
         name,
         startDate,
         pin,
-        representative: rep
+        representative: rep,
+        isExample: false
       };
       appState.families.push(newFam);
       appState.currentFamilyId = newFam.id;
@@ -1921,7 +2018,8 @@
         name,
         startDate,
         pin,
-        representative: rep
+        representative: rep,
+        isExample: false
       };
       appState.families.push(newFam);
       appState.currentFamilyId = newFam.id;
@@ -1969,6 +2067,7 @@
           quickListEl.innerHTML = activeFamilies.map(fam => {
             const repName = fam.representative || fam.name.replace(' 가정', '');
             const doneDays = getCompletedDaysSet(fam.id).size;
+            const isExample = isExampleEntity(fam);
             return `
               <button type="button" onclick="selectQuickAccount('${fam.id}')" class="w-full p-2.5 rounded-xl border border-slate-200 hover:border-cobalt-accent hover:bg-cobalt-accentLight/50 flex items-center justify-between text-left transition-colors">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -1976,7 +2075,11 @@
                     ${repName.slice(0, 1)}
                   </div>
                   <div class="min-w-0">
-                    <p class="text-xs font-bold text-cobalt-ink truncate">${fam.name} <span class="text-[10px] font-semibold text-cobalt-accent">(${doneDays}/21일)</span></p>
+                    <div class="flex items-center gap-1.5">
+                      <p class="text-xs font-bold text-cobalt-ink truncate">${fam.name}</p>
+                      ${isExample ? '<span class="bg-amber-100 text-amber-800 border border-amber-200 text-[9.5px] font-extrabold px-1.5 py-0.2 rounded-full shrink-0">예시</span>' : ''}
+                      <span class="text-[10px] font-semibold text-cobalt-accent shrink-0">(${doneDays}/21일)</span>
+                    </div>
                     <p class="text-[10.5px] text-cobalt-muted truncate">대표자: ${repName}</p>
                   </div>
                 </div>
@@ -2010,7 +2113,7 @@
       targetLabel.textContent = `🔒 ${targetFam.name} (대표: ${repName}) 비밀번호`;
       pinInput.value = '';
 
-      if (targetFam.id === 'fam-dream') {
+      if (isExampleEntity(targetFam)) {
         pinHint.textContent = '예시 가정 비밀번호: 1234';
       } else {
         pinHint.textContent = '가정 등록 시 설정한 4자리 비밀번호를 입력하세요.';
@@ -2106,7 +2209,7 @@
       isAdminMode = true;
       closeModal('modal-admin-login');
       renderAll();
-      showToast('관리자 모드가 활성화되었습니다. 모든 가정의 누락된 예배 사진을 등록할 수 있습니다.');
+      showToast('관리자 모드가 활성화되었습니다. 상단 공지 영역에서 초기화 및 대리 등록이 가능합니다.');
     }
 
     function toggleAdminMode() {
@@ -2117,6 +2220,55 @@
       } else {
         openAdminLoginModal();
       }
+    }
+
+    // [관리자] 기존 초기 멤버 및 피드를 모두 삭제하고 '꿈교가정' 예시 피드만 남기기
+    async function confirmResetToExampleOnly() {
+      if (!isAdminMode) return;
+      const initial = createInitialData();
+
+      // 로컬 상태 즉시 초기화
+      appState.families = initial.families;
+      appState.posts = initial.posts;
+      appState.currentFamilyId = 'fam-dream';
+      appState.loggedInAccount = null;
+
+      closeModal('modal-admin-reset-example');
+      renderAll();
+
+      // 클라우드(Firestore) 기존 가족/피드 일괄 삭제 후 꿈교가정 예시만 등록
+      if (fbUser && fbDb && window.__firebaseModules?.getDocs && window.__firebaseModules?.writeBatch) {
+        try {
+          const { getDocs, writeBatch } = window.__firebaseModules;
+          const [famSnap, postSnap] = await Promise.all([
+            getDocs(getPublicColRef('families')),
+            getDocs(getPublicColRef('posts'))
+          ]);
+
+          const batch = writeBatch(fbDb);
+          famSnap.forEach(docItem => batch.delete(docItem.ref));
+          postSnap.forEach(docItem => batch.delete(docItem.ref));
+
+          initial.families.forEach(fam => {
+            batch.set(getPublicDocRef('families', fam.id), fam);
+          });
+          initial.posts.forEach(post => {
+            const { likedByMe, ...rest } = post;
+            batch.set(getPublicDocRef('posts', post.id), {
+              ...rest,
+              likes: 0,
+              likedByUids: []
+            });
+          });
+
+          await batch.commit();
+          await persistUserSessionToFirestore();
+        } catch (err) {
+          console.warn('초기 멤버 일괄 삭제 클라우드 반영 오류:', err);
+        }
+      }
+
+      showToast('초기 멤버를 모두 삭제하고 [예시] 꿈교가정 피드만 남겼습니다.');
     }
 
     function openUploadModal(targetDay = null, targetFamilyId = null) {
@@ -2199,6 +2351,10 @@
       syncUploadDateWithSelectedDay();
 
       const existingPost = appState.posts.find(p => p.familyId === family.id && Number(p.day) === defaultDay);
+      const timeInput = document.getElementById('upload-time-input');
+      if (timeInput) {
+        timeInput.value = existingPost?.time || formatTimeHM(new Date());
+      }
       tempUploadedImage = existingPost ? existingPost.image : '';
       const previewImg = document.getElementById('upload-preview-img');
       const placeholder = document.getElementById('upload-placeholder');
@@ -2316,7 +2472,7 @@
       pendingDeletePostId = postId;
       const descEl = document.getElementById('delete-post-confirm-desc');
       if (descEl) {
-        descEl.textContent = `${post.familyName}의 ${post.day}일차 (${post.date}) 예배 기록이 영구 삭제됩니다.`;
+        descEl.textContent = `${post.familyName}의 ${post.day}일차 (${formatPostDateTime(post)}) 예배 기록이 영구 삭제됩니다.`;
       }
       openModal('modal-delete-post-confirm');
     }
@@ -2384,7 +2540,8 @@
             name: family.name,
             startDate: newStartDate,
             pin: family.pin || '0000',
-            representative: family.representative || family.name.replace(' 가정', '')
+            representative: family.representative || family.name.replace(' 가정', ''),
+            isExample: Boolean(family.isExample)
           }, { merge: true });
           await batch.commit();
         } catch (err) {
@@ -2403,6 +2560,7 @@
       const wasCompletedBefore = getCompletedDaysSet(family.id).size >= 21;
       const day = Number(document.getElementById('upload-day-select').value);
       const date = document.getElementById('upload-date-input').value;
+      const time = document.getElementById('upload-time-input')?.value || formatTimeHM(new Date());
       const note = document.getElementById('upload-note-input').value.trim();
 
       if (date < SEASON_START_STR || date > SEASON_END_STR) {
@@ -2426,6 +2584,7 @@
         appState.posts[existingIndex] = {
           ...appState.posts[existingIndex],
           date,
+          time,
           image: tempUploadedImage || appState.posts[existingIndex].image,
           note
         };
@@ -2435,8 +2594,10 @@
           id: 'post-' + Date.now(),
           familyId: family.id,
           familyName: family.name,
+          isExample: isExampleEntity(family),
           day,
           date,
+          time,
           image: tempUploadedImage || createWorshipSvgDataUrl((day - 1) % 4, day),
           note,
           likes: 0,
@@ -2447,7 +2608,7 @@
         appState.posts.unshift(savedPost);
       }
 
-      appState.posts.sort((a, b) => b.date.localeCompare(a.date) || b.day - a.day);
+      appState.posts.sort((a, b) => b.date.localeCompare(a.date) || (b.time || '').localeCompare(a.time || '') || b.day - a.day);
 
       await savePostToFirestore(savedPost);
       closeModal('modal-upload');
@@ -2496,8 +2657,13 @@
       detailImg.src = post.image;
       document.getElementById('detail-post-badge').textContent = `${post.day}일차`;
       document.getElementById('detail-post-family').textContent = post.familyName;
-      document.getElementById('detail-post-date').textContent = post.date;
+      document.getElementById('detail-post-date').textContent = formatPostDateTime(post);
       document.getElementById('detail-post-note').textContent = post.note;
+
+      const exampleBadge = document.getElementById('detail-post-example-badge');
+      if (exampleBadge) {
+        exampleBadge.classList.toggle('hidden', !isExampleEntity(post));
+      }
 
       const editBtn = document.getElementById('detail-edit-btn');
       const deleteBtn = document.getElementById('detail-delete-btn');
