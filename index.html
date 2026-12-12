@@ -519,7 +519,7 @@
           <select id="upload-admin-family-select" onchange="handleAdminTargetFamilyChange()" class="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-amber-300 bg-white focus:outline-none"></select>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
             <label class="block text-xs font-semibold text-cobalt-ink mb-1">인증 일차 (1~21일)</label>
             <select id="upload-day-select" onchange="syncUploadDateWithSelectedDay()" class="w-full px-3 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent"></select>
@@ -527,10 +527,6 @@
           <div>
             <label class="block text-xs font-semibold text-cobalt-ink mb-1">예배 드린 날짜</label>
             <input type="date" id="upload-date-input" required min="2027-01-01" max="2027-12-31" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-cobalt-ink mb-1">예배 드린 시간</label>
-            <input type="time" id="upload-time-input" required class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
           </div>
         </div>
 
@@ -645,7 +641,7 @@
 
           <div class="py-2">
             <p class="text-xs text-cobalt-muted mb-1">수여 가정</p>
-            <p id="cert-family-name" class="font-serif text-2xl sm:text-3xl font-bold text-cobalt-ink underline decoration-cobalt-accent/40 underline-offset-8">꿈교가정</p>
+            <p id="cert-family-name" class="font-serif text-2xl sm:text-3xl font-bold text-cobalt-ink underline decoration-cobalt-accent/40 underline-offset-8">꿈꾸는교회가정</p>
           </div>
 
           <p class="font-serif text-xs sm:text-sm text-cobalt-ink/90 leading-relaxed max-w-md mx-auto">
@@ -827,53 +823,10 @@
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
     }
 
-    // 이미지 파일이 없는 환경(미리보기 등)에서 깨지지 않도록 대체 이미지 제공
-    function createDreamFamilyFallbackSvg() {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="800" height="560" viewBox="0 0 800 560">
-          <defs>
-            <linearGradient id="warmBg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#FDF8F3"/>
-              <stop offset="100%" stop-color="#EFF6FF"/>
-            </linearGradient>
-          </defs>
-          <rect width="800" height="560" fill="url(#warmBg)"/>
-          <rect x="0" y="425" width="800" height="135" fill="#E6C79C" opacity="0.65"/>
-          <rect x="65" y="455" width="160" height="55" rx="8" fill="#FFFFFF" stroke="#94A3B8" stroke-width="3"/>
-          <line x1="145" y1="455" x2="145" y2="510" stroke="#CBD5E1" stroke-width="2"/>
-          <rect x="575" y="455" width="160" height="55" rx="8" fill="#FFFFFF" stroke="#475569" stroke-width="3"/>
-          <line x1="655" y1="455" x2="655" y2="510" stroke="#CBD5E1" stroke-width="2"/>
-          <circle cx="215" cy="240" r="46" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
-          <circle cx="325" cy="215" r="40" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
-          <circle cx="445" cy="225" r="42" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
-          <circle cx="575" cy="245" r="44" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
-          <rect x="335" y="340" width="130" height="85" rx="14" fill="#FFF1F2" stroke="#FDA4AF" stroke-width="3"/>
-          <line x1="380" y1="305" x2="380" y2="340" stroke="#F59E0B" stroke-width="5" stroke-linecap="round"/>
-          <line x1="400" y1="295" x2="400" y2="340" stroke="#EC4899" stroke-width="5" stroke-linecap="round"/>
-          <line x1="420" y1="305" x2="420" y2="340" stroke="#3B82F6" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="380" cy="296" r="6" fill="#F97316"/>
-          <circle cx="400" cy="286" r="6" fill="#F97316"/>
-          <circle cx="420" cy="296" r="6" fill="#F97316"/>
-          <rect x="190" y="42" width="420" height="52" rx="26" fill="#1D4ED8" opacity="0.92"/>
-          <text x="400" y="75" text-anchor="middle" font-family="sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF">꿈교가정 · 1일차 첫 가정예배 인증</text>
-          <text x="400" y="540" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">GitHub에 IMG_4589_2.PNG를 함께 올리면 실제 가족 사진이 표시됩니다</text>
-        </svg>
-      `;
-      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
-    }
-
+    // 이미지 파일이 없는 환경(미리보기 등)에서 깨지지 않도록 기본 말씀 카드로 대체
     function handleWorshipImgError(imgEl, dayNum) {
       if (!imgEl) return;
-      const originalSrc = imgEl.getAttribute('src') || '';
-      if (originalSrc.includes('IMG_4589_2.PNG')) {
-        imgEl.src = './IMG_4589.PNG';
-        return;
-      }
       imgEl.onerror = null;
-      if (originalSrc.includes('IMG_4589.PNG')) {
-        imgEl.src = createDreamFamilyFallbackSvg();
-        return;
-      }
       const d = Number(dayNum) || 1;
       imgEl.src = createWorshipSvgDataUrl((d - 1) % 4, d);
     }
@@ -883,30 +836,6 @@
       const m = String(dateObj.getMonth() + 1).padStart(2, '0');
       const d = String(dateObj.getDate()).padStart(2, '0');
       return `${y}-${m}-${d}`;
-    }
-
-    function formatTimeHM(dateObj) {
-      const hh = String(dateObj.getHours()).padStart(2, '0');
-      const mm = String(dateObj.getMinutes()).padStart(2, '0');
-      return `${hh}:${mm}`;
-    }
-
-    function formatKoreanTime(timeStr) {
-      if (!timeStr || !timeStr.includes(':')) return '';
-      const [hStr, mStr] = timeStr.split(':');
-      const h = Number(hStr);
-      const m = String(Number(mStr || 0)).padStart(2, '0');
-      if (Number.isNaN(h)) return '';
-      const period = h < 12 ? '오전' : '오후';
-      const displayHour = h % 12 === 0 ? 12 : h % 12;
-      return `${period} ${displayHour}:${m}`;
-    }
-
-    function formatPostDateTime(post) {
-      if (!post) return '';
-      const dateText = post.date || '';
-      const timeText = formatKoreanTime(post.time || '');
-      return timeText ? `${dateText} ${timeText}` : dateText;
     }
 
     function addDaysToYMD(ymdStr, daysToAdd) {
@@ -994,7 +923,7 @@
     }
 
     // =========================================================
-    // 2. 초기 예시 데이터 생성 ('꿈교가정' 예시)
+    // 2. 초기 예시 데이터 생성 ('꿈꾸는교회가정' 예시)
     // =========================================================
     const DEFAULT_NOTICE = {
       title: '2027 꿈꾸는교회 세 이레 가정예배 참여 안내',
@@ -1012,28 +941,55 @@
       const families = [
         {
           id: 'fam-dream',
-          name: '꿈교가정',
+          name: '꿈꾸는교회가정',
           startDate: dreamStart,
           pin: '1234',
-          representative: '꿈교'
+          representative: '꿈꾸는'
         }
       ];
 
       const posts = [
         {
-          id: 'post-dream-1',
+          id: 'post-dream-3',
           familyId: 'fam-dream',
-          familyName: '꿈교가정',
-          day: 1,
-          date: dreamStart,
-          time: '20:30',
-          image: './IMG_4589_2.PNG',
-          note: '세 이레 가정예배 첫날을 기쁨으로 시작합니다! 온 가족이 성경책을 펴고 둘러앉아 말씀을 읽고 감사와 축복의 기도를 올렸습니다.',
+          familyName: '꿈꾸는교회가정',
+          day: 3,
+          date: addDaysToYMD(dreamStart, 2),
+          image: createWorshipSvgDataUrl(2, 3),
+          note: '셋째 날 가정예배! 아이들이 직접 기도제목을 나누고 함께 주기도문으로 마무리했습니다. 매일 저녁 10분이 기다려져요.',
           likes: 0,
           likedByMe: false,
           likedByUids: [],
           comments: [
-            { author: '꿈교가정', text: '세 이레 가정예배 첫 걸음을 축복합니다!' }
+            { author: '꿈꾸는교회가정', text: '21일 완주까지 끝까지 함께 힘내요! 아멘!' }
+          ]
+        },
+        {
+          id: 'post-dream-2',
+          familyId: 'fam-dream',
+          familyName: '꿈꾸는교회가정',
+          day: 2,
+          date: addDaysToYMD(dreamStart, 1),
+          image: createWorshipSvgDataUrl(1, 2),
+          note: '둘째 날 찬양으로 마음을 열고 오늘의 성경 본문을 함께 읽었습니다. 서로를 축복하며 기도하는 따뜻한 시간이었습니다.',
+          likes: 0,
+          likedByMe: false,
+          likedByUids: [],
+          comments: []
+        },
+        {
+          id: 'post-dream-1',
+          familyId: 'fam-dream',
+          familyName: '꿈꾸는교회가정',
+          day: 1,
+          date: dreamStart,
+          image: './IMG_4589.PNG',
+          note: '세 이레 가정예배 첫날을 기쁨으로 시작합니다! 온 가족이 거실에 둘러앉아 말씀을 읽고 감사와 축복의 기도를 올렸습니다.',
+          likes: 0,
+          likedByMe: false,
+          likedByUids: [],
+          comments: [
+            { author: '꿈꾸는교회가정', text: '세 이레 가정예배 첫 걸음을 축복합니다!' }
           ]
         }
       ];
@@ -1135,7 +1091,6 @@
           familyName: post.familyName,
           day: Number(post.day),
           date: post.date,
-          time: post.time || '',
           image: post.image,
           note: post.note,
           likes: Number(post.likes || 0),
@@ -1252,7 +1207,7 @@
               comments: Array.isArray(p.comments) ? p.comments : []
             });
           });
-          list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.time || '').localeCompare(a.time || '') || Number(b.day) - Number(a.day));
+          list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || Number(b.day) - Number(a.day));
           appState.posts = list;
           renderAll();
         }, (err) => console.warn('인증 피드 구독 대기:', err));
@@ -1267,7 +1222,7 @@
     // =========================================================
     function getCurrentFamily() {
       if (!appState.families || appState.families.length === 0) {
-        return { id: 'fam-dream', name: '꿈교가정', startDate: '2027-01-19', representative: '꿈교', pin: '1234' };
+        return { id: 'fam-dream', name: '꿈꾸는교회가정', startDate: '2027-01-19', representative: '꿈꾸는', pin: '1234' };
       }
       return appState.families.find(f => f.id === appState.currentFamilyId) || appState.families[0];
     }
@@ -1561,7 +1516,7 @@
                     </button>
                   ` : ''}
                 </div>
-                <p class="text-[11px] text-cobalt-muted">${formatPostDateTime(post)}</p>
+                <p class="text-[11px] text-cobalt-muted">${post.date}</p>
               </div>
             </div>
             ${showManageBtns ? `
@@ -2244,10 +2199,6 @@
       syncUploadDateWithSelectedDay();
 
       const existingPost = appState.posts.find(p => p.familyId === family.id && Number(p.day) === defaultDay);
-      const timeInput = document.getElementById('upload-time-input');
-      if (timeInput) {
-        timeInput.value = existingPost?.time || formatTimeHM(new Date());
-      }
       tempUploadedImage = existingPost ? existingPost.image : '';
       const previewImg = document.getElementById('upload-preview-img');
       const placeholder = document.getElementById('upload-placeholder');
@@ -2365,7 +2316,7 @@
       pendingDeletePostId = postId;
       const descEl = document.getElementById('delete-post-confirm-desc');
       if (descEl) {
-        descEl.textContent = `${post.familyName}의 ${post.day}일차 (${formatPostDateTime(post)}) 예배 기록이 영구 삭제됩니다.`;
+        descEl.textContent = `${post.familyName}의 ${post.day}일차 (${post.date}) 예배 기록이 영구 삭제됩니다.`;
       }
       openModal('modal-delete-post-confirm');
     }
@@ -2452,7 +2403,6 @@
       const wasCompletedBefore = getCompletedDaysSet(family.id).size >= 21;
       const day = Number(document.getElementById('upload-day-select').value);
       const date = document.getElementById('upload-date-input').value;
-      const time = document.getElementById('upload-time-input')?.value || formatTimeHM(new Date());
       const note = document.getElementById('upload-note-input').value.trim();
 
       if (date < SEASON_START_STR || date > SEASON_END_STR) {
@@ -2476,7 +2426,6 @@
         appState.posts[existingIndex] = {
           ...appState.posts[existingIndex],
           date,
-          time,
           image: tempUploadedImage || appState.posts[existingIndex].image,
           note
         };
@@ -2488,7 +2437,6 @@
           familyName: family.name,
           day,
           date,
-          time,
           image: tempUploadedImage || createWorshipSvgDataUrl((day - 1) % 4, day),
           note,
           likes: 0,
@@ -2499,7 +2447,7 @@
         appState.posts.unshift(savedPost);
       }
 
-      appState.posts.sort((a, b) => b.date.localeCompare(a.date) || (b.time || '').localeCompare(a.time || '') || b.day - a.day);
+      appState.posts.sort((a, b) => b.date.localeCompare(a.date) || b.day - a.day);
 
       await savePostToFirestore(savedPost);
       closeModal('modal-upload');
@@ -2548,7 +2496,7 @@
       detailImg.src = post.image;
       document.getElementById('detail-post-badge').textContent = `${post.day}일차`;
       document.getElementById('detail-post-family').textContent = post.familyName;
-      document.getElementById('detail-post-date').textContent = formatPostDateTime(post);
+      document.getElementById('detail-post-date').textContent = post.date;
       document.getElementById('detail-post-note').textContent = post.note;
 
       const editBtn = document.getElementById('detail-edit-btn');
