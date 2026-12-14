@@ -125,7 +125,7 @@
     .mark { font-weight: 700; font-size: 18px; letter-spacing: -.01em; white-space: nowrap; }
     .mark span { color: var(--accent); }
 
-    .pills { display: flex; gap: 6px; padding-block: 6px 0; overflow-x: auto; scrollbar-width: none; }
+    .pills { display: flex; gap: 6px; margin-top: 28px; padding-block: 6px 0; overflow-x: auto; scrollbar-width: none; }
     .pills::-webkit-scrollbar { display: none; }
     .pill {
       flex: none;
@@ -150,7 +150,7 @@
     .pill.hidden { display: none; }
     .pill .badge { font-size: 11px; font-weight: 800; line-height: 1; padding: 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, .18); color: #fff; }
 
-    .intro { padding-block: clamp(36px, 7vw, 96px) 0; max-width: 560px; }
+    .intro { padding-block: clamp(28px, 5vw, 64px) 0; max-width: 560px; }
     .org { margin: 0 0 6px; font-size: 16px; color: #c7c8d1; }
     .top h1 { margin: 0; font-size: clamp(48px, 8vw, 88px); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; }
     .beat { margin: 16px 0 6px; font-size: 19px; font-weight: 700; }
@@ -299,6 +299,14 @@
         </div>
       </div>
 
+      <div class="intro">
+        <p class="org">꿈꾸는교회 · 2027 가정예배</p>
+        <h1>세 이레<br>가정예배</h1>
+        <p class="beat">21일, 매일 가정의 제단을 쌓습니다</p>
+        <p class="motto">“온전케 하시는 이의 예수를 바라보자” (히 12:2)</p>
+        <div class="chips" id="hero-chips"><span>21일 연속 인증</span></div>
+      </div>
+
       <!-- 메인 내비게이션 (알약형 탭) -->
       <nav id="main-nav-bar" class="pills" aria-label="메인 탭">
         <button id="tab-all" onclick="switchTab('all')" class="pill on">
@@ -319,14 +327,6 @@
           <span>가정예배 안내</span>
         </button>
       </nav>
-
-      <div class="intro">
-        <p class="org">꿈꾸는교회 · 2027 가정예배</p>
-        <h1>세 이레<br>가정예배</h1>
-        <p class="beat">21일, 매일 가정의 제단을 쌓습니다</p>
-        <p class="motto">“온전케 하시는 이의 예수를 바라보자” (히 12:2)</p>
-        <div class="chips" id="hero-chips"><span>21일 연속 인증</span></div>
-      </div>
     </div>
   </header>
 
