@@ -6,10 +6,10 @@
   <title>꿈꾸는교회 세 이레 가정예배 — 21일 가정예배 인증</title>
   <meta property="og:title" content="꿈꾸는교회 세 이레 가정예배 — 21일 가정예배 인증" />
   <meta property="og:description" content='2027 "온전케 하시는 이의 예수를 바라보자" (히 12:2)' />
-  <!-- Google Fonts: Pretendard & Noto Serif KR -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Fonts: IBM Plex Sans KR & Noto Serif KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons (다중 CDN 폴백 지원) -->
@@ -38,24 +38,25 @@
     window.dispatchEvent(new Event('firebase-modules-ready'));
   </script>
   <script>
+    // 색상은 아래 <style>의 :root 변수 한 곳에서 관리합니다. (포인트 색을 바꾸려면 --accent-rgb 만 수정)
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            sans: ['IBM Plex Sans KR', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
             serif: ['Noto Serif KR', 'serif'],
           },
           colors: {
             cobalt: {
-              bg: '#F4F7FB',
+              bg: 'rgb(var(--sheet-rgb) / <alpha-value>)',
               surface: '#FFFFFF',
-              ink: '#0F172A',
-              muted: '#475569',
-              accent: '#1D4ED8',
-              accentHover: '#1E40AF',
-              accentLight: '#EFF6FF',
-              deep: '#172554',
-              border: '#DBEAFE'
+              ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+              muted: 'rgb(var(--muted-rgb) / <alpha-value>)',
+              accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
+              accentHover: 'rgb(var(--accent-hover-rgb) / <alpha-value>)',
+              accentLight: 'rgb(var(--sheet-rgb) / <alpha-value>)',
+              deep: 'rgb(var(--night-rgb) / <alpha-value>)',
+              border: 'rgb(var(--line-rgb) / <alpha-value>)'
             }
           }
         }
@@ -63,12 +64,156 @@
     }
   </script>
   <style>
-    body {
-      background-color: #F4F7FB;
-      color: #0F172A;
-      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-      -webkit-tap-highlight-color: transparent;
+    :root {
+      --accent-rgb: 29 78 216;
+      --accent-hover-rgb: 30 64 175;
+      --ink-rgb: 17 18 22;
+      --muted-rgb: 107 109 120;
+      --night-rgb: 13 13 17;
+      --line-rgb: 227 227 232;
+      --sheet-rgb: 239 239 242;
+      --accent: rgb(var(--accent-rgb));
+      --night: rgb(var(--night-rgb));
+      --sheet: rgb(var(--sheet-rgb));
+      --line: rgb(var(--line-rgb));
+      --card: #ffffff;
+      --track: #d6d6dc;
     }
+    * { min-width: 0; }
+    html { scroll-padding-top: 16px; }
+    body {
+      background-color: var(--sheet);
+      color: rgb(var(--ink-rgb));
+      font-family: 'IBM Plex Sans KR', 'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: clip;
+      word-break: keep-all;
+    }
+
+    /* ---------- 상단 히어로 ---------- */
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+      padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+    }
+    .top {
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      padding-bottom: 72px;
+      background:
+        radial-gradient(55% 75% at 88% 15%, rgba(29, 78, 216, .45) 0, transparent 62%),
+        radial-gradient(45% 60% at 100% 100%, rgba(255, 255, 255, .07) 0, transparent 60%),
+        var(--night);
+    }
+    .top .big {
+      position: absolute;
+      right: -1vw;
+      top: 14%;
+      font-size: clamp(180px, 30vw, 380px);
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -.04em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, .13);
+      pointer-events: none;
+      user-select: none;
+    }
+    .top .wrap { position: relative; }
+    .bar-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 18px; }
+    .mark { font-weight: 700; font-size: 18px; letter-spacing: -.01em; white-space: nowrap; }
+    .mark span { color: var(--accent); }
+
+    .pills { display: flex; gap: 6px; padding-block: 6px 0; overflow-x: auto; scrollbar-width: none; }
+    .pills::-webkit-scrollbar { display: none; }
+    .pill {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: #e6e6ec;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color .15s;
+    }
+    .pill:hover { background: rgba(255, 255, 255, .12); }
+    .pill.on, .pill.on:hover { background: var(--accent); color: #fff; font-weight: 700; }
+    .pill.hidden { display: none; }
+    .pill .badge { font-size: 11px; font-weight: 800; line-height: 1; padding: 3px 7px; border-radius: 999px; background: rgba(255, 255, 255, .18); color: #fff; }
+
+    .intro { padding-block: clamp(36px, 7vw, 96px) 0; max-width: 560px; }
+    .org { margin: 0 0 6px; font-size: 16px; color: #c7c8d1; }
+    .top h1 { margin: 0; font-size: clamp(48px, 8vw, 88px); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; }
+    .beat { margin: 16px 0 6px; font-size: 19px; font-weight: 700; }
+    .motto { margin: 0 0 20px; font-size: clamp(16px, 1.8vw, 20px); font-weight: 500; color: #e6e6ec; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chips span { border: 1.5px solid rgba(255, 255, 255, .45); border-radius: 999px; padding: 5px 14px; font-size: 15px; background: rgba(13, 13, 17, .35); }
+
+    .login-hero {
+      background:
+        radial-gradient(70% 90% at 95% 0%, rgba(29, 78, 216, .5) 0, transparent 62%),
+        var(--night);
+    }
+
+    /* ---------- 둥근 시트 + 카드 ---------- */
+    .sheet {
+      position: relative;
+      margin-top: -40px;
+      background: var(--sheet);
+      border-radius: 36px 36px 0 0;
+      padding-block: clamp(24px, 3.5vw, 44px) clamp(32px, 4vw, 56px);
+    }
+    .board { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .board.solo { grid-template-columns: minmax(0, 820px); justify-content: center; }
+    .side { display: grid; gap: 16px; }
+    .side[hidden] { display: none; }
+    .main-col { min-width: 0; }
+    .card { background: var(--card); border-radius: 26px; }
+
+    /* ---------- 하단 고정 인증 바 (재생 바 스타일) ---------- */
+    .player {
+      display: none;
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 20;
+      background: var(--night);
+      color: #fff;
+      border-radius: 30px 30px 0 0;
+      padding: 14px max(4vw, 16px) calc(16px + env(safe-area-inset-bottom, 0px));
+    }
+    .has-bar .player { display: block; }
+    .player .in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; }
+    .play {
+      width: 64px; height: 64px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      border: 4px solid var(--accent);
+      background: transparent;
+      color: #fff;
+      cursor: pointer;
+      transition: background-color .15s;
+    }
+    .play:hover { background: rgba(29, 78, 216, .3); }
+    .player .ttl { font-size: 18px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player .sub { font-size: 14px; color: #a9aab4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .player .track { height: 5px; margin-top: 8px; border-radius: 9px; background: #33343d; overflow: hidden; }
+    .player .track i { display: block; height: 100%; border-radius: 9px; background: var(--accent); transition: width .5s; }
+    .vid { display: grid; place-items: center; width: 56px; height: 56px; border: 0; border-radius: 16px; background: #26272e; color: #d9dae2; cursor: pointer; }
+    .vid:hover { background: #33343d; }
+    .has-bar .foot { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+
+    /* ---------- 푸터 ---------- */
+    .foot { background: var(--night); color: #a9aab4; font-size: 14px; padding-block: 28px; }
+    .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 
     /* 스탬프 호버 및 전환 */
     .stamp-cell {
@@ -80,13 +225,37 @@
 
     /* 수료증 테두리 장식 */
     .cert-frame {
-      background: radial-gradient(circle at top right, #EFF6FF 0%, #FFFFFF 55%, #F8FAFC 100%);
-      border: 2px solid #93C5FD;
-      box-shadow: 0 20px 50px rgba(29, 78, 216, 0.14);
+      background: radial-gradient(circle at top right, #F4F4F7 0%, #FFFFFF 55%, #F8F8FA 100%);
+      border: 2px solid #E3E3E8;
+      box-shadow: 0 20px 50px rgba(13, 13, 17, 0.14);
       position: relative;
     }
     .cert-inner-border {
-      border: 1px solid rgba(29, 78, 216, 0.28);
+      border: 1px solid rgba(29, 78, 216, 0.35);
+    }
+
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+    @media (max-width: 900px) {
+      .board, .board.solo { grid-template-columns: minmax(0, 1fr); }
+      .side { order: -1; }
+    }
+    @media (max-width: 620px) {
+      .pill { padding: 0 14px; font-size: 15px; }
+      .intro { padding-top: 44px; }
+      .top h1 { font-size: 48px; }
+      .beat { font-size: 16px; margin: 12px 0 4px; }
+      .motto { font-size: 15px; margin-bottom: 14px; }
+      .chips { gap: 6px; }
+      .chips span { font-size: 13px; padding: 3px 10px; }
+      .top { padding-bottom: 64px; }
+      .top .big { top: 20%; font-size: 200px; }
+      .player .in { gap: 12px; }
+      .play { width: 54px; height: 54px; }
+      .player .ttl { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .stamp-cell, .player .track i { transition: none; }
     }
 
     /* 인쇄 전용 스타일 */
@@ -111,67 +280,65 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24">
+<body class="min-h-screen flex flex-col">
 
-  <!-- 상단 고정 헤더 -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-cobalt-border">
-    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2.5">
-      <!-- 좌측 로고 및 타이틀 -->
-      <div class="flex items-center gap-2.5 min-w-0 flex-1">
-        <div id="header-logo-box" onclick="handleHeaderLogoClick()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-cobalt-accent flex items-center justify-center text-white shrink-0 shadow-sm overflow-hidden relative transition-all">
-          <i data-lucide="flame" class="w-5 h-5"></i>
+  <!-- 상단 히어로 헤더 -->
+  <header class="top">
+    <span class="big" aria-hidden="true">21</span>
+    <div class="wrap">
+      <div class="bar-top">
+        <!-- 좌측 로고 -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div id="header-logo-box" onclick="handleHeaderLogoClick()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cobalt-accent flex items-center justify-center text-white shrink-0 overflow-hidden relative transition-all">
+            <i data-lucide="flame" class="w-5 h-5"></i>
+          </div>
+          <span class="mark">꿈꾸는교회<span>.</span></span>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-[14px] sm:text-base font-bold tracking-tight text-cobalt-ink leading-snug break-keep">꿈꾸는교회 세 이레 가정예배</h1>
-          <p class="text-[10.5px] sm:text-[11px] text-cobalt-muted leading-tight break-keep">2027 "온전케 하시는 이의 예수를 바라보자" (히 12:2)</p>
+
+        <!-- 우측 상태 버튼 (관리자 아이콘 + 로그인/우리 가정 버튼) -->
+        <div id="header-auth-area" class="shrink-0 flex items-center gap-1.5">
+          <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-4 py-2.5 rounded-full text-xs font-bold transition-colors">
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span>로그인</span>
+          </button>
         </div>
       </div>
 
-      <!-- 우측 상태 버튼 (관리자 아이콘 + 로그인/우리 가정 버튼) -->
-      <div id="header-auth-area" class="shrink-0 flex items-center gap-1.5">
-        <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-3.5 py-2 rounded-full text-xs font-bold shadow-sm transition-colors">
-          <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-          <span>로그인</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 메인 내비게이션 탭 (로그인 전 3개 / 로그인 후 4개) -->
-    <div class="max-w-3xl mx-auto px-2 sm:px-4 bg-white">
-      <nav id="main-nav-bar" class="grid grid-cols-3 border-t border-slate-100" aria-label="메인 탭">
-        <button id="tab-all" onclick="switchTab('all')" class="py-2.5 px-1 text-[11.5px] sm:text-sm font-semibold border-b-2 border-cobalt-accent text-cobalt-accent flex items-center justify-center gap-1 transition-colors whitespace-nowrap">
-          <i data-lucide="users" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+      <!-- 메인 내비게이션 (알약형 탭) -->
+      <nav id="main-nav-bar" class="pills" aria-label="메인 탭">
+        <button id="tab-all" onclick="switchTab('all')" class="pill on">
+          <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
           <span>전체 피드</span>
         </button>
-        <button id="tab-my" onclick="switchTab('my')" class="hidden py-2.5 px-1 text-[11.5px] sm:text-sm font-medium border-b-2 border-transparent text-cobalt-muted hover:text-cobalt-ink flex items-center justify-center gap-1 transition-colors whitespace-nowrap">
-          <i data-lucide="calendar-heart" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+        <button id="tab-my" onclick="switchTab('my')" class="pill hidden">
+          <i data-lucide="calendar-heart" class="w-4 h-4 shrink-0"></i>
           <span>우리 가정예배</span>
         </button>
-        <button id="tab-hall" onclick="switchTab('hall')" class="py-2.5 px-1 text-[11.5px] sm:text-sm font-medium border-b-2 border-transparent text-cobalt-muted hover:text-cobalt-ink flex items-center justify-center gap-1 transition-colors whitespace-nowrap">
-          <i data-lucide="trophy" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+        <button id="tab-hall" onclick="switchTab('hall')" class="pill">
+          <i data-lucide="trophy" class="w-4 h-4 shrink-0"></i>
           <span>명예의 전당</span>
-          <span id="hall-count-badge" class="bg-cobalt-accentLight text-cobalt-accent text-[10px] font-extrabold px-1.5 py-0.5 rounded-full">0</span>
+          <span id="hall-count-badge" class="badge">0</span>
         </button>
-        <button id="tab-guide" onclick="switchTab('guide')" class="py-2.5 px-1 text-[11.5px] sm:text-sm font-medium border-b-2 border-transparent text-cobalt-muted hover:text-cobalt-ink flex items-center justify-center gap-1 transition-colors whitespace-nowrap">
-          <i data-lucide="book-open" class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0"></i>
+        <button id="tab-guide" onclick="switchTab('guide')" class="pill">
+          <i data-lucide="book-open" class="w-4 h-4 shrink-0"></i>
           <span>가정예배 안내</span>
         </button>
       </nav>
+
+      <div class="intro">
+        <p class="org">꿈꾸는교회 · 2027 가정예배</p>
+        <h1>세 이레<br>가정예배</h1>
+        <p class="beat">21일, 매일 가정의 제단을 쌓습니다</p>
+        <p class="motto">“온전케 하시는 이의 예수를 바라보자” (히 12:2)</p>
+        <div class="chips" id="hero-chips"><span>21일 연속 인증</span></div>
+      </div>
     </div>
   </header>
 
-  <!-- 메인 콘텐츠 컨테이너 -->
-  <main class="max-w-3xl w-full mx-auto px-4 pt-5 flex-1">
-
-    <!-- 상단 공지사항 (전체 피드 상단) -->
-    <section id="notice-board-section" class="bg-white rounded-2xl p-4 sm:p-5 border border-cobalt-border shadow-sm mb-4">
-      <!-- 동적 렌더링 -->
-    </section>
-
-    <!-- 상단 가족 진행 요약 배너 -->
-    <section id="progress-banner" class="hidden bg-white rounded-2xl p-4 sm:p-5 border border-cobalt-border shadow-sm mb-5">
-      <!-- 동적 렌더링 -->
-    </section>
+  <!-- 메인 콘텐츠 컨테이너 (둥근 시트) -->
+  <main class="sheet flex-1">
+   <div id="board" class="wrap board">
+    <div id="main-col" class="main-col">
 
     <!-- [탭 1] 전체 피드 뷰 -->
     <section id="view-all-feed" class="space-y-4">
@@ -182,7 +349,7 @@
 
     <!-- [탭 2] 우리 가정예배 뷰 (로그인 후 표시) -->
     <section id="view-my-family" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl p-4 sm:p-6 border border-cobalt-border shadow-sm">
+      <div class="card p-4 sm:p-6 ">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
             <h2 class="text-base font-bold text-cobalt-ink flex items-center gap-1.5">
@@ -225,14 +392,14 @@
 
     <!-- [탭 3] 명예의 전당 뷰 -->
     <section id="view-hall-of-fame" class="hidden space-y-5">
-      <div class="bg-gradient-to-br from-cobalt-deep via-cobalt-accent to-blue-600 rounded-2xl p-5 sm:p-6 text-white shadow-md relative overflow-hidden">
+      <div class="bg-gradient-to-br from-cobalt-deep via-cobalt-deep to-cobalt-accent rounded-[26px] p-5 sm:p-6 text-white shadow-md relative overflow-hidden">
         <div class="relative z-10">
-          <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-blue-100 mb-2.5">
+          <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-white/80 mb-2.5">
             <i data-lucide="trophy" class="w-3.5 h-3.5 text-amber-300"></i>
             <span>2027 꿈꾸는교회 세 이레 가정예배 완주 명단</span>
           </div>
           <h2 class="text-lg sm:text-xl font-bold tracking-tight">명예의 전당 (Hall of Fame)</h2>
-          <p class="text-xs sm:text-sm text-blue-100 mt-1 leading-relaxed">
+          <p class="text-xs sm:text-sm text-white/80 mt-1 leading-relaxed">
             2027 "온전케 하시는 이의 예수를 바라보자" (히 12:2) — 21일 동안 매일 가정의 제단을 쌓으며 완주한 축복의 가정들입니다.
           </p>
         </div>
@@ -245,18 +412,18 @@
 
     <!-- [탭 4] 가정예배 안내 뷰 -->
     <section id="view-worship-guide" class="hidden space-y-5">
-      <div class="bg-gradient-to-br from-cobalt-deep via-cobalt-accent to-blue-600 rounded-2xl p-5 sm:p-6 text-white shadow-md">
-        <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-blue-100 mb-2.5">
-          <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-blue-200"></i>
+      <div class="bg-gradient-to-br from-cobalt-deep via-cobalt-deep to-cobalt-accent rounded-[26px] p-5 sm:p-6 text-white shadow-md">
+        <div class="inline-flex items-center gap-1.5 bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold text-white/80 mb-2.5">
+          <i data-lucide="book-open-check" class="w-3.5 h-3.5 text-white/80"></i>
           <span>꿈꾸는교회 세 이레 가정예배 가이드</span>
         </div>
         <h2 class="text-lg sm:text-xl font-bold tracking-tight">은혜로운 가정예배 이렇게 드립니다</h2>
-        <p class="text-xs sm:text-sm text-blue-100 mt-1 leading-relaxed">
+        <p class="text-xs sm:text-sm text-white/80 mt-1 leading-relaxed">
           2027 "온전케 하시는 이의 예수를 바라보자" (히 12:2) — 매일 10분 내외로 온 가족이 기쁨으로 참여하는 예배 안내입니다.
         </p>
       </div>
 
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-cobalt-border shadow-sm space-y-3.5">
+      <div class="card p-5 sm:p-6  space-y-3.5">
         <div class="flex items-start gap-3 p-3 rounded-xl bg-cobalt-accentLight/50 border border-cobalt-border/60">
           <span class="w-6 h-6 rounded-full bg-cobalt-accent text-white text-xs font-extrabold flex items-center justify-center shrink-0 mt-0.5">1</span>
           <p class="text-xs sm:text-sm font-semibold text-cobalt-ink leading-relaxed">정해진 시간에 예배를 드립니다.</p>
@@ -297,14 +464,41 @@
       </div>
     </section>
 
+    </div>
+
+    <!-- 우측(모바일은 상단) 보조 카드: 공지사항 · 가족 진행 요약 -->
+    <aside id="side-col" class="side">
+      <section id="notice-board-section" class="card p-4 sm:p-5">
+        <!-- 동적 렌더링 -->
+      </section>
+      <section id="progress-banner" class="hidden card p-4 sm:p-5">
+        <!-- 동적 렌더링 -->
+      </section>
+    </aside>
+   </div>
   </main>
 
-  <!-- 하단 고정 플로팅 인증 업로드 버튼 (우리 가정예배 탭에서만 표시) -->
-  <div id="floating-upload-bar" class="hidden fixed bottom-0 inset-x-0 z-20 bg-gradient-to-t from-cobalt-bg via-cobalt-bg/95 to-transparent pt-3 pb-4 px-4 pointer-events-none">
-    <div class="max-w-3xl mx-auto flex justify-center pointer-events-auto">
-      <button onclick="openUploadModal()" class="w-full sm:w-auto sm:min-w-[300px] bg-cobalt-accent hover:bg-cobalt-accentHover text-white font-bold text-sm px-6 py-3.5 rounded-2xl shadow-lg shadow-blue-900/20 flex items-center justify-center gap-2 transition-transform active:scale-98">
-        <i data-lucide="camera" class="w-4 h-4"></i>
-        <span>오늘의 가정예배 인증 올리기</span>
+  <!-- 푸터 -->
+  <footer class="foot">
+    <div class="wrap">
+      <span>꿈꾸는교회 · 세 이레 가정예배</span>
+      <span>2027 “온전케 하시는 이의 예수를 바라보자” (히 12:2)</span>
+    </div>
+  </footer>
+
+  <!-- 하단 고정 인증 바 (우리 가정예배 탭에서만 표시) -->
+  <div id="floating-upload-bar" class="player" role="region" aria-label="오늘의 가정예배 인증">
+    <div class="in">
+      <button type="button" class="play" onclick="openUploadModal()" aria-label="오늘의 가정예배 인증 올리기">
+        <i data-lucide="camera" class="w-6 h-6"></i>
+      </button>
+      <div>
+        <div class="ttl" id="pTitle">오늘의 가정예배 인증 올리기</div>
+        <div class="sub" id="pSub"></div>
+        <div class="track"><i id="pBar" style="width:0%"></i></div>
+      </div>
+      <button type="button" class="vid" onclick="openFamilyModal(false)" aria-label="우리 가정 정보">
+        <i data-lucide="home" class="w-5 h-5"></i>
       </button>
     </div>
   </div>
@@ -313,7 +507,7 @@
   <!-- 모달 1: 우리 가정 정보 / 관리자 등록 가정 관리 모달       -->
   <!-- ========================================================= -->
   <div id="modal-family" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border max-h-[92vh] overflow-y-auto space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border max-h-[92vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-xl bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center">
@@ -358,7 +552,7 @@
             </div>
           </div>
           <p id="register-schedule-preview" class="text-[11px] font-medium text-cobalt-accent"></p>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
+          <button type="submit" class="w-full py-2.5 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
             세 이레 가정예배 시작 등록하기
           </button>
         </form>
@@ -370,7 +564,7 @@
   <!-- 모달 1-2: 우리 가정 프로필 사진 및 이름 수정 모달         -->
   <!-- ========================================================= -->
   <div id="modal-edit-family" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border space-y-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-xl bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center">
@@ -416,10 +610,10 @@
         </div>
 
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-edit-family')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-edit-family')" class="flex-1 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
             저장하기
           </button>
         </div>
@@ -431,7 +625,7 @@
   <!-- 모달 7: 관리자 인증 / 최초 비밀번호 설정 모달             -->
   <!-- ========================================================= -->
   <div id="modal-admin-login" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-amber-200 space-y-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-amber-200 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
@@ -456,7 +650,7 @@
           <label class="block text-xs font-semibold text-cobalt-ink mb-1">관리자 비밀번호 확인</label>
           <input type="password" id="admin-password-confirm-input" placeholder="비밀번호를 한 번 더 입력" class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-amber-500" />
         </div>
-        <button id="admin-login-submit-btn" type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-colors">
+        <button id="admin-login-submit-btn" type="submit" class="w-full py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-colors">
           관리자 모드 활성화
         </button>
       </form>
@@ -467,7 +661,7 @@
   <!-- 모달 7-2: 관리자 비밀번호 변경 모달                       -->
   <!-- ========================================================= -->
   <div id="modal-admin-pw-change" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-amber-200 space-y-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-amber-200 space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
@@ -497,10 +691,10 @@
           <input type="password" id="change-admin-pw-confirm" required placeholder="새 비밀번호 한 번 더 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-amber-500" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-admin-pw-change')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-admin-pw-change')" class="flex-1 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-colors">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shadow-xs transition-colors">
             비밀번호 변경
           </button>
         </div>
@@ -512,101 +706,102 @@
   <!-- 모달 2: 가정 계정 로그인 및 시작 등록 모달                -->
   <!-- ========================================================= -->
   <div id="modal-account-login" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-slate-50 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border max-h-[92vh] overflow-y-auto space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-xl bg-cobalt-accent text-white flex items-center justify-center shadow-xs">
-            <i data-lucide="user-check" class="w-4 h-4"></i>
-          </div>
+    <div class="bg-cobalt-bg rounded-3xl max-w-md w-full shadow-2xl max-h-[92vh] overflow-y-auto">
+      <!-- 상단: 메인 히어로와 같은 어두운 헤더 -->
+      <div class="login-hero relative text-white px-5 sm:px-6 pt-5 pb-12 overflow-hidden">
+        <div class="relative flex items-start justify-between gap-3">
           <div>
-            <h3 class="text-base font-bold text-cobalt-ink">가정예배 로그인 · 시작 등록</h3>
-            <p class="text-[11px] text-cobalt-muted">참여 중인 가정 로그인 또는 새로운 21일 여정 시작</p>
+            <p class="text-[13px] text-white/70">꿈꾸는교회 · 2027 가정예배</p>
+            <h3 class="text-2xl sm:text-[26px] font-bold tracking-tight leading-tight mt-1">세 이레 가정예배<span class="text-cobalt-accent">.</span></h3>
+            <p class="text-[13px] text-white/80 mt-1.5">가정을 선택해 로그인하거나, 새 21일 여정을 시작하세요.</p>
           </div>
+          <button onclick="closeModal('modal-account-login')" aria-label="닫기" class="shrink-0 w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
         </div>
-        <button onclick="closeModal('modal-account-login')" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-200/70">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
       </div>
 
-      <!-- [위 블록] 참여 중인 가족 목록 (코발트색 박스) -->
-      <div class="bg-cobalt-accentLight/80 rounded-2xl p-4 border-2 border-cobalt-accent/40 shadow-xs space-y-2.5">
-        <div class="flex items-center justify-between">
-          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-cobalt-accent">
-            <span class="w-5 h-5 rounded-full bg-cobalt-accent text-white flex items-center justify-center text-[11px]">1</span>
-            <span>참여 중인 가족 목록</span>
-          </span>
-          <span class="text-[10.5px] font-semibold text-cobalt-accent bg-white px-2 py-0.5 rounded-full border border-cobalt-border">로그인</span>
-        </div>
-        <p class="text-[11px] text-cobalt-ink/75">진행 중인 가정을 선택하신 후 4자리 비밀번호를 입력해 주세요.</p>
-
-        <div id="quick-account-list" class="space-y-2 max-h-40 overflow-y-auto pr-1"></div>
-
-        <!-- 비밀번호 입력 폼 -->
-        <form id="quick-pin-form" onsubmit="handleQuickPinSubmit(event)" class="hidden mt-2.5 p-3.5 rounded-xl bg-white border border-cobalt-accent/40 space-y-2.5 shadow-2xs">
+      <div class="relative -mt-7 rounded-t-[28px] bg-cobalt-bg px-4 sm:px-5 pt-4 pb-5 space-y-3">
+        <!-- [위 카드] 참여 중인 가족 목록 -->
+        <div class="card p-4 space-y-2.5">
           <div class="flex items-center justify-between">
-            <span id="quick-pin-target-label" class="text-xs font-bold text-cobalt-ink">🔒 비밀번호 입력</span>
-            <button type="button" onclick="cancelQuickPin()" class="text-[11px] text-cobalt-muted hover:text-cobalt-ink">취소</button>
+            <span class="inline-flex items-center gap-2 text-sm font-bold text-cobalt-ink">
+              <i data-lucide="log-in" class="w-4 h-4 text-cobalt-accent"></i>
+              <span>참여 중인 가족 목록</span>
+            </span>
+            <span class="text-[11px] font-bold text-white bg-cobalt-accent px-2.5 py-0.5 rounded-full">로그인</span>
           </div>
-          <div class="flex gap-2">
-            <input type="password" id="quick-pin-input" maxlength="4" inputmode="numeric" pattern="\d{4}" required placeholder="숫자 4자리 입력" class="flex-1 px-3 py-2 text-sm text-center tracking-widest font-bold rounded-xl border border-cobalt-border bg-slate-50 focus:outline-none focus:border-cobalt-accent" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shrink-0">
-              로그인
-            </button>
-          </div>
-        </form>
-      </div>
+          <p class="text-xs text-cobalt-muted">진행 중인 가정을 선택하신 후 4자리 비밀번호를 입력해 주세요.</p>
 
-      <!-- [아래 블록] 세 이레 가정예배 시작 등록 (주황색 박스) -->
-      <form onsubmit="handleCreateNewAccountFromLogin(event)" class="bg-orange-50/90 rounded-2xl p-4 border-2 border-orange-300 shadow-xs space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="inline-flex items-center gap-1.5 text-xs font-extrabold text-orange-700">
-            <span class="w-5 h-5 rounded-full bg-orange-500 text-white flex items-center justify-center text-[11px]">2</span>
-            <span>세 이레 가정예배 시작 등록</span>
-          </span>
-          <span class="text-[10.5px] font-semibold text-orange-700 bg-white px-2 py-0.5 rounded-full border border-orange-200">신규 참여</span>
-        </div>
+          <div id="quick-account-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
 
-        <!-- 프로필 사진 선택 -->
-        <div class="flex items-center gap-3 p-2.5 rounded-xl bg-white/90 border border-orange-200">
-          <div id="new-acc-avatar-preview" class="w-11 h-11 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center shrink-0 overflow-hidden border border-orange-200">
-            <i data-lucide="camera" class="w-4 h-4"></i>
-          </div>
-          <div class="min-w-0 flex-1">
-            <p class="text-[11px] font-bold text-orange-950">가정 프로필 사진 (선택)</p>
-            <div class="flex items-center gap-1.5 mt-1">
-              <label for="new-acc-avatar-input" class="cursor-pointer inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-50 hover:bg-orange-100 border border-orange-200 text-[10.5px] font-bold text-orange-700 transition-colors">
-                <span>사진 올리기</span>
-              </label>
-              <button type="button" id="new-acc-avatar-reset" onclick="resetNewFamilyAvatar()" class="hidden px-2 py-1 rounded-lg bg-rose-50 text-[10.5px] font-bold text-rose-600">
-                삭제
+          <!-- 비밀번호 입력 폼 -->
+          <form id="quick-pin-form" onsubmit="handleQuickPinSubmit(event)" class="hidden p-3.5 rounded-2xl bg-cobalt-bg space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span id="quick-pin-target-label" class="text-xs font-bold text-cobalt-ink">🔒 비밀번호 입력</span>
+              <button type="button" onclick="cancelQuickPin()" class="text-[11px] text-cobalt-muted hover:text-cobalt-ink">취소</button>
+            </div>
+            <div class="flex gap-2">
+              <input type="password" id="quick-pin-input" maxlength="4" inputmode="numeric" pattern="\d{4}" required placeholder="숫자 4자리 입력" class="flex-1 px-3 py-2.5 text-sm text-center tracking-widest font-bold rounded-full border border-cobalt-border bg-white focus:outline-none focus:border-cobalt-accent" />
+              <button type="submit" class="px-5 py-2.5 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shrink-0 transition-colors">
+                로그인
               </button>
             </div>
-            <input type="file" id="new-acc-avatar-input" accept="image/*" onchange="handleNewFamilyAvatarChange(event)" class="hidden" />
-          </div>
+          </form>
         </div>
 
-        <div>
-          <label class="block text-[11px] font-semibold text-orange-950 mb-1">대표자 이름</label>
-          <input type="text" id="new-acc-rep" required placeholder="예: 정주의" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white focus:outline-none focus:border-orange-500" />
-        </div>
-        <div>
-          <label class="block text-[11px] font-semibold text-orange-950 mb-1">가족구성원 이름(이름만 적어주세요)</label>
-          <input type="text" id="new-acc-members" required placeholder="예 : 정주의 정주원" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white focus:outline-none focus:border-orange-500" />
-        </div>
-        <div class="grid grid-cols-2 gap-2">
+        <!-- [아래 카드] 세 이레 가정예배 시작 등록 -->
+        <form onsubmit="handleCreateNewAccountFromLogin(event)" class="card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="inline-flex items-center gap-2 text-sm font-bold text-cobalt-ink">
+              <i data-lucide="sparkles" class="w-4 h-4 text-cobalt-accent"></i>
+              <span>세 이레 가정예배 시작 등록</span>
+            </span>
+            <span class="text-[11px] font-bold text-cobalt-accent bg-cobalt-accentLight px-2.5 py-0.5 rounded-full">신규 참여</span>
+          </div>
+
+          <!-- 프로필 사진 선택 -->
+          <div class="flex items-center gap-3 p-2.5 rounded-2xl bg-cobalt-bg">
+            <div id="new-acc-avatar-preview" class="w-11 h-11 rounded-full bg-white text-cobalt-accent flex items-center justify-center shrink-0 overflow-hidden border border-cobalt-border">
+              <i data-lucide="camera" class="w-4 h-4"></i>
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="text-[11px] font-bold text-cobalt-ink">가정 프로필 사진 (선택)</p>
+              <div class="flex items-center gap-1.5 mt-1">
+                <label for="new-acc-avatar-input" class="cursor-pointer inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white hover:bg-cobalt-border border border-cobalt-border text-[11px] font-bold text-cobalt-accent transition-colors">
+                  <span>사진 올리기</span>
+                </label>
+                <button type="button" id="new-acc-avatar-reset" onclick="resetNewFamilyAvatar()" class="hidden px-2.5 py-1 rounded-full bg-rose-50 text-[11px] font-bold text-rose-600">
+                  삭제
+                </button>
+              </div>
+              <input type="file" id="new-acc-avatar-input" accept="image/*" onchange="handleNewFamilyAvatarChange(event)" class="hidden" />
+            </div>
+          </div>
+
           <div>
-            <label class="block text-[11px] font-semibold text-orange-950 mb-1">시작일</label>
-            <input type="date" id="new-acc-start" required min="2026-01-01" max="2027-12-11" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white focus:outline-none focus:border-orange-500" />
+            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">대표자 이름</label>
+            <input type="text" id="new-acc-rep" required placeholder="예: 정주의" class="w-full px-3.5 py-2.5 text-xs rounded-full border border-cobalt-border bg-cobalt-bg focus:bg-white focus:outline-none focus:border-cobalt-accent" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold text-orange-950 mb-1">비밀번호 (숫자 4자리)</label>
-            <input type="password" id="new-acc-pin" required maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="예: 1234" class="w-full px-3 py-2 text-xs rounded-xl border border-orange-200 bg-white focus:outline-none focus:border-orange-500" />
+            <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">가족구성원 이름(이름만 적어주세요)</label>
+            <input type="text" id="new-acc-members" required placeholder="예 : 정주의 정주원" class="w-full px-3.5 py-2.5 text-xs rounded-full border border-cobalt-border bg-cobalt-bg focus:bg-white focus:outline-none focus:border-cobalt-accent" />
           </div>
-        </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-white text-xs font-bold shadow-xs transition-colors">
-          세 이레 가정예배 시작 등록하기
-        </button>
-      </form>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">시작일</label>
+              <input type="date" id="new-acc-start" required min="2026-01-01" max="2027-12-11" class="w-full px-3.5 py-2.5 text-xs rounded-full border border-cobalt-border bg-cobalt-bg focus:bg-white focus:outline-none focus:border-cobalt-accent" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-cobalt-ink mb-1">비밀번호 (숫자 4자리)</label>
+              <input type="password" id="new-acc-pin" required maxlength="4" pattern="\d{4}" inputmode="numeric" placeholder="예: 1234" class="w-full px-3.5 py-2.5 text-xs rounded-full border border-cobalt-border bg-cobalt-bg focus:bg-white focus:outline-none focus:border-cobalt-accent" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-sm font-bold transition-colors">
+            세 이레 가정예배 시작 등록하기
+          </button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -614,7 +809,7 @@
   <!-- 모달 3: 오늘의 가정예배 인증 사진 업로드 모달             -->
   <!-- ========================================================= -->
   <div id="modal-upload" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border max-h-[92vh] overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
         <div>
           <div class="flex items-center gap-2">
@@ -674,7 +869,7 @@
           <textarea id="upload-note-input" rows="3" required placeholder="오늘 함께 나눈 성경 말씀과 기도제목, 감사한 점을 적어주세요." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent resize-none leading-relaxed"></textarea>
         </div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
+        <button type="submit" class="w-full py-3 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
           가정예배 인증 저장하기
         </button>
       </form>
@@ -685,7 +880,7 @@
   <!-- 모달 4: 예배 인증 기록 상세 보기 모달                     -->
   <!-- ========================================================= -->
   <div id="modal-post-detail" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-cobalt-border">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-cobalt-border">
       <div class="relative bg-slate-900">
         <img id="detail-post-img" src="" alt="상세 인증 사진" class="w-full max-h-80 object-cover" />
         <button onclick="closeModal('modal-post-detail')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/70">
@@ -725,7 +920,7 @@
   <!-- 모달 4-2: 예배 인증 피드 삭제 확인 모달                   -->
   <!-- ========================================================= -->
   <div id="modal-delete-post-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
       <div class="flex items-center gap-2.5 text-rose-600">
         <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
           <i data-lucide="trash-2" class="w-5 h-5"></i>
@@ -741,10 +936,10 @@
           <input type="password" id="delete-post-admin-pw" placeholder="관리자 비밀번호 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-rose-200 bg-rose-50/40 focus:outline-none focus:border-rose-500" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-delete-post-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-delete-post-confirm')" class="flex-1 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
             삭제하기
           </button>
         </div>
@@ -756,7 +951,7 @@
   <!-- 모달 5: 세 이레 가정예배 수료 인증서 모달                 -->
   <!-- ========================================================= -->
   <div id="modal-certificate" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-xl w-full p-4 sm:p-6 shadow-2xl max-h-[94vh] overflow-y-auto space-y-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full p-4 sm:p-6 shadow-2xl max-h-[94vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between no-print">
         <h3 class="text-base font-bold text-cobalt-ink flex items-center gap-1.5">
           <i data-lucide="award" class="w-4 h-4 text-cobalt-accent"></i>
@@ -801,7 +996,7 @@
       </div>
 
       <div class="flex flex-col sm:flex-row gap-2 no-print">
-        <button onclick="downloadCertificateImage()" class="flex-1 py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors">
+        <button onclick="downloadCertificateImage()" class="flex-1 py-2.5 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>수료증 이미지 저장 (PNG)</span>
         </button>
@@ -817,7 +1012,7 @@
   <!-- 모달 6: 1일차부터 처음부터 다시 시작(리셋) 확인 모달     -->
   <!-- ========================================================= -->
   <div id="modal-reset-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
       <div class="flex items-center gap-2.5 text-rose-600">
         <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
           <i data-lucide="rotate-ccw" class="w-5 h-5"></i>
@@ -834,10 +1029,10 @@
           <input type="date" id="reset-new-start-date" required min="2026-01-01" max="2027-12-11" class="w-full px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-rose-500" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-reset-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-reset-confirm')" class="flex-1 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
             초기화 후 다시 시작
           </button>
         </div>
@@ -849,7 +1044,7 @@
   <!-- 모달 8: 공지사항 수정 모달 (관리자 전용)                  -->
   <!-- ========================================================= -->
   <div id="modal-notice-edit" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border">
       <div class="flex items-center justify-between mb-3">
         <h3 class="text-base font-bold text-cobalt-ink flex items-center gap-1.5">
           <i data-lucide="megaphone" class="w-4 h-4 text-cobalt-accent"></i>
@@ -869,10 +1064,10 @@
           <textarea id="notice-edit-body" rows="5" required class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-cobalt-accent bg-slate-50 leading-relaxed resize-none"></textarea>
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-notice-edit')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-notice-edit')" class="flex-1 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-sm transition-colors">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-sm transition-colors">
             공지사항 저장
           </button>
         </div>
@@ -884,7 +1079,7 @@
   <!-- 모달 9: [관리자] 전체 데이터 완전 삭제 확인 모달          -->
   <!-- ========================================================= -->
   <div id="modal-wipe-all-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
       <div class="flex items-center gap-2.5 text-rose-600">
         <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
           <i data-lucide="alert-octagon" class="w-5 h-5"></i>
@@ -900,10 +1095,10 @@
           <input type="password" id="wipe-all-admin-pw" required placeholder="관리자 비밀번호 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-rose-200 bg-rose-50/40 focus:outline-none focus:border-rose-500" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-wipe-all-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-wipe-all-confirm')" class="flex-1 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
             전체 삭제하기
           </button>
         </div>
@@ -915,7 +1110,7 @@
   <!-- 모달 10: [관리자] 개별 등록 가정 삭제 확인 모달           -->
   <!-- ========================================================= -->
   <div id="modal-delete-family-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-rose-200 space-y-4">
       <div class="flex items-center gap-2.5 text-rose-600">
         <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center shrink-0">
           <i data-lucide="user-x" class="w-5 h-5"></i>
@@ -931,10 +1126,10 @@
           <input type="password" id="delete-family-admin-pw" required placeholder="관리자 비밀번호 입력" class="w-full px-3.5 py-2 text-xs rounded-xl border border-rose-200 bg-rose-50/40 focus:outline-none focus:border-rose-500" />
         </div>
         <div class="flex gap-2 pt-1">
-          <button type="button" onclick="closeModal('modal-delete-family-confirm')" class="flex-1 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
+          <button type="button" onclick="closeModal('modal-delete-family-confirm')" class="flex-1 py-2.5 rounded-full border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-slate-50">
             취소
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition-colors">
             가정 삭제하기
           </button>
         </div>
@@ -946,7 +1141,7 @@
   <!-- 모달 11: [관리자] 타이틀 로고 이미지 설정 모달             -->
   <!-- ========================================================= -->
   <div id="modal-logo-edit" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border space-y-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-xl bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center">
@@ -966,7 +1161,7 @@
         <div class="p-3.5 rounded-xl bg-cobalt-bg border border-cobalt-border">
           <p class="text-[10.5px] font-semibold text-cobalt-muted mb-2">상단 타이틀 적용 미리보기</p>
           <div class="flex items-center gap-2.5 bg-white p-2.5 rounded-xl border border-slate-100 shadow-2xs">
-            <div id="logo-edit-preview-box" class="w-10 h-10 rounded-xl bg-cobalt-accent text-white flex items-center justify-center shrink-0 overflow-hidden">
+            <div id="logo-edit-preview-box" class="w-10 h-10 rounded-full bg-cobalt-accent text-white flex items-center justify-center shrink-0 overflow-hidden">
               <i data-lucide="flame" class="w-5 h-5"></i>
             </div>
             <div class="min-w-0">
@@ -991,7 +1186,7 @@
           <button type="button" onclick="resetTempLogo()" class="px-3 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold text-cobalt-muted hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 transition-colors">
             기본 아이콘
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
             로고 저장하기
           </button>
         </div>
@@ -1003,7 +1198,7 @@
   <!-- 모달 12: [관리자] 수료증 담임목사 사인 이미지 설정 모달    -->
   <!-- ========================================================= -->
   <div id="modal-signature-edit" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border space-y-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-cobalt-border space-y-4">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-8 h-8 rounded-xl bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center">
@@ -1051,7 +1246,7 @@
           <button type="button" onclick="openCertificatePreviewFromAdmin()" class="px-3 py-2.5 rounded-xl border border-cobalt-border bg-cobalt-accentLight/50 hover:bg-cobalt-accentLight text-cobalt-accent text-xs font-bold transition-colors">
             수료증 미리보기
           </button>
-          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
+          <button type="submit" class="flex-1 py-2.5 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold shadow-xs transition-colors">
             사인 저장하기
           </button>
         </div>
@@ -1062,7 +1257,7 @@
   <!-- 토스트 메시지 박스 -->
   <div id="toast-box" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
     <div class="bg-cobalt-deep text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
-      <i data-lucide="check-circle-2" class="w-4 h-4 text-blue-300 shrink-0"></i>
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-cobalt-accent shrink-0"></i>
       <span id="toast-message">알림 메시지</span>
     </div>
   </div>
@@ -1083,10 +1278,10 @@
 
     function createWorshipSvgDataUrl(themeIndex, dayNumber) {
       const themes = [
-        { bg1: '#EFF6FF', bg2: '#DBEAFE', accent: '#1D4ED8', title: '말씀과 묵상', sub: '온전케 하시는 예수를 바라보자' },
-        { bg1: '#F0F9FF', bg2: '#E0F2FE', accent: '#0369A1', title: '함께 드리는 찬양', sub: '우리 가정의 기쁨과 감사' },
-        { bg1: '#EEF2FF', bg2: '#E0E7FF', accent: '#3730A3', title: '온 가족 합심기도', sub: '서로를 축복하는 은혜의 시간' },
-        { bg1: '#F8FAFC', bg2: '#E2E8F0', accent: '#1E40AF', title: '감사 나눔과 축복', sub: '주님과 동행하는 세 이레' }
+        { bg1: '#F4F4F7', bg2: '#E3E3E8', accent: '#1D4ED8', title: '말씀과 묵상', sub: '온전케 하시는 예수를 바라보자' },
+        { bg1: '#F8F8FA', bg2: '#E6E6EB', accent: '#3C3D4A', title: '함께 드리는 찬양', sub: '우리 가정의 기쁨과 감사' },
+        { bg1: '#F1F1F4', bg2: '#DEDEE4', accent: '#1E40AF', title: '온 가족 합심기도', sub: '서로를 축복하는 은혜의 시간' },
+        { bg1: '#F6F6F8', bg2: '#E3E3E8', accent: '#111216', title: '감사 나눔과 축복', sub: '주님과 동행하는 세 이레' }
       ];
       const t = themes[themeIndex % themes.length];
       const svg = `
@@ -1100,8 +1295,8 @@
           <rect width="800" height="520" fill="url(#g)"/>
           <circle cx="400" cy="210" r="95" fill="#FFFFFF" opacity="0.8"/>
           <path d="M400 155 V265 M362 192 H438" stroke="${t.accent}" stroke-width="10" stroke-linecap="round"/>
-          <text x="400" y="348" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="bold" fill="#0F172A">${t.title} · ${dayNumber}일차</text>
-          <text x="400" y="388" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#475569">${t.sub}</text>
+          <text x="400" y="348" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="bold" fill="#111216">${t.title} · ${dayNumber}일차</text>
+          <text x="400" y="388" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#6B6D78">${t.sub}</text>
         </svg>
       `;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.trim());
@@ -1707,7 +1902,41 @@
       renderAllFeed();
       renderMyView();
       renderHallOfFame();
+      renderHeroChips();
+      renderPlayerBar();
       refreshIcons();
+    }
+
+    // 상단 히어로: 참여/완주 가정 수
+    function renderHeroChips() {
+      const el = document.getElementById('hero-chips');
+      if (!el) return;
+      const total = appState.families.length;
+      const done = getCompletedFamilies().length;
+      el.innerHTML = `<span>21일 연속 인증</span><span>참여 ${total}가정</span><span>완주 ${done}가정</span>`;
+    }
+
+    // 하단 고정 인증 바: 우리 가정 진행 현황
+    function renderPlayerBar() {
+      const titleEl = document.getElementById('pTitle');
+      const subEl = document.getElementById('pSub');
+      const barEl = document.getElementById('pBar');
+      const family = getCurrentFamily();
+      if (!titleEl || !subEl || !barEl || !appState.loggedInAccount || !family) return;
+
+      const count = getCompletedDaysSet(family.id).size;
+      const percent = Math.min(100, Math.round((count / 21) * 100));
+      const streak = getFamilyStreakStatus(family);
+
+      if (streak.isCompleted) {
+        titleEl.textContent = '21일 완주를 축하합니다';
+      } else if (streak.isBroken && !isAdminMode) {
+        titleEl.textContent = '오늘부터 1일차로 다시 시작하기';
+      } else {
+        titleEl.textContent = '오늘의 가정예배 인증 올리기';
+      }
+      subEl.textContent = `${family.name} · ${count}/21일 완료`;
+      barEl.style.width = percent + '%';
     }
 
     function renderHeaderLogo() {
@@ -1757,45 +1986,33 @@
     }
 
     function renderNavTabs() {
-      const navBar = document.getElementById('main-nav-bar');
       const tabMy = document.getElementById('tab-my');
       const isLoggedIn = Boolean(appState.loggedInAccount);
 
-      if (isLoggedIn) {
-        navBar.classList.remove('grid-cols-3');
-        navBar.classList.add('grid-cols-4');
-        tabMy.classList.remove('hidden');
-      } else {
-        navBar.classList.remove('grid-cols-4');
-        navBar.classList.add('grid-cols-3');
-        tabMy.classList.add('hidden');
-        if (currentTab === 'my') {
-          currentTab = 'all';
-        }
+      if (!isLoggedIn && currentTab === 'my') {
+        currentTab = 'all';
       }
+      tabMy.classList.toggle('hidden', !isLoggedIn);
 
-      const tabAll = document.getElementById('tab-all');
-      const tabHall = document.getElementById('tab-hall');
-      const tabGuide = document.getElementById('tab-guide');
-      const viewAll = document.getElementById('view-all-feed');
-      const viewMy = document.getElementById('view-my-family');
-      const viewHall = document.getElementById('view-hall-of-fame');
-      const viewGuide = document.getElementById('view-worship-guide');
-      const floatingBar = document.getElementById('floating-upload-bar');
+      [['all', 'tab-all'], ['my', 'tab-my'], ['hall', 'tab-hall'], ['guide', 'tab-guide']].forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        el.classList.toggle('on', currentTab === key);
+        el.setAttribute('aria-current', currentTab === key ? 'page' : 'false');
+      });
 
-      const activeCls = 'py-2.5 px-1 text-[11.5px] sm:text-sm font-semibold border-b-2 border-cobalt-accent text-cobalt-accent flex items-center justify-center gap-1 transition-colors whitespace-nowrap';
-      const inactiveCls = 'py-2.5 px-1 text-[11.5px] sm:text-sm font-medium border-b-2 border-transparent text-cobalt-muted hover:text-cobalt-ink flex items-center justify-center gap-1 transition-colors whitespace-nowrap';
+      document.getElementById('view-all-feed').classList.toggle('hidden', currentTab !== 'all');
+      document.getElementById('view-my-family').classList.toggle('hidden', currentTab !== 'my');
+      document.getElementById('view-hall-of-fame').classList.toggle('hidden', currentTab !== 'hall');
+      document.getElementById('view-worship-guide').classList.toggle('hidden', currentTab !== 'guide');
 
-      tabAll.className = currentTab === 'all' ? activeCls : inactiveCls;
-      tabMy.className = `${isLoggedIn ? '' : 'hidden '}${currentTab === 'my' ? activeCls : inactiveCls}`;
-      tabHall.className = currentTab === 'hall' ? activeCls : inactiveCls;
-      tabGuide.className = currentTab === 'guide' ? activeCls : inactiveCls;
+      // 공지·진행 카드(우측 열)는 전체 피드/우리 가정예배에서만 표시
+      const showSide = currentTab === 'all' || (currentTab === 'my' && isLoggedIn);
+      const sideCol = document.getElementById('side-col');
+      if (sideCol) sideCol.hidden = !showSide;
+      document.getElementById('board')?.classList.toggle('solo', !showSide);
 
-      viewAll.classList.toggle('hidden', currentTab !== 'all');
-      viewMy.classList.toggle('hidden', currentTab !== 'my');
-      viewHall.classList.toggle('hidden', currentTab !== 'hall');
-      viewGuide.classList.toggle('hidden', currentTab !== 'guide');
-      floatingBar.classList.toggle('hidden', !(currentTab === 'my' && isLoggedIn));
+      // 하단 고정 인증 바
+      document.body.classList.toggle('has-bar', currentTab === 'my' && isLoggedIn);
     }
 
     function renderHeaderAuthArea() {
@@ -1803,29 +2020,29 @@
       const family = getCurrentFamily();
 
       const adminBtnHtml = isAdminMode
-        ? `<button onclick="toggleAdminMode()" title="관리자 모드 종료" class="flex items-center gap-1 bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1.5 rounded-full text-[11px] font-extrabold shadow-xs transition-colors">
+        ? `<button onclick="toggleAdminMode()" title="관리자 모드 종료" class="flex items-center gap-1 bg-amber-500 hover:bg-amber-600 text-white px-3 py-2 rounded-full text-[11px] font-extrabold transition-colors">
             <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
             <span>관리자</span>
           </button>`
-        : `<button onclick="openAdminLoginModal()" title="관리자 모드" class="flex items-center justify-center w-8 h-8 rounded-full border border-slate-200 bg-slate-50 hover:bg-amber-50 hover:border-amber-300 text-cobalt-muted hover:text-amber-700 transition-colors">
-            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+        : `<button onclick="openAdminLoginModal()" title="관리자 모드" aria-label="관리자 모드" class="flex items-center justify-center w-9 h-9 rounded-full border border-white/25 bg-white/10 hover:bg-amber-500 hover:border-amber-500 text-white/80 hover:text-white transition-colors">
+            <i data-lucide="shield" class="w-4 h-4"></i>
           </button>`;
 
       if (!appState.loggedInAccount || !family) {
         container.innerHTML = `
           ${adminBtnHtml}
-          <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-3.5 py-2 rounded-full text-xs font-bold shadow-sm transition-colors">
+          <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-4 py-2.5 rounded-full text-xs font-bold transition-colors">
             <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
             <span>로그인</span>
           </button>
         `;
       } else {
         const avatarHtml = family.avatar
-          ? `<img src="${family.avatar}" alt="${family.name}" class="w-5 h-5 rounded-full object-cover shrink-0 border border-white" />`
+          ? `<img src="${family.avatar}" alt="${family.name}" class="w-5 h-5 rounded-full object-cover shrink-0 border border-white/60" />`
           : `<i data-lucide="home" class="w-3.5 h-3.5 shrink-0"></i>`;
         container.innerHTML = `
           ${adminBtnHtml}
-          <button onclick="openFamilyModal(false)" class="flex items-center gap-1.5 bg-cobalt-accentLight hover:bg-blue-100 border border-cobalt-border px-2.5 py-1.5 rounded-full text-xs font-bold text-cobalt-accent transition-colors">
+          <button onclick="openFamilyModal(false)" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/25 px-3 py-2 rounded-full text-xs font-bold text-white transition-colors">
             ${avatarHtml}
             <span class="max-w-[96px] sm:max-w-[140px] truncate">${family.name}</span>
             <i data-lucide="chevron-down" class="w-3.5 h-3.5 shrink-0 opacity-75"></i>
@@ -1873,7 +2090,7 @@
               <button onclick="openSignatureEditModal()" class="text-[11px] font-bold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 px-2.5 py-1 rounded-lg transition-colors">
                 사인 설정
               </button>
-              <button onclick="openFamilyModal(true)" class="text-[11px] font-bold text-cobalt-accent bg-cobalt-accentLight hover:bg-blue-100 border border-cobalt-border px-2.5 py-1 rounded-lg transition-colors">
+              <button onclick="openFamilyModal(true)" class="text-[11px] font-bold text-cobalt-accent bg-cobalt-accentLight hover:bg-cobalt-border border border-cobalt-border px-2.5 py-1 rounded-lg transition-colors">
                 등록 가정 관리
               </button>
               <button onclick="openNoticeEditModal()" class="text-[11px] font-bold text-amber-800 bg-amber-100 hover:bg-amber-200 px-2.5 py-1 rounded-lg transition-colors">
@@ -1914,7 +2131,7 @@
 
       if (streak.isCompleted) {
         banner.innerHTML = `
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col gap-4">
             <div class="space-y-1">
               <div class="inline-flex items-center gap-1.5 bg-cobalt-accentLight text-cobalt-accent text-xs font-bold px-2.5 py-1 rounded-full">
                 <i data-lucide="award" class="w-3.5 h-3.5"></i>
@@ -1923,7 +2140,7 @@
               <h2 class="text-base sm:text-lg font-bold text-cobalt-ink">${family.name}, 영광의 21일 여정을 완주했습니다!</h2>
               <p class="text-[11px] font-semibold text-cobalt-accent">${scheduleText}</p>
             </div>
-            <div class="flex items-center gap-2 shrink-0">
+            <div class="flex flex-wrap items-center gap-2">
               <button onclick="openEditFamilyModal()" class="bg-slate-100 hover:bg-slate-200 text-cobalt-ink font-bold text-xs px-3 py-2.5 rounded-xl transition-colors">
                 프로필·이름 수정
               </button>
@@ -1939,7 +2156,7 @@
         const firstMissedDay = streak.missedDays[0] || 1;
         banner.innerHTML = `
           <div class="space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-rose-50 border border-rose-200 rounded-xl p-3.5">
+            <div class="flex flex-col gap-3 bg-rose-50 border border-rose-200 rounded-2xl p-3.5">
               <div class="space-y-1">
                 <div class="inline-flex items-center gap-1.5 text-rose-700 text-xs font-bold">
                   <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0"></i>
@@ -1949,7 +2166,7 @@
                   <strong>${missedLabel}</strong> 예배 인증이 누락되었습니다. 오늘 인증을 올리면 <strong>오늘 날짜가 새로운 1일차</strong>로 자동 시작됩니다.
                 </p>
               </div>
-              <div class="flex flex-col sm:flex-row gap-1.5 shrink-0">
+              <div class="flex flex-col gap-1.5">
                 ${isAdminMode ? `
                   <button onclick="openUploadModal(${firstMissedDay}, '${family.id}')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-xs transition-colors">
                     [관리자] ${firstMissedDay}일차 등록
@@ -1997,7 +2214,7 @@
 
       if (appState.posts.length === 0) {
         listEl.innerHTML = `
-          <div class="bg-white rounded-2xl p-10 text-center border border-cobalt-border space-y-2">
+          <div class="card p-10 text-center  space-y-2">
             <div class="w-12 h-12 rounded-full bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center mx-auto">
               <i data-lucide="camera" class="w-6 h-6"></i>
             </div>
@@ -2025,7 +2242,7 @@
       const membersText = getFamilyMembers(post.familyId, post.familyMembers);
 
       return `
-        <article class="bg-white rounded-2xl border border-cobalt-border shadow-sm overflow-hidden">
+        <article class="card  overflow-hidden">
           <div class="px-4 py-3 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0">
               <div class="w-9 h-9 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-cobalt-border/60">
@@ -2120,7 +2337,7 @@
 
       if (myPosts.length === 0) {
         myFeedList.innerHTML = `
-          <div class="bg-white rounded-2xl p-8 text-center border border-cobalt-border">
+          <div class="card p-8 text-center ">
             <p class="text-sm font-semibold text-cobalt-ink mb-1">아직 등록된 우리 가정 예배 기록이 없습니다</p>
             <p class="text-xs text-cobalt-muted">하단의 '오늘의 가정예배 인증 올리기' 버튼을 눌러 시작해 보세요.</p>
           </div>
@@ -2206,7 +2423,7 @@
 
       if (completedFamilies.length === 0) {
         listEl.innerHTML = `
-          <div class="bg-white rounded-2xl p-10 text-center border border-cobalt-border">
+          <div class="card p-10 text-center ">
             <div class="w-12 h-12 rounded-full bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center mx-auto mb-3">
               <i data-lucide="trophy" class="w-6 h-6"></i>
             </div>
@@ -2224,7 +2441,7 @@
         const latestPost = famPosts[famPosts.length - 1];
 
         return `
-          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-cobalt-border shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="card p-4 sm:p-5  flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div class="flex items-center gap-3.5 min-w-0">
               <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-cobalt-accent to-blue-600 text-white flex flex-col items-center justify-center shrink-0 shadow-xs">
                 <i data-lucide="award" class="w-5 h-5"></i>
@@ -2595,16 +2812,16 @@
 
         if (activeFamilies.length === 0) {
           quickListEl.innerHTML = `
-            <div class="p-3.5 rounded-xl bg-white/90 border border-dashed border-cobalt-border text-center">
+            <div class="p-3.5 rounded-2xl bg-cobalt-bg text-center">
               <p class="text-xs font-semibold text-cobalt-muted">현재 참여 중인 가정이 없습니다.</p>
-              <p class="text-[11px] text-cobalt-muted mt-0.5">아래 주황색 '세 이레 가정예배 시작 등록'에서 등록해 주세요.</p>
+              <p class="text-[11px] text-cobalt-muted mt-0.5">아래 '세 이레 가정예배 시작 등록'에서 등록해 주세요.</p>
             </div>
           `;
         } else {
           quickListEl.innerHTML = activeFamilies.map(fam => {
             const doneDays = getCompletedDaysSet(fam.id).size;
             return `
-              <button type="button" onclick="selectQuickAccount('${fam.id}')" class="w-full p-2.5 rounded-xl border border-cobalt-border bg-white hover:border-cobalt-accent hover:bg-blue-50/70 flex items-center justify-between text-left transition-colors shadow-2xs">
+              <button type="button" onclick="selectQuickAccount('${fam.id}')" class="w-full p-2.5 rounded-2xl border border-cobalt-border bg-white hover:border-cobalt-accent hover:bg-cobalt-accentLight flex items-center justify-between text-left transition-colors">
                 <div class="flex items-center gap-2.5 min-w-0">
                   <div class="w-8 h-8 rounded-full bg-cobalt-accentLight text-cobalt-accent font-bold text-xs flex items-center justify-center shrink-0 overflow-hidden border border-cobalt-border/60">
                     ${renderAvatarContentHtml(fam.avatar, fam.name)}
@@ -3276,7 +3493,7 @@
         box.className = 'w-10 h-10 rounded-xl bg-white border border-cobalt-border p-1 flex items-center justify-center shrink-0 overflow-hidden';
         box.innerHTML = `<img src="${tempChurchLogo}" alt="로고 미리보기" class="w-full h-full object-contain" />`;
       } else {
-        box.className = 'w-10 h-10 rounded-xl bg-cobalt-accent text-white flex items-center justify-center shrink-0 overflow-hidden';
+        box.className = 'w-10 h-10 rounded-full bg-cobalt-accent text-white flex items-center justify-center shrink-0 overflow-hidden';
         box.innerHTML = `<i data-lucide="flame" class="w-5 h-5"></i>`;
         refreshIcons();
       }
@@ -3627,35 +3844,35 @@
         <svg xmlns="http://www.w3.org/2000/svg" width="900" height="640" viewBox="0 0 900 640">
           <defs>
             <radialGradient id="certBg" cx="100%" cy="0%" r="100%">
-              <stop offset="0%" stop-color="#EFF6FF"/>
+              <stop offset="0%" stop-color="#F4F4F7"/>
               <stop offset="55%" stop-color="#FFFFFF"/>
-              <stop offset="100%" stop-color="#F8FAFC"/>
+              <stop offset="100%" stop-color="#F8F8FA"/>
             </radialGradient>
           </defs>
-          <rect width="900" height="640" fill="#EFF6FF"/>
-          <rect x="24" y="24" width="852" height="592" rx="18" fill="url(#certBg)" stroke="#93C5FD" stroke-width="3"/>
+          <rect width="900" height="640" fill="#F4F4F7"/>
+          <rect x="24" y="24" width="852" height="592" rx="18" fill="url(#certBg)" stroke="#E3E3E8" stroke-width="3"/>
           <rect x="38" y="38" width="824" height="564" rx="12" fill="none" stroke="#1D4ED8" stroke-opacity="0.28" stroke-width="1.5"/>
 
           <text x="450" y="90" text-anchor="middle" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1D4ED8" letter-spacing="4">CERTIFICATE OF COMPLETION</text>
-          <text x="450" y="138" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="32" font-weight="bold" fill="#172554">세 이레 가정예배 수료증</text>
+          <text x="450" y="138" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="32" font-weight="bold" fill="#0D0D11">세 이레 가정예배 수료증</text>
 
-          <text x="450" y="188" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">수여 가정</text>
-          <text x="450" y="236" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="36" font-weight="bold" fill="#0F172A">${familyName}</text>
+          <text x="450" y="188" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#6B6D78">수여 가정</text>
+          <text x="450" y="236" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="36" font-weight="bold" fill="#111216">${familyName}</text>
           <line x1="320" y1="248" x2="580" y2="248" stroke="#1D4ED8" stroke-width="2" opacity="0.4"/>
-          <text x="450" y="276" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="500" fill="#475569">${familyMembers}</text>
+          <text x="450" y="276" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="500" fill="#6B6D78">${familyMembers}</text>
 
-          <text x="450" y="320" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="16" fill="#0F172A">2027 "온전케 하시는 이의 예수를 바라보자" (히 12:2)의 말씀 아래,</text>
-          <text x="450" y="348" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="16" fill="#0F172A">21일 동안 매일 가정의 제단을 쌓으며 세 이레 가정예배의 여정을</text>
-          <text x="450" y="376" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="16" fill="#0F172A">온전히 완주하였기에 기쁨과 축복의 마음을 담아</text>
-          <text x="450" y="404" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="16" fill="#0F172A">이 수료증을 드립니다.</text>
+          <text x="450" y="320" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="16" fill="#111216">2027 "온전케 하시는 이의 예수를 바라보자" (히 12:2)의 말씀 아래,</text>
+          <text x="450" y="348" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="16" fill="#111216">21일 동안 매일 가정의 제단을 쌓으며 세 이레 가정예배의 여정을</text>
+          <text x="450" y="376" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="16" fill="#111216">온전히 완주하였기에 기쁨과 축복의 마음을 담아</text>
+          <text x="450" y="404" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="16" fill="#111216">이 수료증을 드립니다.</text>
 
-          <rect x="200" y="432" width="500" height="64" rx="10" fill="#EFF6FF" stroke="#DBEAFE" stroke-width="1.5"/>
-          <text x="450" y="459" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#0F172A">${periodText}</text>
+          <rect x="200" y="432" width="500" height="64" rx="10" fill="#F4F4F7" stroke="#E3E3E8" stroke-width="1.5"/>
+          <text x="450" y="459" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="600" fill="#111216">${periodText}</text>
           <text x="450" y="483" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1D4ED8">인증 완료 일수: 21일 / 21일 (100% 완주)</text>
 
-          <line x1="110" y1="516" x2="790" y2="516" stroke="#DBEAFE" stroke-width="1.5"/>
-          <text x="450" y="546" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="15" font-weight="bold" fill="#0F172A">${issueDateText}</text>
-          <text x="${hasVisibleSig ? 496 : 450}" y="582" text-anchor="${hasVisibleSig ? 'end' : 'middle'}" font-family="'Noto Serif KR', serif" font-size="17" font-weight="bold" fill="#172554">꿈꾸는교회 담임목사 고형욱</text>
+          <line x1="110" y1="516" x2="790" y2="516" stroke="#E3E3E8" stroke-width="1.5"/>
+          <text x="450" y="546" text-anchor="middle" font-family="'Noto Serif KR', serif" font-size="15" font-weight="bold" fill="#111216">${issueDateText}</text>
+          <text x="${hasVisibleSig ? 496 : 450}" y="582" text-anchor="${hasVisibleSig ? 'end' : 'middle'}" font-family="'Noto Serif KR', serif" font-size="17" font-weight="bold" fill="#0D0D11">꿈꾸는교회 담임목사 고형욱</text>
         </svg>
       `;
 
