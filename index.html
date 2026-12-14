@@ -172,9 +172,8 @@
       border-radius: 36px 36px 0 0;
       padding-block: clamp(24px, 3.5vw, 44px) clamp(32px, 4vw, 56px);
     }
-    .board { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: start; }
-    .board.solo { grid-template-columns: minmax(0, 820px); justify-content: center; }
-    .side { display: grid; gap: 16px; }
+    .board { display: grid; grid-template-columns: minmax(0, 860px); justify-content: center; gap: 16px; align-items: start; }
+    .side { display: grid; gap: 16px; order: -1; }
     .side[hidden] { display: none; }
     .main-col { min-width: 0; }
     .card { background: var(--card); border-radius: 26px; }
@@ -236,10 +235,6 @@
 
     button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-    @media (max-width: 900px) {
-      .board, .board.solo { grid-template-columns: minmax(0, 1fr); }
-      .side { order: -1; }
-    }
     @media (max-width: 620px) {
       .pill { padding: 0 14px; font-size: 15px; }
       .intro { padding-top: 44px; }
