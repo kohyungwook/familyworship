@@ -333,6 +333,9 @@
 
     <!-- [탭 2] 우리 가정예배 뷰 (로그인 후 표시) -->
     <section id="view-my-family" class="hidden space-y-6">
+      <section id="progress-banner" class="hidden card p-4 sm:p-5">
+        <!-- 동적 렌더링 -->
+      </section>
       <div class="card p-4 sm:p-6 ">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
           <div>
@@ -451,12 +454,9 @@
 
     </div>
 
-    <!-- 우측(모바일은 상단) 보조 카드: 공지사항 · 가족 진행 요약 -->
+    <!-- 우측(모바일은 상단) 보조 카드: 공지사항 -->
     <aside id="side-col" class="side">
       <section id="notice-board-section" class="card p-4 sm:p-5">
-        <!-- 동적 렌더링 -->
-      </section>
-      <section id="progress-banner" class="hidden card p-4 sm:p-5">
         <!-- 동적 렌더링 -->
       </section>
     </aside>
@@ -849,7 +849,7 @@
 
         <div>
           <label class="block text-xs font-semibold text-cobalt-ink mb-1">오늘의 말씀 & 은혜 나눔</label>
-          <textarea id="upload-note-input" rows="3" required placeholder="오늘 함께 나눈 성경 말씀과 기도제목, 감사한 점을 적어주세요." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent resize-none leading-relaxed"></textarea>
+          <textarea id="upload-note-input" rows="4" required placeholder="오늘 함께 나눈 성경 말씀과 기도제목, 감사한 점을 적어주세요." class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-cobalt-accent resize-none leading-relaxed"></textarea>
         </div>
 
         <button type="submit" class="w-full py-3 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs sm:text-sm font-bold shadow-sm transition-colors">
@@ -2244,7 +2244,7 @@
     function renderProgressBanner() {
       const banner = document.getElementById('progress-banner');
       const family = getCurrentFamily();
-      if (!appState.loggedInAccount || !family || currentTab === 'hall' || currentTab === 'guide') {
+      if (!appState.loggedInAccount || !family || currentTab !== 'my') {
         banner.classList.add('hidden');
         return;
       }
@@ -2367,6 +2367,7 @@
       refreshIcons();
     }
 
+    const NOTE_TEMPLATE = '본문 : \n나눔 : ';
     function isNewPost(post) {
       const DAY = 12 * 60 * 60 * 1000; // NEW 표시 기준: 12시간
       const m = /^post-(\d{12,})$/.exec(String(post.id || ''));
@@ -3292,7 +3293,7 @@
         placeholder.classList.remove('hidden');
       }
 
-      document.getElementById('upload-note-input').value = existingPost ? existingPost.note : '';
+      document.getElementById('upload-note-input').value = existingPost ? existingPost.note : NOTE_TEMPLATE;
       document.getElementById('upload-photo-file').value = '';
     }
 
@@ -3339,6 +3340,10 @@
       const date = document.getElementById('upload-date-input').value;
       const time = document.getElementById('upload-time-input').value || formatTimeHM(new Date());
       const note = document.getElementById('upload-note-input').value.trim();
+      if (note.replace(/본문\s*:|나눔\s*:/g, '').trim() === '') {
+        alert('본문과 나눔 내용을 적어주세요.');
+        return;
+      }
 
       // 하루 이상 빠져서 자동 재시작인 경우: 이전 기록 정리 후 오늘이 새로운 1일차
       if (isUploadAutoRestart) {
