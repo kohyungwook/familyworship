@@ -58,6 +58,8 @@
     }
     * { min-width: 0; }
     html { scroll-padding-top: 16px; }
+    /* 전체 화면을 약 12% 줄여서 보여줍니다 (PC·휴대폰 공통) */
+    body { zoom: 0.88; }
     body {
       background-color: var(--sheet);
       color: rgb(var(--ink-rgb));
@@ -190,7 +192,8 @@
 
     /* ---------- 푸터 ---------- */
     .foot { background: var(--night); color: #a9aab4; font-size: 14px; padding-block: 28px; }
-    .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+    .foot .wrap { display: flex; justify-content: center; }
+    .foot .copyleft { display: inline-flex; align-items: center; gap: 8px; text-align: center; line-height: 1.5; }
 
     /* 스탬프 호버 및 전환 */
     .stamp-cell {
@@ -444,8 +447,7 @@
   <!-- 푸터 -->
   <footer class="foot">
     <div class="wrap">
-      <span>꿈꾸는교회 · 세 이레 가정예배</span>
-      <span>2027 “온전케 하시는 이의 예수를 바라보자” (히 12:2)</span>
+      <span class="copyleft"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.82 8.82 A4.5 4.5 0 1 1 8.82 15.18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Copyleft 2027 꿈꾸는교회</span></span>
     </div>
   </footer>
 
