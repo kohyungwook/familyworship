@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;600;700&display=swap" rel="stylesheet" />
-  <!-- Tailwind CSS (빌드된 정적 파일) -->
-  <link rel="stylesheet" href="style.css" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
   <!-- Lucide Icons (다중 CDN 폴백 지원) -->
   <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js';"></script>
   <!-- Firebase SDK (v11.6.1 Modular) -->
@@ -36,6 +36,32 @@
       writeBatch
     };
     window.dispatchEvent(new Event('firebase-modules-ready'));
+  </script>
+  <script>
+    // 색상은 아래 <style>의 :root 변수 한 곳에서 관리합니다. (포인트 색을 바꾸려면 --accent-rgb 만 수정)
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['IBM Plex Sans KR', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+            serif: ['Noto Serif KR', 'serif'],
+          },
+          colors: {
+            cobalt: {
+              bg: 'rgb(var(--sheet-rgb) / <alpha-value>)',
+              surface: '#FFFFFF',
+              ink: 'rgb(var(--ink-rgb) / <alpha-value>)',
+              muted: 'rgb(var(--muted-rgb) / <alpha-value>)',
+              accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
+              accentHover: 'rgb(var(--accent-hover-rgb) / <alpha-value>)',
+              accentLight: 'rgb(var(--sheet-rgb) / <alpha-value>)',
+              deep: 'rgb(var(--night-rgb) / <alpha-value>)',
+              border: 'rgb(var(--line-rgb) / <alpha-value>)'
+            }
+          }
+        }
+      }
+    }
   </script>
   <style>
     :root {
@@ -127,8 +153,8 @@
     .intro { padding-block: clamp(28px, 5vw, 64px) 0; max-width: 560px; }
     .org { margin: 0 0 6px; font-size: 16px; color: #c7c8d1; }
     .top h1 { margin: 0; font-size: clamp(48px, 8vw, 88px); font-weight: 700; letter-spacing: -.025em; line-height: 1.05; }
-    .beat { margin: 16px 0 20px; font-size: 19px; font-weight: 700; }
-    .motto { margin: 0 0 10px; font-size: clamp(16px, 1.8vw, 20px); font-weight: 500; color: #e6e6ec; }
+    .beat { margin: 16px 0 6px; font-size: 19px; font-weight: 700; }
+    .motto { margin: 0 0 20px; font-size: clamp(16px, 1.8vw, 20px); font-weight: 500; color: #e6e6ec; }
     .chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chips span { border: 1.5px solid rgba(255, 255, 255, .45); border-radius: 999px; padding: 5px 14px; font-size: 15px; background: rgba(13, 13, 17, .35); }
 
@@ -213,8 +239,8 @@
       .pill { padding: 0 14px; font-size: 15px; }
       .intro { padding-top: 44px; }
       .top h1 { font-size: 48px; }
-      .beat { font-size: 16px; margin: 12px 0 14px; }
-      .motto { font-size: 15px; margin-bottom: 8px; }
+      .beat { font-size: 16px; margin: 12px 0 4px; }
+      .motto { font-size: 15px; margin-bottom: 14px; }
       .chips { gap: 6px; }
       .chips span { font-size: 13px; padding: 3px 10px; }
       .top { padding-bottom: 64px; }
@@ -274,9 +300,10 @@
       </div>
 
       <div class="intro">
-        <p class="motto">“온전케 하시는 이의 예수를 바라보자”(히 12:2)</p>
+        <p class="org">꿈꾸는교회 · 2027 가정예배</p>
         <h1>세 이레<br>가정예배</h1>
         <p class="beat">21일, 매일 가정의 제단을 쌓습니다</p>
+        <p class="motto">“온전케 하시는 이의 예수를 바라보자” (히 12:2)</p>
         <div class="chips" id="hero-chips"><span>21일 연속 인증</span></div>
       </div>
 
