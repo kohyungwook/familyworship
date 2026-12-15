@@ -2414,10 +2414,16 @@
               </div>
             </div>
             ${showManageBtns ? `
+              <div class="shrink-0 flex items-center gap-1.5">
+              <button onclick="openEditPost('${post.id}')" title="글 수정" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-cobalt-accent bg-cobalt-accentLight hover:bg-cobalt-accent hover:text-white transition-colors">
+                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                <span>수정</span>
+              </button>
               <button onclick="openDeletePostModal('${post.id}')" title="피드 삭제" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-[11px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-600 hover:text-white transition-colors">
                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                 <span>삭제</span>
               </button>
+              </div>
             ` : ''}
           </div>
 
@@ -3182,7 +3188,13 @@
       if (targetFam) populateUploadModalForFamily(targetFam, null);
     }
 
-    function openUploadModal(targetDay = null, targetFamilyId = null) {
+    function openEditPost(postId) {
+      const post = appState.posts.find(p => p.id === postId);
+      if (!post || !canManagePost(post)) return;
+      openUploadModal(Number(post.day), post.familyId, true);
+    }
+
+    function openUploadModal(targetDay = null, targetFamilyId = null, forceEdit = false) {
       if (!isAdminMode && !appState.loggedInAccount) {
         showToast('가정예배 인증을 올리려면 먼저 가정 계정으로 로그인해 주세요.');
         openAccountLoginModal();
@@ -3201,7 +3213,7 @@
 
       const streak = getFamilyStreakStatus(initialFamily);
       // 일반 사용자이고 하루라도 빠진 날이 있으면 -> 오늘 날짜가 새로운 1일차로 자동 재시작
-      isUploadAutoRestart = Boolean(!isAdminMode && streak.isBroken);
+      isUploadAutoRestart = Boolean(!forceEdit && !isAdminMode && streak.isBroken);
 
       const restartNotice = document.getElementById('upload-restart-notice');
       if (restartNotice) restartNotice.classList.toggle('hidden', !isUploadAutoRestart);
@@ -3499,7 +3511,7 @@
       editBtn.classList.toggle('hidden', !canManage);
       editBtn.onclick = () => {
         closeModal('modal-post-detail');
-        openUploadModal(Number(post.day), post.familyId);
+        openUploadModal(Number(post.day), post.familyId, true);
       };
 
       deleteBtn.classList.toggle('hidden', !canManage);
