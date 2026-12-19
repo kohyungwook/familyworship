@@ -315,18 +315,41 @@
       background: rgba(255,255,255,.1); text-decoration: none; }
     .onp-pills a.on { background: var(--accent); color: #fff; }
     .onp-foot { background: var(--night); color: #a9aab4; font-size: 14px; padding-block: 28px; text-align: center; }
-    .onp-tabs { display: flex; gap: 2px; margin-top: 2px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid rgba(255,255,255,.16); }
+    html { overflow-y: scroll; scrollbar-gutter: stable; }
+    #onp-top { background: var(--night); }
+    .onp-row1 { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 64px; }
+    #onp-tabsbar { position: sticky; top: 0; z-index: 30; background: var(--night); border-bottom: 1px solid rgba(255,255,255,.12); }
+    body[data-route="sub"] #header-auth-area { visibility: hidden; }
+    .onp-tabs { display: flex; height: 58px; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
     .onp-tabs::-webkit-scrollbar { display: none; }
-    .onp-tabs a { flex: none; position: relative; display: flex; flex-direction: column; gap: 1px; padding: 11px 16px 12px;
+    .onp-tabs a { flex: none; position: relative; display: flex; flex-direction: column; justify-content: center; gap: 1px; padding: 0 16px;
       color: #b9bac4; text-decoration: none; white-space: nowrap; }
-    .onp-tabs a small { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #8d8e9a; }
-    .onp-tabs a span { font-size: 16px; font-weight: 500; }
+    .onp-tabs a small { font-size: 11px; font-weight: 800; letter-spacing: .06em; color: #8d8e9a; font-style: normal; }
+    .onp-tabs a small i { font-style: normal; }
+    .onp-tabs a span { font-size: 16px; font-weight: 600; }
+    .onp-tabs a .s { display: none; }
     .onp-tabs a:hover { color: #fff; }
     .onp-tabs a.on { color: #fff; }
     .onp-tabs a.on small { color: #FB923C; }
-    .onp-tabs a.on span { font-weight: 700; }
-    .onp-tabs a.on::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -1px; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
-    @media (max-width: 620px) { .onp-tabs a { padding: 10px 12px 11px; } .onp-tabs a span { font-size: 15px; } }
+    .onp-tabs a.on::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--accent); }
+    .onp-brand { flex: none; display: flex; align-items: center; gap: 10px; color: #fff; }
+    .onp-brand .mark { font-size: 16px; }
+    .onp-brand .install-btn { margin-left: 2px; }
+    @media (max-width: 620px) {
+      .onp-row1 { gap: 8px; height: 56px; }
+      .onp-tabs { height: 54px; }
+      .onp-tabs { gap: 0; }
+      .onp-tabs a { flex: 1 1 0; align-items: center; padding: 0 2px; text-align: center; }
+      .onp-tabs a small { font-size: 9px; letter-spacing: .02em; }
+      .onp-tabs a small i { display: none; }
+      .onp-tabs a span { font-size: 13px; }
+      .onp-tabs a .f { display: none; }
+      .onp-tabs a .s { display: inline; }
+      .onp-tabs a.on::after { left: 4px; right: 4px; }
+      .onp-brand { gap: 6px; }
+      .onp-brand .mark { font-size: 15px; }
+      .onp-brand .install-btn { margin-left: 0; padding: 5px 8px; font-size: 10px; }
+    }
     a.project-tag { display: inline-block; text-decoration: none; }
     a.project-tag:hover { text-decoration: underline; }
     @media (max-width: 620px) {
@@ -339,15 +362,39 @@
 </head>
 <body class="min-h-screen flex flex-col" data-route="p1">
 
+  <!-- ===== 상단: 왼쪽 교회 로고 · 오른쪽 끝 로그인(프로젝트 1에서만) ===== -->
+  <div id="onp-top">
+    <div class="wrap onp-row1">
+      <div class="onp-brand">
+        <div id="header-logo-box" onclick="handleHeaderLogoClick()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cobalt-accent flex items-center justify-center text-white shrink-0 overflow-hidden relative transition-all">
+            <i data-lucide="flame" class="w-5 h-5"></i>
+          </div>
+        <span class="mark">꿈꾸는교회</span>
+        <button id="install-btn" type="button" onclick="handleInstallClick()" class="install-btn hidden" title="홈화면에 추가">
+            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            <span>홈화면에 추가</span>
+          </button>
+      </div>
+      <div id="header-auth-area" class="shrink-0 flex items-center gap-1.5">
+          <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-4 py-2.5 rounded-full text-xs font-bold transition-colors">
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span>로그인</span>
+          </button>
+        </div>
+    </div>
+  </div>
+  <!-- ===== 프로젝트 4개 탭 (고정) ===== -->
+  <div id="onp-tabsbar">
+    <div class="wrap">
+      <nav class="onp-tabs" id="onp-tabs" aria-label="ON. PROJECT 프로젝트 탭"></nav>
+    </div>
+  </div>
+
   <!-- ===== 프로젝트 2~4 상세 (준비 중) ===== -->
   <div id="onp-sub">
     <header class="onp-hero" style="padding-bottom:72px">
       <span class="big" id="onp-sub-big" aria-hidden="true">02</span>
       <div class="wrap">
-        <div class="onp-bar">
-          <span class="mark">꿈꾸는교회</span>
-        </div>
-        <nav class="onp-tabs" id="onp-sub-nav" aria-label="ON. PROJECT 프로젝트 탭"></nav>
         <div class="onp-intro">
           <p class="onp-year" id="onp-sub-tag">ON. Project 2</p>
           <h1 id="onp-sub-title" style="font-size:clamp(40px,7vw,72px)">성경통독</h1>
@@ -368,29 +415,7 @@
   <header class="top">
     <span class="big" aria-hidden="true">21</span>
     <div class="wrap">
-      <div class="bar-top">
-        <!-- 좌측 로고 -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div id="header-logo-box" onclick="handleHeaderLogoClick()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-cobalt-accent flex items-center justify-center text-white shrink-0 overflow-hidden relative transition-all">
-            <i data-lucide="flame" class="w-5 h-5"></i>
-          </div>
-          <span class="mark">꿈꾸는교회</span>
-          <button id="install-btn" type="button" onclick="handleInstallClick()" class="install-btn hidden" title="홈화면에 추가">
-            <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-            <span>홈화면에 추가</span>
-          </button>
-        </div>
 
-        <!-- 우측 상태 버튼 (관리자 아이콘 + 로그인/우리 가정 버튼) -->
-        <div id="header-auth-area" class="shrink-0 flex items-center gap-1.5">
-          <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-4 py-2.5 rounded-full text-xs font-bold transition-colors">
-            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
-            <span>로그인</span>
-          </button>
-        </div>
-      </div>
-
-      <nav class="onp-tabs" id="onp-p1-tabs" aria-label="ON. PROJECT 프로젝트 탭"></nav>
 
       <div class="intro">
         <p class="project-tag">ON. Project 1</p>
@@ -4433,10 +4458,10 @@
     // ===== ON. PROJECT 라우터 (기본·#/project1 = 세 이레 가정예배, #/project2~4) =====
     (function () {
       var PROJECTS = [
-        { n: 1, title: '세 이레 가정예배', desc: '21일, 매일 가정의 제단을 쌓습니다', live: true },
-        { n: 2, title: '성경통독', desc: '말씀을 처음부터 끝까지 함께 읽습니다' },
-        { n: 3, title: '청년부 사순절 묵상', desc: '청년부와 함께 사순절을 묵상으로 걷습니다' },
-        { n: 4, title: '국내 기독교 성지순례', desc: '믿음의 선배들이 걸어간 길을 따라갑니다' }
+        { n: 1, short: '가정예배', title: '세 이레 가정예배', desc: '21일, 매일 가정의 제단을 쌓습니다', live: true },
+        { n: 2, short: '성경통독', title: '성경통독', desc: '말씀을 처음부터 끝까지 함께 읽습니다' },
+        { n: 3, short: '사순절 묵상', title: '청년부 사순절 묵상', desc: '청년부와 함께 사순절을 묵상으로 걷습니다' },
+        { n: 4, short: '성지순례', title: '국내 기독교 성지순례', desc: '믿음의 선배들이 걸어간 길을 따라갑니다' }
       ];
       var BASE_TITLE = '꿈꾸는교회 ON. PROJECT';
       var $ = function (id) { return document.getElementById(id); };
@@ -4444,7 +4469,7 @@
       function tabsHtml(active) {
         return PROJECTS.map(function (q) {
           return '<a href="#/project' + q.n + '"' + (q.n === active ? ' class="on" aria-current="page"' : '') +
-            '><small>ON. PROJECT ' + q.n + '</small><span>' + q.title + '</span></a>';
+            '><small><i>ON. </i>PROJECT ' + q.n + '</small><span class="f">' + q.title + '</span><span class="s">' + q.short + '</span></a>';
         }).join('');
       }
 
@@ -4453,7 +4478,6 @@
         var n = m ? Number(m[1]) : 1;
         if (n === 1) {
           document.body.dataset.route = 'p1';
-          $('onp-p1-tabs').innerHTML = tabsHtml(1);
           document.title = '꿈꾸는교회 세 이레 가정예배 — 21일 가정예배 인증';
           if (window.refreshIcons) refreshIcons();
         } else if (n > 1) {
@@ -4463,9 +4487,9 @@
           $('onp-sub-tag').textContent = 'ON. Project ' + n;
           $('onp-sub-title').textContent = p.title;
           $('onp-sub-desc').textContent = p.desc;
-          $('onp-sub-nav').innerHTML = tabsHtml(n);
           document.title = p.title + ' — ' + BASE_TITLE;
         }
+        $('onp-tabs').innerHTML = tabsHtml(n);
         window.scrollTo(0, 0);
       }
       window.addEventListener('hashchange', route);
