@@ -2526,10 +2526,13 @@
       return !isNaN(d) && Date.now() - d.getTime() < DAY;
     }
     function renderPostCardHtml(post) {
-      const commentsHtml = (post.comments || []).map(c => `
-        <div class="text-xs bg-cobalt-accentLight/60 rounded-xl px-3 py-2">
-          <span class="font-bold text-cobalt-ink mr-1.5">${c.author}</span>
-          <span class="text-cobalt-ink/90">${c.text}</span>
+      const commentsHtml = (post.comments || []).map((c, ci) => `
+        <div id="cmt-${post.id}-${ci}" class="text-xs bg-cobalt-accentLight/60 rounded-xl px-3 py-2 flex items-start gap-2">
+          <div class="flex-1 min-w-0">
+            <span class="font-bold text-cobalt-ink mr-1.5">${escapeCommentHtml(c.author)}</span>
+            <span class="text-cobalt-ink/90 whitespace-pre-line break-words">${escapeCommentHtml(c.text)}</span>${c.edited ? '<span class="ml-1 text-[10px] text-cobalt-muted">(수정됨)</span>' : ''}
+          </div>
+          ${canEditComment(c) ? `<button type="button" onclick="startEditComment('${post.id}', ${ci})" class="shrink-0 text-[11px] font-bold text-cobalt-muted hover:text-cobalt-accent">수정</button>` : ''}
         </div>
       `).join('');
 
@@ -3609,6 +3612,56 @@
       await savePostToFirestore(post);
     }
 
+    // ===== 댓글 수정 =====
+    function escapeCommentHtml(v) {
+      return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    // 본인 댓글(같은 가정으로 로그인)이거나 관리자일 때만 수정 가능
+    function canEditComment(c) {
+      if (!c) return false;
+      if (isAdminMode) return true;
+      const acc = appState.loggedInAccount;
+      if (!acc) return false;
+      if (c.familyId) return c.familyId === acc.familyId;
+      return Boolean(acc.familyName) && c.author === acc.familyName; // 예전 댓글(가정 id 없음)은 이름으로 확인
+    }
+
+    function startEditComment(postId, idx) {
+      const post = appState.posts.find(p => p.id === postId);
+      const c = post && post.comments && post.comments[idx];
+      const row = document.getElementById(`cmt-${postId}-${idx}`);
+      if (!c || !row || !canEditComment(c)) return;
+      row.innerHTML = `
+        <form class="flex-1 flex items-center gap-1.5" onsubmit="saveEditedComment(event, '${postId}', ${idx})">
+          <span class="font-bold text-cobalt-ink shrink-0">${escapeCommentHtml(c.author)}</span>
+          <input id="cmt-edit-${postId}-${idx}" type="text" value="${escapeCommentHtml(c.text)}" class="flex-1 min-w-0 text-xs px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 focus:outline-none" />
+          <button type="submit" class="shrink-0 text-[11px] font-bold text-cobalt-accent">저장</button>
+          <button type="button" onclick="renderAll()" class="shrink-0 text-[11px] font-bold text-cobalt-muted">취소</button>
+        </form>`;
+      const input = document.getElementById(`cmt-edit-${postId}-${idx}`);
+      if (input) { input.focus(); input.setSelectionRange(input.value.length, input.value.length); }
+    }
+
+    async function saveEditedComment(e, postId, idx) {
+      e.preventDefault();
+      const post = appState.posts.find(p => p.id === postId);
+      const c = post && post.comments && post.comments[idx];
+      const input = document.getElementById(`cmt-edit-${postId}-${idx}`);
+      if (!c || !input || !canEditComment(c)) return;
+      const text = input.value.trim();
+      if (!text) { showToast('댓글 내용을 입력해 주세요.'); return; }
+      if (text !== c.text) {
+        c.text = text;
+        c.edited = true;
+        renderAll();
+        await savePostToFirestore(post);
+        showToast('댓글을 수정했습니다.');
+      } else {
+        renderAll();
+      }
+    }
+
     async function handleAddComment(e, postId) {
       e.preventDefault();
       const input = document.getElementById(`comment-input-${postId}`);
@@ -3622,7 +3675,7 @@
       const fam = getCurrentFamily();
       const authorName = appState.loggedInAccount?.familyName || fam?.name || '꿈꾸는성도';
       if (!Array.isArray(post.comments)) post.comments = [];
-      post.comments.push({ author: authorName, text });
+      post.comments.push({ author: authorName, text, familyId: appState.loggedInAccount?.familyId || '' });
       input.value = '';
       renderAll();
       await savePostToFirestore(post);
