@@ -341,7 +341,7 @@
       .onp-row1 { gap: 8px; height: 56px; }
       .onp-tabs { height: 54px; }
       .onp-tabs { gap: 0; }
-      .onp-tabs a { flex: 1 1 0; align-items: center; padding: 0 2px; text-align: center; }
+      .onp-tabs a { flex: 1 1 auto; align-items: center; padding: 0 2px; text-align: center; }
       .onp-tabs a small { font-size: 9px; letter-spacing: .02em; }
       .onp-tabs a small i { display: none; }
       .onp-tabs a span { font-size: 13px; }
@@ -352,6 +352,29 @@
       .onp-brand .mark { font-size: 15px; }
       .onp-brand .install-btn { margin-left: 0; padding: 5px 8px; font-size: 10px; }
     }
+    .onp-about { max-width: 760px; margin: 0 auto; padding: clamp(24px,4vw,40px); background: var(--card); border-radius: 26px; }
+    .onp-about p { margin: 0 0 1.1em; font-size: 17px; line-height: 1.95; color: var(--ink, #111216); }
+    .onp-about p:last-child { margin-bottom: 0; }
+    .onp-about p.lead { font-size: 19px; font-weight: 700; line-height: 1.7; }
+    .onp-about p.tight { padding-left: 4px; line-height: 2.1; font-weight: 600; }
+    .onp-about p.lead2 { margin-top: 1.4em; font-weight: 700; }
+    .onp-about h2 { margin: 1.8em 0 .6em; font-size: 15px; font-weight: 800; letter-spacing: .04em; color: var(--accent); }
+    .onp-about h2:first-child { margin-top: 0; }
+    .onp-about p.verse { margin-bottom: 1em; padding: 14px 18px; border-radius: 14px; background: rgb(var(--accent-rgb) / .08); font-size: 19px; font-weight: 700; line-height: 1.7; color: var(--accent); }
+    .onp-about p.verse span { font-size: 15px; font-weight: 600; color: var(--accent); opacity: .8; white-space: nowrap; }
+    .onp-about ol { margin: 0; padding: 0; list-style: none; counter-reset: pp; display: grid; gap: 12px; }
+    .onp-about ol li { position: relative; padding: 4px 0 4px 40px; font-size: 17px; line-height: 1.9; counter-increment: pp; }
+    .onp-about ol li::before { content: counter(pp); position: absolute; left: 0; top: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 13px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .onp-about ol li b { font-weight: 800; }
+    @media (max-width: 620px) { .onp-about ol li { font-size: 16px; line-height: 1.85; } .onp-about p.verse { font-size: 17px; } }
+    .onp-plist { max-width: 760px; margin: 16px auto 0; display: grid; gap: 10px; }
+    .onp-plist a { display: flex; align-items: center; gap: 14px; padding: 16px 20px; background: var(--card); border-radius: 18px; color: inherit; text-decoration: none; }
+    .onp-plist a:hover { box-shadow: 0 8px 22px rgba(17,18,22,.08); }
+    .onp-plist small { flex: none; width: 72px; white-space: nowrap; font-size: 11px; font-weight: 800; letter-spacing: .05em; color: var(--accent); }
+    .onp-plist b { flex: 1; font-size: 16px; }
+    .onp-plist em { font-style: normal; font-size: 13px; font-weight: 700; color: rgb(var(--muted-rgb)); }
+    .onp-plist a.live em { color: var(--accent); }
+    @media (max-width: 620px) { .onp-about p { font-size: 16px; line-height: 1.9; } .onp-about p.lead { font-size: 17.5px; } }
     a.project-tag { display: inline-block; text-decoration: none; }
     a.project-tag:hover { text-decoration: underline; }
     @media (max-width: 620px) {
@@ -402,7 +425,7 @@
     </header>
     <main class="onp-sheet">
       <div class="wrap">
-        <div class="onp-box"><b>준비 중입니다</b><span>세부 안내와 참여 방법이 정해지면 이곳에 올라옵니다.</span></div>
+        <div id="onp-sub-body"></div>
       </div>
     </main>
     <footer class="onp-foot"><div class="wrap">꿈꾸는교회 · 2027 ON. PROJECT</div></footer>
@@ -4453,38 +4476,74 @@
     });
   </script>
   <script>
-    // ===== ON. PROJECT 라우터 (기본·#/project1 = 세 이레 가정예배, #/project2~4) =====
+    // ===== ON. PROJECT 라우터 (기본·#/project1 = 세 이레 가정예배, #/about = 소개, #/project2~4) =====
     (function () {
+      var ABOUT = { key: 'about', small: '소개', title: 'ON.PROJECT란?', short: 'ON.PROJECT란?' };
       var PROJECTS = [
         { n: 1, short: '가정예배', title: '세 이레 가정예배', desc: '21일, 매일 가정의 제단을 쌓습니다', live: true },
         { n: 2, short: '성경통독', title: '성경통독', desc: '말씀을 처음부터 끝까지 함께 읽습니다' },
         { n: 3, short: '사순절 묵상', title: '청년부 사순절 묵상', desc: '청년부와 함께 사순절을 묵상으로 걷습니다' },
         { n: 4, short: '성지순례', title: '국내 기독교 성지순례', desc: '믿음의 선배들이 걸어간 길을 따라갑니다' }
       ];
+      var ABOUT_HTML = `
+        <div class="onp-about">
+          <p class="verse">믿음의 주요 또 온전하게 하시는 이 예수를 바라보자 <span>(히브리서 12:2)</span></p>
+          <p>꿈꾸는교회는 2027년에 이 말씀을 주제로 가정, 개인, 공동체 세 방향으로 ON. PROJECT를 진행합니다.</p>
+          <p>'ON.'은 세 가지로 읽을 수 있습니다.</p>
+          <p class="tight">첫째, 온전의 '온',<br>둘째, 모두의 '온',<br>셋째, 영적스위치를 켠다는 ON입니다.</p>
+          <p>온전하게 하시는 예수님 앞에서 온 가족이 영적 스위치를 켜는 한 해라는 뜻입니다.</p>
+
+          <h2>취지</h2>
+          <p>2027년 꿈꾸는교회는 이 말씀을 중심에 두려 합니다. 여러가지 많은 행사 대신, 가정과 개인과 공동체의 삶 안에서 짧은 프로젝트를 하나씩 이어 가며 영적 스위치를 ON하려고 합니다.</p>
+          <p class="lead2">온전케 하시는 예수님을 바라본다는 것은</p>
+          <ol>
+            <li>나를 주목하는 것이 아니라 예수님을 주목하는 것이다.</li>
+            <li>감정이 태도가 되지 않는 것이다.</li>
+            <li>시작한 것은 끝까지 마무리하는 것이다.</li>
+            <li>상황과 관계없이 영적습관을 훈련하는 것이다.</li>
+          </ol>
+        </div>
+        <div class="onp-plist">__LIST__</div>`;
+      var PLACEHOLDER_HTML = '<div class="onp-box"><b>준비 중입니다</b><span>세부 안내와 참여 방법이 정해지면 이곳에 올라옵니다.</span></div>';
       var BASE_TITLE = '꿈꾸는교회 ON. PROJECT';
       var $ = function (id) { return document.getElementById(id); };
 
+      var LIST_HTML = PROJECTS.map(function (p) {
+        return '<a href="#/project' + p.n + '"' + (p.live ? ' class="live"' : '') + '><small>PROJECT ' + p.n + '</small><b>' + p.title + '</b><em>' + (p.live ? '진행 중' : '준비 중') + ' →</em></a>';
+      }).join('');
+
       function tabsHtml(active) {
-        return PROJECTS.map(function (q) {
+        var first = '<a href="#/about"' + (active === 0 ? ' class="on" aria-current="page"' : '') +
+          '><small>' + ABOUT.small + '</small><span class="f">' + ABOUT.title + '</span><span class="s">' + ABOUT.short + '</span></a>';
+        return first + PROJECTS.map(function (q) {
           return '<a href="#/project' + q.n + '"' + (q.n === active ? ' class="on" aria-current="page"' : '') +
             '><small><i>ON. </i>PROJECT ' + q.n + '</small><span class="f">' + q.title + '</span><span class="s">' + q.short + '</span></a>';
         }).join('');
       }
 
       function route() {
-        var m = /^#\/project([1-4])$/.exec(location.hash);
-        var n = m ? Number(m[1]) : 1;
+        var m = /^#\/(about|project([1-4]))$/.exec(location.hash);
+        var n = !m ? 1 : (m[1] === 'about' ? 0 : Number(m[2]));
         if (n === 1) {
           document.body.dataset.route = 'p1';
           document.title = '꿈꾸는교회 세 이레 가정예배 — 21일 가정예배 인증';
           if (window.refreshIcons) refreshIcons();
-        } else if (n > 1) {
+        } else if (n === 0) {
+          document.body.dataset.route = 'sub';
+          $('onp-sub-big').textContent = 'ON';
+          $('onp-sub-tag').textContent = '2027 ON. PROJECT';
+          $('onp-sub-title').textContent = 'ON.PROJECT란?';
+          $('onp-sub-desc').textContent = '온전하게 하시는 예수 (히 12:2)';
+          $('onp-sub-body').innerHTML = ABOUT_HTML.replace('__LIST__', LIST_HTML);
+          document.title = 'ON.PROJECT란? — ' + BASE_TITLE;
+        } else {
           var p = PROJECTS[n - 1];
           document.body.dataset.route = 'sub';
           $('onp-sub-big').textContent = '0' + n;
           $('onp-sub-tag').textContent = 'ON. Project ' + n;
           $('onp-sub-title').textContent = p.title;
           $('onp-sub-desc').textContent = p.desc;
+          $('onp-sub-body').innerHTML = PLACEHOLDER_HTML;
           document.title = p.title + ' — ' + BASE_TITLE;
         }
         $('onp-tabs').innerHTML = tabsHtml(n);
