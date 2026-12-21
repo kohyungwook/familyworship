@@ -505,6 +505,7 @@
 
     <!-- [탭 1] 전체 피드 뷰 -->
     <section id="view-all-feed" class="space-y-4">
+      <div id="admin-missed-panel" class="hidden"></div>
       <div id="all-feed-list" class="space-y-4">
         <!-- 동적 생성 -->
       </div>
@@ -1024,6 +1025,7 @@
             <img id="upload-preview-img" src="" alt="업로드 미리보기" class="hidden w-full max-w-[300px] mx-auto aspect-[4/3] object-cover" />
           </label>
           <input type="file" id="upload-photo-file" accept="image/*" onchange="handleImageFileChange(event)" class="hidden" />
+          <p id="upload-admin-hint" class="hidden mt-1.5 text-[11px] leading-relaxed text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-2.5 py-1.5">관리자 대리등록: 사진과 본문·나눔은 비워 둘 수 있습니다. 먼저 등록해 두고, 사진이 오면 해당 글의 <b>수정</b>에서 바꿔 올릴 수 있습니다.</p>
         </div>
 
         <div>
@@ -2205,6 +2207,7 @@
       renderHallBadge();
       renderNoticeBoard();
       renderProgressBanner();
+      renderAdminMissedPanel();
       renderAllFeed();
       renderMyView();
       renderHallOfFame();
@@ -2516,6 +2519,31 @@
 
     const FEED_PAGE = 12;
     let feedLimit = FEED_PAGE;
+    // [관리자] 인증이 빠진 가정 목록 — 사진이 나중에 도착하면 여기서 바로 대리 등록
+    function renderAdminMissedPanel() {
+      const el = document.getElementById('admin-missed-panel');
+      if (!el) return;
+      if (!isAdminMode) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+      const rows = (appState.families || []).map(f => ({ f, st: getFamilyStreakStatus(f) }))
+        .filter(x => x.st.isBroken && x.st.missedDays.length > 0);
+      if (rows.length === 0) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+      el.classList.remove('hidden');
+      el.innerHTML = `
+        <details open class="card p-4 border border-amber-200 bg-amber-50">
+          <summary class="cursor-pointer text-sm font-bold text-amber-900">[관리자] 인증이 빠진 가정 ${rows.length}곳 · 사진이 오면 아래 일차를 눌러 대신 등록하세요</summary>
+          <div class="mt-3 space-y-2.5">
+            ${rows.map(({ f, st }) => `
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-sm font-bold text-cobalt-ink mr-1">${escapeCommentHtml(f.name)}</span>
+                ${st.missedDays.map(d => `
+                  <button type="button" onclick="openUploadModal(${d}, '${f.id}')" class="px-2.5 py-1 rounded-full bg-white border border-amber-300 text-[11px] font-bold text-amber-800 hover:bg-amber-100">
+                    ${d}일차 (${formatShortMonthDay(addDaysToYMD(st.startDate, d - 1))})
+                  </button>`).join('')}
+              </div>`).join('')}
+          </div>
+        </details>`;
+    }
+
     function renderAllFeed() {
       const listEl = document.getElementById('all-feed-list');
       if (!listEl) return;
@@ -2614,7 +2642,7 @@
           </div>
 
           <div class="p-4 space-y-3">
-            <p class="post-note text-sm text-cobalt-ink leading-relaxed whitespace-pre-line">${post.note}</p>
+            ${post.note ? `<p class="post-note text-sm text-cobalt-ink leading-relaxed whitespace-pre-line">${post.note}</p>` : ''}
 
             <div class="flex items-center gap-3 pt-1 border-t border-slate-100">
               <button onclick="toggleLike('${post.id}')" class="flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-full transition-colors ${
@@ -3485,6 +3513,10 @@
       }
 
       document.getElementById('upload-note-input').value = existingPost ? existingPost.note : NOTE_TEMPLATE;
+      const noteInputEl = document.getElementById('upload-note-input');
+      if (noteInputEl) noteInputEl.required = !isAdminMode;
+      const adminHintEl = document.getElementById('upload-admin-hint');
+      if (adminHintEl) adminHintEl.classList.toggle('hidden', !isAdminMode);
       document.getElementById('upload-photo-file').value = '';
     }
 
@@ -3531,10 +3563,13 @@
       const date = document.getElementById('upload-date-input').value;
       const time = document.getElementById('upload-time-input').value || formatTimeHM(new Date());
       const note = document.getElementById('upload-note-input').value.trim();
-      if (note.replace(/본문\s*:|나눔\s*:/g, '').trim() === '') {
+      const noteIsEmpty = note.replace(/본문\s*:|나눔\s*:/g, '').trim() === '';
+      if (noteIsEmpty && !isAdminMode) {
         alert('본문과 나눔 내용을 적어주세요.');
         return;
       }
+      // 관리자 대리등록은 사진만(또는 사진 없이) 먼저 올리고 내용은 비워 둘 수 있음
+      const noteToSave = noteIsEmpty ? '' : note;
 
       // 하루 이상 빠져서 자동 재시작인 경우: 이전 기록 정리 후 오늘이 새로운 1일차
       if (isUploadAutoRestart) {
@@ -3580,7 +3615,7 @@
           date,
           time,
           image: photoToSave || appState.posts[existingIndex].image,
-          note
+          note: noteToSave
         };
         savedPost = appState.posts[existingIndex];
       } else {
@@ -3594,7 +3629,7 @@
           date,
           time,
           image: photoToSave || createWorshipSvgDataUrl((day - 1) % 4, day),
-          note,
+          note: noteToSave,
           likes: 0,
           likedByMe: false,
           likedByUids: [],
