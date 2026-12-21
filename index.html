@@ -2389,7 +2389,7 @@
             <h2 class="text-base sm:text-lg font-bold text-cobalt-ink">${notice.title}</h2>
           </div>
           ${isAdminMode ? `
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <div class="flex flex-wrap items-center gap-1.5" style="flex:1 1 100%;min-width:0;max-width:100%">
               <button onclick="openLogoEditModal()" class="text-[11px] font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-lg transition-colors">
                 로고 설정
               </button>
@@ -2525,7 +2525,7 @@
       if (!el) return;
       if (!isAdminMode) { el.classList.add('hidden'); el.innerHTML = ''; return; }
       const rows = (appState.families || []).map(f => ({ f, st: getFamilyStreakStatus(f) }))
-        .filter(x => x.st.isBroken && x.st.missedDays.length > 0);
+        .filter(x => x.st.isBroken && x.st.missedDays.length > 0 && getCompletedDaysSet(x.f.id).size > 0); // 1일도 시작 안 한 가정은 제외
       if (rows.length === 0) { el.classList.add('hidden'); el.innerHTML = ''; return; }
       el.classList.remove('hidden');
       el.innerHTML = `
@@ -3434,7 +3434,8 @@
         adminWrapper.classList.remove('hidden');
         adminFamSelect.innerHTML = appState.families.map(f => {
           const st = getFamilyStreakStatus(f);
-          const tag = st.isBroken ? ` (누락 ${st.missedDays.length}일)` : ` (${getCompletedDaysSet(f.id).size}/21일)`;
+          const doneCnt = getCompletedDaysSet(f.id).size;
+          const tag = (st.isBroken && doneCnt > 0) ? ` (누락 ${st.missedDays.length}일)` : ` (${doneCnt}/21일)`;
           return `<option value="${f.id}" ${f.id === initialFamily.id ? 'selected' : ''}>${f.name}${tag}</option>`;
         }).join('');
       } else {
