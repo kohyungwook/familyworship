@@ -1605,6 +1605,61 @@
       reader.readAsDataURL(file);
     }
 
+    // 사인 이미지에 체크무늬(가짜 투명)·흰/회색 배경이 그려져 있으면 진짜 투명으로 바꿉니다.
+    // 어두운 획만 남기고, 밝은 배경은 투명 처리합니다. 이미 투명한 이미지는 그대로 둡니다.
+    const sigCleanCache = new Map();
+    function removeSignatureBackground(src) {
+      return new Promise(resolve => {
+        if (!src) { resolve(src); return; }
+        if (sigCleanCache.has(src)) { resolve(sigCleanCache.get(src)); return; }
+        const img = new Image();
+        img.onload = function () {
+          try {
+            const maxW = 900;
+            const scale = img.naturalWidth > maxW ? maxW / img.naturalWidth : 1;
+            const w = Math.max(1, Math.round(img.naturalWidth * scale));
+            const h = Math.max(1, Math.round(img.naturalHeight * scale));
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d', { willReadFrequently: true });
+            ctx.drawImage(img, 0, 0, w, h);
+            const data = ctx.getImageData(0, 0, w, h);
+            const px = data.data;
+            const lum = (i) => 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+
+            // 불투명하면서 밝은 픽셀이 많으면 '배경이 그려진 이미지'로 판단
+            let opaqueLight = 0;
+            const total = w * h;
+            for (let i = 0; i < px.length; i += 4) {
+              if (px[i + 3] > 200 && lum(i) > 185) opaqueLight++;
+            }
+            if (opaqueLight / total < 0.3) { sigCleanCache.set(src, src); resolve(src); return; }
+
+            const BG = 235, HI = 190, LO = 90; // 190 이상은 투명, 90 이하는 완전 불투명
+            for (let i = 0; i < px.length; i += 4) {
+              const L = lum(i);
+              let k = (HI - L) / (HI - LO);
+              k = k < 0 ? 0 : (k > 1 ? 1 : k);
+              if (k <= 0) { px[i + 3] = 0; continue; }
+              if (k < 1) { // 배경과 섞인 가장자리 색을 잉크 색으로 되돌려 흰 테두리를 없앱니다
+                for (let j = 0; j < 3; j++) {
+                  const v = (px[i + j] - (1 - k) * BG) / k;
+                  px[i + j] = v < 0 ? 0 : (v > 255 ? 255 : v);
+                }
+              }
+              px[i + 3] = Math.round(px[i + 3] * k);
+            }
+            ctx.putImageData(data, 0, 0);
+            const out = c.toDataURL('image/png');
+            sigCleanCache.set(src, out);
+            resolve(out);
+          } catch (e) { resolve(src); }
+        };
+        img.onerror = () => resolve(src);
+        img.src = src;
+      });
+    }
+
     // 수료증 담임목사 사인 이미지 최적화 유틸리티 (투명 배경 PNG 유지, 최대 가로 480px)
     function compressSignatureImage(file, onDone) {
       if (!file) return;
@@ -1625,7 +1680,7 @@
           const ctx = canvas.getContext('2d');
           ctx.clearRect(0, 0, width, height);
           ctx.drawImage(img, 0, 0, width, height);
-          onDone(canvas.toDataURL('image/png'));
+          removeSignatureBackground(canvas.toDataURL('image/png')).then(onDone);
         };
         img.src = e.target.result;
       };
@@ -4077,7 +4132,9 @@
       if (!imgEl || !emptyBadge) return;
 
       if (tempChurchSignature) {
-        imgEl.src = tempChurchSignature;
+        const wanted = tempChurchSignature;
+        imgEl.src = wanted;
+        removeSignatureBackground(wanted).then(clean => { if (tempChurchSignature === wanted) imgEl.src = clean; });
         imgEl.classList.remove('hidden');
         emptyBadge.classList.add('hidden');
       } else {
@@ -4152,6 +4209,11 @@
 
     // 수료증 모달의 사인 이미지 적용 (Firestore 등록 사인 우선 → 내장 기본 사인 → 불러오지 못하면 숨김)
     function applyCertificateSignatureImage(overrideSrc = null) {
+      const raw = overrideSrc !== null ? (overrideSrc || DEFAULT_SIGNATURE_DATA_URL) : (appState.churchSignature || DEFAULT_SIGNATURE_DATA_URL);
+      removeSignatureBackground(raw).then(clean => applyCertificateSignatureImageRaw(clean));
+    }
+
+    function applyCertificateSignatureImageRaw(overrideSrc = null) {
       const sigImgEl = document.getElementById('cert-signature-img');
       if (!sigImgEl) return;
 
