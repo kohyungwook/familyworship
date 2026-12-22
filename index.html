@@ -1127,7 +1127,7 @@
       </div>
 
       <div id="certificate-printable" class="w-full max-w-[460px] mx-auto">
-        <img id="cert-preview-img" alt="세 이레 가정예배 수료증" class="w-full h-auto rounded-2xl shadow-[0_20px_50px_rgba(220,90,8,0.16)] select-none" style="aspect-ratio:2/3;background:#FFFFFF" />
+        <img id="cert-preview-img" draggable="false" oncontextmenu="return canSaveCertificate()" alt="세 이레 가정예배 수료증" class="w-full h-auto rounded-2xl shadow-[0_20px_50px_rgba(220,90,8,0.16)] select-none" style="aspect-ratio:2/3;background:#FFFFFF" />
       </div>
       <div class="hidden" aria-hidden="true">
         <p id="cert-family-name"></p>
@@ -1137,12 +1137,13 @@
         <img id="cert-signature-img" src="" alt="" class="hidden" />
       </div>
 
-      <div class="flex flex-col sm:flex-row gap-2 no-print">
+      <p id="cert-locked-note" class="hidden no-print text-center text-[11px] leading-relaxed text-cobalt-muted bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">수료증 저장과 인쇄는 수료한 가정(로그인)과 관리자만 할 수 있습니다.</p>
+      <div id="cert-actions" class="flex flex-col sm:flex-row gap-2 no-print">
         <button onclick="downloadCertificateImage()" class="flex-1 py-2.5 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition-colors">
           <i data-lucide="download" class="w-4 h-4"></i>
           <span>수료증 이미지 저장 (PNG)</span>
         </button>
-        <button onclick="window.print()" class="flex-1 py-2.5 rounded-xl border border-cobalt-border bg-cobalt-accentLight/50 hover:bg-cobalt-accentLight text-cobalt-accent text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
+        <button onclick="printCertificate()" class="flex-1 py-2.5 rounded-xl border border-cobalt-border bg-cobalt-accentLight/50 hover:bg-cobalt-accentLight text-cobalt-accent text-xs font-bold flex items-center justify-center gap-1.5 transition-colors">
           <i data-lucide="printer" class="w-4 h-4"></i>
           <span>인쇄하기</span>
         </button>
@@ -4144,6 +4145,8 @@
       document.getElementById('cert-period').textContent = '인증완료일 : 2027.01.01 ~ 2027.01.21';
       document.getElementById('cert-issue-date').textContent = '2027년 1월 21일';
       applyCertificateSignatureImage(previewSig);
+      certTargetFamilyId = null;
+      updateCertificateSaveUi();
       openModal('modal-certificate');
     }
 
@@ -4360,6 +4363,8 @@
       const [ey, em, ed] = endDateStr.split('-');
       document.getElementById('cert-issue-date').textContent = `${ey}년 ${Number(em)}월 ${Number(ed)}일`;
       applyCertificateSignatureImage();
+      certTargetFamilyId = family.id;
+      updateCertificateSaveUi();
       openModal('modal-certificate');
     }
 
@@ -4561,7 +4566,29 @@
       });
     }
 
+    // 수료증은 명예의 전당에서 누구나 볼 수 있지만, 저장·인쇄는 수료한 가정(본인 로그인)과 관리자만 가능
+    let certTargetFamilyId = null;
+    function canSaveCertificate() {
+      if (isAdminMode) return true;
+      const acc = appState.loggedInAccount;
+      return Boolean(acc && certTargetFamilyId && acc.familyId === certTargetFamilyId);
+    }
+    function updateCertificateSaveUi() {
+      const ok = canSaveCertificate();
+      const actions = document.getElementById('cert-actions');
+      const note = document.getElementById('cert-locked-note');
+      if (actions) actions.classList.toggle('hidden', !ok);
+      if (note) note.classList.toggle('hidden', ok);
+      const img = document.getElementById('cert-preview-img');
+      if (img) img.style.webkitTouchCallout = ok ? '' : 'none';
+    }
+    function printCertificate() {
+      if (!canSaveCertificate()) { showToast('수료한 가정과 관리자만 인쇄할 수 있습니다.'); return; }
+      window.print();
+    }
+
     function downloadCertificateImage() {
+      if (!canSaveCertificate()) { showToast('수료한 가정과 관리자만 저장할 수 있습니다.'); return; }
       const familyName = document.getElementById('cert-family-name').textContent.trim();
       renderCertificateCanvas(1.6, canvas => {
         const link = document.createElement('a');
