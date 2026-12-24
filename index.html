@@ -614,6 +614,13 @@
     .p4-slots .slot.done::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.55)); }
     .p4-slots .slot.done .nm, .p4-slots .slot.done em { z-index: 1; }
     .p4-adm { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; padding: 10px 14px; border-radius: 14px; background: #FEF3C7; }
+    .p4-nt small { display: block; font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--accent); }
+    .p4-day.p4-nt small { color: #FB923C; }
+    .p4-nt h2 { margin-top: 6px; }
+    .p4-nt p { margin: 0 0 8px; font-size: 16px; line-height: 1.85; }
+    .p4-day.p4-nt p { color: #e6e6ec; font-size: 16.5px; }
+    .p4-nta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px dashed rgba(128,128,140,.4); }
+    .p4-nta button { padding: 6px 12px; border-radius: 999px; border: 1px solid rgba(128,128,140,.5); background: transparent; color: inherit; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .p4-adm span { font-size: 12px; font-weight: 800; color: #92400E; } .p4-adm .p4-btn { padding: 7px 14px; font-size: 13px; }
     #p4-modal.edit .bx { max-width: 640px; }
     #p4-modal textarea { resize: vertical; line-height: 1.6; }
@@ -5321,8 +5328,7 @@
           '<p>히브리서는 믿음의 사람들을 길게 소개한 뒤, 그들을 우리를 둘러싼 “허다한 증인들”이라고 부릅니다. 그리고 증인들이 바라보았던 예수님을 바라보라고 합니다.</p>' +
           '<p>이 책에 담긴 열 곳은 우리나라 교회가 시작되고, 고난받고, 이웃을 섬긴 자리입니다. 바다를 건너온 선교사, 백정의 집을 찾아간 의사, 어머니를 업고 갯벌을 건넌 아들, 예배당에서 아이들을 가르친 청년을 만납니다.</p>' +
           '<p>그 자리에 서 보십시오. 훌륭한 사람을 만나는 데서 그치지 않고, 그들이 끝까지 바라본 한 분을 우리 가정도 바라보는 걸음이 되기를 바랍니다.</p></div>';
-        h += '<div class="p4-card p4-day"><small>2027년 3월 20일 토요일</small><h2>함께 보고, 흩어져 찾아갑니다</h2><p>온 교회가 서울 양화진과 정동을 함께 걷습니다. 그날 받은 마음을 품고, 남은 한 해 동안 가정과 개인이 나머지 아홉 곳을 찾아갑니다.</p></div>';
-        h += '<div class="p4-card"><h2 class="p4-h">이 책을 쓰는 법</h2><ol class="p4-how"><li><b>가기 전</b><span>역사를 소리 내어 읽고, 전화로 여는 날을 확인합니다.</span></li><li><b>그곳에서</b><span>약도와 순서를 따라 걷고, 말씀을 함께 읽습니다.</span></li><li><b>다녀와서</b><span>질문을 나누고 기도한 뒤, 다녀온 날을 적습니다.</span></li></ol></div>';
+        h += p4NoticesHtml();
         h += '<h2 class="p4-h2">열 곳의 위치</h2><div class="p4-mapcard"><div id="p4-map">' + p4Map(d) + '</div><ol class="p4-legend">' + S.map(function (s) { return '<li data-go="' + s.n + '"><i>' + s.n + '</i><b>' + p4Esc(s.short) + '</b><span>' + p4Esc(s.region) + '</span></li>'; }).join('') + '</ol></div><p class="p4-note">위치를 보여 주는 개념도입니다. 실제 거리와 축척은 다릅니다. 표지나 목록을 누르면 그 장소로 이동합니다.</p>';
         if (p4Me()) {
         h += '<h2 class="p4-h2">우리 가정의 방문 기록</h2><div class="p4-stamps" id="p4-stamps">' + S.map(function (s) { return p4Stamp(s.n, d[s.n]); }).join('') + '</div>' +
@@ -5343,7 +5349,39 @@
       try { P4S.sess = localStorage.getItem('onp4_team') || ''; } catch (e) {}
       var P4_FULL = 10;
       var P4BASE = JSON.parse(JSON.stringify(P4.sites)), P4PH0 = JSON.parse(JSON.stringify(P4.photos));
-      P4S.over = {};
+      P4S.over = {}; P4S.notices = null;
+      var P4NOTICE0 = [
+        { id: 'n-day', hl: true, label: '2027년 3월 20일 토요일', title: '함께 보고, 흩어져 찾아갑니다', body: '온 교회가 서울 양화진과 정동을 함께 걷습니다. 그날 받은 마음을 품고, 남은 한 해 동안 가정과 개인이 나머지 아홉 곳을 찾아갑니다.' },
+        { id: 'n-how', hl: false, label: '', title: '이 책을 쓰는 법', body: '가기 전|역사를 소리 내어 읽고, 전화로 여는 날을 확인합니다.\n그곳에서|약도와 순서를 따라 걷고, 말씀을 함께 읽습니다.\n다녀와서|질문을 나누고 기도한 뒤, 다녀온 날을 적습니다.' }
+      ];
+      function p4Notices() { return JSON.parse(JSON.stringify(P4S.notices || P4NOTICE0)); }
+      function p4NoticeBody(t) {
+        var out = '', rows = [];
+        function flush() { if (rows.length) { out += '<ol class="p4-how">' + rows.join('') + '</ol>'; rows = []; } }
+        String(t || '').split('\n').forEach(function (ln) {
+          ln = ln.trim(); if (!ln) { flush(); return; }
+          var k = ln.indexOf('|');
+          if (k > 0) rows.push('<li><b>' + p4Esc(ln.slice(0, k).trim()) + '</b><span>' + p4Esc(ln.slice(k + 1).trim()) + '</span></li>');
+          else { flush(); out += '<p>' + p4Esc(ln) + '</p>'; }
+        });
+        flush(); return out;
+      }
+      function p4NoticesHtml() {
+        var L = p4Notices(), adm = p4IsAdmin(), h = '';
+        if (!L.length && !adm) return '';
+        h += '<h2 class="p4-h2">공지사항</h2>';
+        if (adm) h += '<div class="p4-adm"><span>관리자</span><button type="button" class="p4-btn amber" data-p4="noticeedit" data-a="">공지 추가</button>' + (P4S.notices ? '<button type="button" class="p4-btn ghost" data-p4="noticereset">기본 공지로 되돌리기</button>' : '') + '</div>';
+        if (!L.length) h += '<div class="p4-card"><p style="margin:0;color:#6b6b75">등록된 공지가 없습니다.</p></div>';
+        L.forEach(function (n, i) {
+          h += '<div class="p4-card p4-nt' + (n.hl ? ' p4-day' : '') + '">';
+          if (n.label) h += '<small>' + p4Esc(n.label) + '</small>';
+          h += (n.hl ? '<h2>' : '<h2 class="p4-h">') + p4Esc(n.title) + '</h2>' + p4NoticeBody(n.body);
+          if (adm) h += '<div class="p4-nta"><button type="button" data-p4="noticeedit" data-a="' + p4Esc(n.id) + '">수정</button><button type="button" data-p4="noticedel" data-a="' + p4Esc(n.id) + '">삭제</button>' +
+            (i > 0 ? '<button type="button" data-p4="noticemove" data-a="' + p4Esc(n.id) + '" data-b="-1">▲ 위로</button>' : '') + (i < L.length - 1 ? '<button type="button" data-p4="noticemove" data-a="' + p4Esc(n.id) + '" data-b="1">▼ 아래로</button>' : '') + '</div>';
+          h += '</div>';
+        });
+        return h;
+      }
       function p4IsAdmin() { return typeof isAdminMode !== 'undefined' && !!isAdminMode; }
       function p4ApplyOver() {
         P4.sites = P4BASE.map(function (b) {
@@ -5393,8 +5431,8 @@
           p4Refresh();
         }, function (e) { console.warn('순례 가정 구독 대기', e); });
         M.onSnapshot(getPublicColRef('pil_sites'), function (snap) {
-          var o = {}; snap.forEach(function (d) { var v = d.data(); if (v && v.n) o[v.n] = v; });
-          P4S.over = o; p4ApplyOver(); p4Refresh();
+          var o = {}, nn = null; snap.forEach(function (d) { var v = d.data(); if (v && v.id === 'notices') { nn = Array.isArray(v.notices) ? v.notices : null; } else if (v && v.n) o[v.n] = v; });
+          P4S.notices = nn; P4S.over = o; p4ApplyOver(); p4Refresh();
         }, function (e) { console.warn('순례 소개 구독 대기', e); });
         M.onSnapshot(getPublicColRef('pil_posts'), function (snap) {
           var l = []; snap.forEach(function (d) {
@@ -5711,6 +5749,31 @@
           if (msg) msg.textContent = url ? '' : '사진 저장소에 올리지 못해 글 안에 직접 저장합니다. 사진이 많으면 저장이 안 될 수 있습니다.';
         });
       }
+      function p4NoticeEdit(id) {
+        if (!p4IsAdmin()) return;
+        var n = p4Notices().filter(function (q) { return q.id === id; })[0] || { label: '', title: '', body: '', hl: false };
+        var h = '<button type="button" class="cl" data-p4="close" aria-label="닫기">✕</button><h3>' + (id ? '공지 수정' : '공지 추가') + '</h3><p class="sb">관리자 전용 · 저장하면 모든 가정에게 바로 보입니다.</p>' +
+          '<form data-p4form="noticeedit" data-a="' + p4Esc(id || '') + '">' +
+          '<label>작은 제목 (날짜 등, 비워도 됩니다)<input name="label" value="' + p4Esc(n.label) + '"></label>' +
+          '<label>제목<input name="title" value="' + p4Esc(n.title) + '" required></label>' +
+          '<label>내용 (줄을 바꾸면 문단이 나뉩니다. 「굵은 글|설명」 형식으로 쓰면 번호 목록처럼 나옵니다)<textarea name="body" rows="8">' + p4Esc(n.body) + '</textarea></label>' +
+          '<label style="display:flex;gap:8px;align-items:center;flex-direction:row"><input type="checkbox" name="hl" value="1" style="width:auto"' + (n.hl ? ' checked' : '') + '>어두운 배경으로 강조하기</label>' +
+          '<button class="p4-btn wide" type="submit" style="margin-top:14px">저장하기</button></form>';
+        p4ModalOpen(h, 'edit');
+      }
+      async function p4NoticeSave(list, msg) {
+        P4S.notices = list;
+        await p4Write('pil_sites', 'notices', { id: 'notices', notices: list, updatedAt: Date.now() });
+        p4Close(); p4Refresh(); if (msg) p4Toast(msg);
+      }
+      async function p4NoticeSubmit(form) {
+        var id = form.getAttribute('data-a'), fd = new FormData(form), g = function (k) { return String(fd.get(k) || '').trim(); };
+        var item = { id: id || ('n' + Date.now()), label: g('label'), title: g('title'), body: String(fd.get('body') || '').replace(/\s+$/, ''), hl: !!fd.get('hl') };
+        if (!item.title) return;
+        var list = p4Notices(), at = -1; list.forEach(function (q, i) { if (q.id === id) at = i; });
+        if (at >= 0) list[at] = item; else list.unshift(item);
+        await p4NoticeSave(list, '공지가 저장되었습니다.');
+      }
       async function p4SiteSave(form) {
         var n = Number(form.getAttribute('data-a')), fd = new FormData(form); p4SyncCredits();
         var g = function (k) { return String(fd.get(k) || '').trim(); };
@@ -5759,6 +5822,21 @@
           await p4Write('pil_teams', rt.id, rt); p4Toast(rt.name + '의 비밀번호를 바꿨습니다. 해당 가정에 알려 주세요.');
         }
         else if (a === 'siteedit') p4SiteEdit(Number(x));
+        else if (a === 'noticeedit') p4NoticeEdit(x);
+        else if (a === 'noticedel') {
+          if (!p4IsAdmin() || !confirm('이 공지를 삭제할까요?')) return;
+          await p4NoticeSave(p4Notices().filter(function (q) { return q.id !== x; }), '공지를 삭제했습니다.');
+        }
+        else if (a === 'noticemove') {
+          if (!p4IsAdmin()) return;
+          var nl = p4Notices(), ix = -1; nl.forEach(function (q, i) { if (q.id === x) ix = i; });
+          var to = ix + Number(y); if (ix < 0 || to < 0 || to >= nl.length) return;
+          var tmp = nl[ix]; nl[ix] = nl[to]; nl[to] = tmp; await p4NoticeSave(nl, '');
+        }
+        else if (a === 'noticereset') {
+          if (!p4IsAdmin() || !confirm('공지사항을 처음 내용으로 되돌릴까요? 추가·수정한 공지는 사라집니다.')) return;
+          P4S.notices = null; await p4Del('pil_sites', 'notices'); p4Close(); p4Refresh(); p4Toast('기본 공지로 되돌렸습니다.');
+        }
         else if (a === 'sitedelphoto') { p4SyncCredits(); P4S.editPh.splice(Number(x), 1); var bx = document.getElementById('p4e-photos'); if (bx) bx.innerHTML = p4EditPhotosHtml(); }
         else if (a === 'sitereset') {
           if (!p4IsAdmin() || !confirm('이 장소의 소개와 사진을 기본 내용으로 되돌릴까요?')) return;
@@ -5776,6 +5854,7 @@
         var k = form.getAttribute('data-p4form'), fd = new FormData(form);
         if (k === 'upload') return p4SubmitUpload(form);
         if (k === 'siteedit') { if (p4IsAdmin()) return p4SiteSave(form); return; }
+        if (k === 'noticeedit') { if (p4IsAdmin()) return p4NoticeSubmit(form); return; }
         if (k === 'comment') {
           var me = p4Me(), t = String(fd.get('t') || '').trim(); if (!me || !t) return;
           if (!p4Online()) { p4Toast('연결이 되면 댓글을 남길 수 있습니다.'); return; }
