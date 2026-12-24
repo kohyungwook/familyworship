@@ -406,6 +406,276 @@
     @media (max-width: 620px) { .onp-about p { font-size: 16px; line-height: 1.9; } .onp-about p.lead { font-size: 17.5px; } }
     a.project-tag { display: inline-block; text-decoration: none; }
     a.project-tag:hover { text-decoration: underline; }
+
+    /* ===== PROJECT 4 성지순례 ===== */
+    .p4 { max-width: 820px; margin: 0 auto; display: grid; gap: 16px; }
+    .p4-card { padding: clamp(22px,4vw,36px); background: var(--card); border-radius: 26px; }
+    .p4-card h2 { margin: 1.2em 0 .5em; font-size: clamp(20px,2.6vw,24px); font-weight: 700; letter-spacing: -.02em; line-height: 1.35; }
+    .p4-intro p { margin: 0 0 1.1em; font-size: 17px; line-height: 1.95; }
+    .p4-intro p.verse { padding: 14px 18px; border-radius: 14px; background: rgb(var(--accent-rgb) / .08); font-size: 17.5px; font-weight: 700; line-height: 1.75; color: var(--accent); }
+    .p4-intro p.verse span { font-size: 14px; font-weight: 600; opacity: .85; white-space: nowrap; }
+    .p4-intro h2 { margin-top: 1.5em; }
+    .p4-intro p:last-child { margin-bottom: 0; }
+    .p4-day { color: #fff; background: radial-gradient(70% 120% at 100% 0, rgba(220,90,8,.5) 0, transparent 60%), var(--night); }
+    .p4-day small { font-size: 13px; font-weight: 800; letter-spacing: .06em; color: #FB923C; }
+    .p4-day h2 { margin: 6px 0 10px; }
+    .p4-day p { margin: 0; font-size: 16.5px; line-height: 1.85; color: #e6e6ec; }
+    .p4-h { margin: 0 0 14px !important; }
+    .p4-how { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+    .p4-how li { display: flex; gap: 14px; align-items: baseline; font-size: 16px; line-height: 1.75; }
+    .p4-how b { flex: none; width: 64px; color: var(--accent); font-weight: 800; font-size: 14px; }
+    .p4-h2 { margin: 26px 4px 0; font-size: 15px; font-weight: 800; letter-spacing: .04em; color: var(--accent); }
+    .p4-note { margin: -6px 4px 0; font-size: 13.5px; line-height: 1.7; color: rgb(var(--muted-rgb)); }
+    .p4-mapcard { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: center; padding: clamp(16px,3vw,28px); background: var(--card); border-radius: 26px; }
+    #p4-map svg { display: block; width: 100%; height: auto; max-height: 620px; }
+    #p4-map .land { fill: #e3ebe6; stroke: #b9cbc0; stroke-width: 1.5; stroke-linejoin: round; }
+    #p4-map .sea { font-size: 11px; fill: #a3b3ab; letter-spacing: .3em; }
+    #p4-map .dmz { font-size: 10px; fill: #a3b3ab; }
+    #p4-map .lead { stroke: #8d8e9a; stroke-width: 1; }
+    #p4-map .dot { fill: #8d8e9a; }
+    #p4-map .pin { cursor: pointer; outline: none; }
+    #p4-map .pin circle { fill: var(--accent); stroke: #fff; stroke-width: 2.5; }
+    #p4-map .pin.done circle { fill: var(--night); }
+    #p4-map .pin .n { font-size: 12px; font-weight: 800; fill: #fff; }
+    #p4-map .pin .nm { font-size: 11.5px; font-weight: 700; fill: #111216; paint-order: stroke; stroke: #fff; stroke-width: 3px; stroke-linejoin: round; }
+    #p4-map .pin:hover circle, #p4-map .pin:focus-visible circle { stroke: #FB923C; }
+    .p4-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+    .p4-legend li { display: flex; align-items: baseline; gap: 10px; padding: 9px 12px; border-radius: 12px; cursor: pointer; font-size: 14.5px; }
+    .p4-legend li:hover { background: rgb(var(--accent-rgb) / .07); }
+    .p4-legend i { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: #fff; font-style: normal; font-size: 12px; font-weight: 800; align-self: center; }
+    .p4-legend b { flex: none; }
+    .p4-legend span { font-size: 12.5px; color: rgb(var(--muted-rgb)); }
+    @media (max-width: 620px) { .p4-mapcard { grid-template-columns: 1fr; } .p4-legend { grid-template-columns: 1fr 1fr; } .p4-legend span { display: none; } }
+    .p4-stamps { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 10px; }
+    .p4-stamp { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 4px 12px; border: 0; border-radius: 20px; background: var(--card); cursor: pointer; font: inherit; color: inherit; }
+    .p4-stamp i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-style: normal; font-weight: 800; font-size: 16px; color: var(--accent); border: 2px dashed rgb(var(--accent-rgb) / .55); }
+    .p4-stamp b { font-size: 12.5px; font-weight: 700; line-height: 1.3; text-align: center; word-break: keep-all; }
+    .p4-stamp em { font-style: normal; font-size: 11.5px; font-weight: 700; color: rgb(var(--muted-rgb)); }
+    .p4-stamp.done i { background: var(--accent); border-style: solid; border-color: var(--accent); color: #fff; }
+    .p4-stamp.done em { color: var(--accent); }
+    .p4-regions { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 10px; }
+    .p4-regions div { padding: 18px 18px 16px; background: var(--card); border-radius: 20px; }
+    .p4-regions b { display: block; margin-bottom: 6px; font-size: 15px; }
+    .p4-regions span { font-size: 14px; line-height: 1.7; color: rgb(var(--muted-rgb)); }
+    .p4-table { overflow-x: auto; background: var(--card); border-radius: 22px; padding: 6px 8px; }
+    .p4-table table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 520px; }
+    .p4-table th { padding: 12px 10px; text-align: left; font-size: 12.5px; font-weight: 800; color: rgb(var(--muted-rgb)); border-bottom: 1px solid rgba(17,18,22,.1); }
+    .p4-table td { padding: 12px 10px; border-bottom: 1px solid rgba(17,18,22,.06); }
+    .p4-table tr[data-go] { cursor: pointer; }
+    .p4-table tr[data-go]:hover td { background: rgb(var(--accent-rgb) / .06); }
+    .p4-table td:first-child { width: 34px; font-weight: 800; color: var(--accent); }
+    .p4-table tr:last-child td { border-bottom: 0; }
+    .p4-seasons { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+    .p4-seasons div { padding: 18px 20px; background: var(--card); border-radius: 20px; }
+    .p4-seasons small { display: block; font-size: 12px; font-weight: 800; letter-spacing: .04em; color: var(--accent); }
+    .p4-seasons b { display: block; margin: 4px 0 6px; font-size: 16px; }
+    .p4-seasons span { font-size: 14px; line-height: 1.7; color: rgb(var(--muted-rgb)); }
+    .p4-sites { display: grid; gap: 12px; }
+    .p4-site { background: var(--card); border-radius: 24px; overflow: hidden; }
+    .p4-site[open] { box-shadow: inset 0 0 0 2px rgba(var(--accent-rgb), .5); }
+    .p4-site summary { display: flex; align-items: center; gap: 14px; padding: 18px 20px; cursor: pointer; list-style: none; }
+    .p4-site summary::-webkit-details-marker { display: none; }
+    .p4-site .no { flex: none; font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1.5px rgb(var(--accent-rgb) / .7); width: 56px; }
+    .p4-site .tt { flex: 1; min-width: 0; }
+    .p4-site .tt small { display: block; font-size: 12px; font-weight: 800; color: var(--accent); }
+    .p4-site .tt b { display: block; margin: 2px 0; font-size: 19px; letter-spacing: -.02em; line-height: 1.3; }
+    .p4-site .tt em { font-style: normal; font-size: 14px; color: rgb(var(--muted-rgb)); }
+    .p4-site .meta { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+    .p4-site .meta i { font-style: normal; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 999px; background: #ececf0; color: rgb(var(--muted-rgb)); white-space: nowrap; }
+    .p4-site .thumb { flex: none; width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: #e4e4ea; }
+    .p4-site .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p4-photos { display: grid; gap: 8px; margin: 6px 0 20px; }
+    .p4-photos figure { position: relative; margin: 0; overflow: hidden; border-radius: 18px; background: #e4e4ea; aspect-ratio: 16 / 9; }
+    .p4-photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p4-photos figcaption { position: absolute; right: 8px; bottom: 8px; max-width: calc(100% - 16px); padding: 3px 9px; border-radius: 999px; background: rgba(17,18,22,.6); color: #fff; font-size: 11px; line-height: 1.4; }
+    .p4-photos.n2, .p4-photos.n3 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .p4-photos.n3 figure:first-child { grid-column: 1 / -1; }
+    .p4-photos.n4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .p4-photos.n2 figure, .p4-photos.n3 figure:not(:first-child), .p4-photos.n4 figure { aspect-ratio: 4 / 3; }
+    .p4-body { padding: 4px clamp(20px,4vw,32px) 28px; }
+    .p4-body p { margin: 0 0 1em; font-size: 16.5px; line-height: 1.9; }
+    .p4-body p.p4-lead { font-size: 17.5px; font-weight: 700; }
+    .p4-body h3 { margin: 1.8em 0 .7em; font-size: 14px; font-weight: 800; letter-spacing: .04em; color: var(--accent); }
+    .p4-eye { margin: 1.4em 0; padding: 20px 22px; border-radius: 18px; background: rgb(var(--accent-rgb) / .07); }
+    .p4-eye h4 { margin: 0 0 6px; font-size: 14px; font-weight: 800; color: var(--accent); }
+    .p4-eye p { margin: 0 0 .8em; }
+    .p4-eye blockquote { margin: 0; padding-left: 14px; border-left: 3px solid var(--accent); font-size: 16px; font-weight: 700; line-height: 1.8; }
+    .p4-eye cite { display: block; margin-top: 4px; font-style: normal; font-size: 13.5px; font-weight: 600; color: var(--accent); }
+    .p4-body p.p4-bonus { font-size: 14.5px; line-height: 1.75; color: rgb(var(--muted-rgb)); }
+    .p4-bonus b { display: block; font-size: 12.5px; color: var(--ink, #111216); }
+    .p4-gather { margin-bottom: 12px; padding: 14px 18px; border-radius: 14px; background: var(--night); color: #fff; }
+    .p4-gather b { display: block; font-size: 13px; color: #FB923C; margin-bottom: 2px; }
+    .p4-gather span { font-size: 14.5px; line-height: 1.7; }
+    .p4-place { margin-bottom: 12px; padding: 16px 18px; border: 1px solid rgba(17,18,22,.1); border-radius: 16px; }
+    .p4-place h5 { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; }
+    .p4-place dl { margin: 0; display: grid; grid-template-columns: 82px 1fr; gap: 5px 10px; font-size: 14.5px; line-height: 1.65; }
+    .p4-place dt { font-weight: 800; color: rgb(var(--muted-rgb)); }
+    .p4-place dd { margin: 0; word-break: keep-all; overflow-wrap: anywhere; }
+    .p4-body p.p4-sub { margin: 4px 0 10px; font-size: 14px; font-weight: 700; color: rgb(var(--muted-rgb)); }
+    .p4-maps { display: flex; flex-wrap: wrap; gap: 8px; }
+    .p4-maps a { padding: 8px 14px; border-radius: 999px; background: var(--night); color: #fff; font-size: 13px; font-weight: 700; text-decoration: none; }
+    .p4-tour { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+    .p4-tour li { display: flex; gap: 12px; align-items: baseline; padding: 11px 16px; border-radius: 14px; background: #f3f3f6; font-size: 15px; }
+    .p4-tour b { flex: none; min-width: 86px; color: var(--accent); font-weight: 800; }
+    .p4-body p.p4-tip { margin: 12px 0 0; font-size: 14.5px; font-weight: 700; color: #B4470A; }
+    .p4-body p.p4-mem { margin: 12px 0 0; font-size: 15px; line-height: 1.75; }
+    .p4-mem b { display: block; font-size: 13px; color: var(--accent); }
+    .p4-ask { margin: 0; padding: 0; list-style: none; counter-reset: q; display: grid; gap: 10px; }
+    .p4-ask li { position: relative; padding-left: 36px; font-size: 16px; line-height: 1.8; counter-increment: q; }
+    .p4-ask li::before { content: counter(q); position: absolute; left: 0; top: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 12.5px; font-weight: 800; display: grid; place-items: center; }
+    .p4-pray { margin-top: 1.4em; padding: 18px 22px; border-radius: 18px; background: var(--night); color: #fff; }
+    .p4-pray b { font-size: 13px; color: #FB923C; }
+    .p4-body .p4-pray p { margin: 6px 0 0; font-size: 16px; line-height: 1.85; color: #f1f1f5; }
+    .p4-rec { margin-top: 18px; display: grid; grid-template-columns: auto 1fr 1fr; gap: 10px; align-items: end; padding-top: 16px; border-top: 1px dashed rgba(17,18,22,.2); }
+    .p4-rec b { align-self: center; font-size: 13px; color: var(--accent); }
+    .p4-rec label { display: grid; gap: 4px; font-size: 12px; font-weight: 800; color: rgb(var(--muted-rgb)); }
+    .p4-rec input { width: 100%; min-width: 0; padding: 9px 10px; border: 1px solid rgba(17,18,22,.18); border-radius: 10px; font: inherit; font-size: 14.5px; font-weight: 500; color: var(--ink, #111216); background: #fff; }
+    .p4-more { margin: 0; padding: 6px 20px; list-style: none; background: var(--card); border-radius: 22px; }
+    .p4-more li { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 14px 0; border-bottom: 1px solid rgba(17,18,22,.07); font-size: 14.5px; line-height: 1.6; }
+    .p4-more li:last-child { border-bottom: 0; }
+    .p4-more b { flex: none; min-width: 130px; }
+    .p4-more span { flex: 1; min-width: 200px; color: rgb(var(--muted-rgb)); }
+    .p4-more em { font-style: normal; font-weight: 700; color: var(--accent); }
+    .p4-check { padding: 18px 22px; border-radius: 18px; background: rgb(var(--accent-rgb) / .08); font-size: 14.5px; line-height: 1.75; }
+    .p4-check b { display: block; margin-bottom: 2px; color: var(--accent); }
+    @media (max-width: 620px) {
+      .p4-stamps { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 6px; }
+      .p4-stamp { padding: 10px 2px 9px; border-radius: 14px; }
+      .p4-stamp i { width: 32px; height: 32px; font-size: 14px; }
+      .p4-stamp b { font-size: 10.5px; } .p4-stamp em { font-size: 10px; }
+      .p4-regions, .p4-seasons { grid-template-columns: 1fr; }
+      .p4-site summary { padding: 16px 14px; gap: 10px; }
+      .p4-site .no { font-size: 30px; width: 40px; }
+      .p4-site .tt b { font-size: 17px; }
+      .p4-site .meta { display: none; }
+      .p4-site .thumb { width: 52px; height: 52px; border-radius: 12px; }
+      .p4-body p { font-size: 16px; }
+      .p4-place dl { grid-template-columns: 62px 1fr; }
+      .p4-rec { grid-template-columns: 1fr 1fr; } .p4-rec b { grid-column: 1 / -1; }
+      .p4-more b { min-width: 100%; }
+    }
+
+    /* ===== PROJECT 4 인증 기능 ===== */
+    #p4-auth-area { display: none; align-items: center; gap: 8px; color: #fff; }
+    body[data-p4="1"] #p4-auth-area { display: flex; }
+    body[data-p4="1"] #header-auth-area { display: none !important; }
+    .p4a-name { font-size: 13px; font-weight: 700; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .p4a-btn { padding: 9px 16px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+    .p4a-btn.ghost { background: rgba(255,255,255,.14); }
+    .p4-tabs { display: flex; gap: 6px; padding: 5px; background: var(--card); border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
+    .p4-tabs::-webkit-scrollbar { display: none; }
+    .p4-tabs button { flex: 1 1 auto; padding: 11px 14px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 14.5px; font-weight: 700; color: rgb(var(--muted-rgb)); white-space: nowrap; cursor: pointer; }
+    .p4-tabs button.on { background: var(--night); color: #fff; }
+    .p4-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: none; }
+    .p4-btn.ghost { background: #ececf0; color: var(--ink, #111216); }
+    .p4-btn.amber { background: #D97706; }
+    .p4-btn.wide { width: 100%; padding: 13px; margin-top: 6px; }
+    .p4-btn:disabled { opacity: .6; cursor: default; }
+    .p4-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+    .p4-head h2 { margin: 0; font-size: 22px; letter-spacing: -.02em; }
+    .p4-head p { margin: 4px 0 0; font-size: 14px; color: rgb(var(--muted-rgb)); }
+    .p4-chips { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+    .p4-chips::-webkit-scrollbar { display: none; }
+    .p4-chips button { flex: none; padding: 7px 13px; border: 0; border-radius: 999px; background: var(--card); font: inherit; font-size: 13px; font-weight: 700; color: rgb(var(--muted-rgb)); cursor: pointer; }
+    .p4-chips button.on { background: var(--accent); color: #fff; }
+    .p4-empty { display: grid; gap: 8px; justify-items: center; padding: 44px 20px; background: var(--card); border-radius: 24px; text-align: center; }
+    .p4-empty b { font-size: 17px; } .p4-empty span { font-size: 14.5px; line-height: 1.7; color: rgb(var(--muted-rgb)); max-width: 420px; }
+    .p4-empty .p4-btn { margin-top: 8px; }
+    .p4-pgrid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+    .p4-pc { background: var(--card); border-radius: 20px; overflow: hidden; cursor: pointer; display: flex; flex-direction: column; }
+    .p4-pc .ph { position: relative; aspect-ratio: 4 / 3; background: #e4e4ea; }
+    .p4-pc .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .p4-pc .bd { position: absolute; left: 8px; top: 8px; padding: 3px 10px; border-radius: 999px; background: rgba(17,18,22,.68); color: #fff; font-size: 11.5px; font-weight: 800; }
+    .p4-pc .in { padding: 12px 14px 12px; display: grid; gap: 6px; }
+    .p4-pc .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+    .p4-pc .top b { font-size: 14.5px; } .p4-pc .top small { font-size: 12px; color: rgb(var(--muted-rgb)); }
+    .p4-pc p { margin: 0; font-size: 13.5px; line-height: 1.6; color: #3d3e48; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .p4-pc .ft { display: flex; align-items: center; gap: 10px; font-size: 12.5px; color: rgb(var(--muted-rgb)); }
+    .lk { padding: 3px 10px; border: 1px solid rgba(17,18,22,.14); border-radius: 999px; background: #fff; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; color: rgb(var(--muted-rgb)); }
+    .lk.on { color: var(--accent); border-color: var(--accent); }
+    .p4-more-btn { margin: 4px auto 0; padding: 12px 28px; border: 0; border-radius: 999px; background: var(--card); font: inherit; font-weight: 800; cursor: pointer; }
+    .p4-mehead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .p4-mehead small { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: .05em; }
+    .p4-mehead h2 { margin: 2px 0 4px !important; } .p4-mehead p { margin: 0; font-size: 14px; color: rgb(var(--muted-rgb)); }
+    .p4-mehead .ring { flex: none; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; background: var(--night); color: #fff; text-align: center; line-height: 1.1; }
+    .p4-mehead .ring b { font-size: 28px; } .p4-mehead .ring span { font-size: 11.5px; color: #c7c8d1; margin-top: -14px; }
+    .p4-congrats { padding: 16px 20px; border-radius: 18px; background: rgb(var(--accent-rgb) / .1); display: grid; gap: 2px; }
+    .p4-congrats b { color: var(--accent); } .p4-congrats span { font-size: 14px; }
+    .p4-slots { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 8px; }
+    .p4-slots .slot { position: relative; aspect-ratio: 1; border: 2px dashed rgb(var(--accent-rgb) / .45); border-radius: 18px; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; overflow: hidden; font: inherit; color: inherit; cursor: pointer; padding: 4px; }
+    .p4-slots .slot i { font-style: normal; font-size: 22px; font-weight: 800; color: var(--accent); }
+    .p4-slots .slot .nm { font-size: 12px; font-weight: 700; text-align: center; }
+    .p4-slots .slot em { font-style: normal; font-size: 11px; color: rgb(var(--muted-rgb)); }
+    .p4-slots .slot.done { border: 0; }
+    .p4-slots .slot.done img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .p4-slots .slot.done .nm, .p4-slots .slot.done em { position: relative; color: #fff; text-shadow: 0 1px 4px rgba(0,0,0,.7); }
+    .p4-slots .slot.done::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgba(0,0,0,.55)); }
+    .p4-slots .slot.done .nm, .p4-slots .slot.done em { z-index: 1; }
+    .p4-adm { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; padding: 10px 14px; border-radius: 14px; background: #FEF3C7; }
+    .p4-adm span { font-size: 12px; font-weight: 800; color: #92400E; } .p4-adm .p4-btn { padding: 7px 14px; font-size: 13px; }
+    #p4-modal.edit .bx { max-width: 640px; }
+    #p4-modal textarea { resize: vertical; line-height: 1.6; }
+    .p4e-photos { display: grid; gap: 8px; }
+    .p4e-photos .eph { display: grid; grid-template-columns: 96px 1fr 34px; gap: 8px; align-items: center; }
+    .p4e-photos .eph img { width: 96px; height: 54px; object-fit: cover; border-radius: 8px; background: #e4e4ea; }
+    .p4e-photos .eph button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: #fee2e2; color: #b4232a; cursor: pointer; }
+    .p4-addph { display: grid !important; place-items: center; padding: 14px; border: 2px dashed rgb(var(--accent-rgb) / .5); border-radius: 14px; color: var(--accent) !important; font-size: 14px !important; cursor: pointer; }
+    .p4-hallhead { color: #fff; background: radial-gradient(70% 130% at 100% 0, rgba(220,90,8,.55) 0, transparent 60%), var(--night); }
+    .p4-hallhead small { font-size: 12px; font-weight: 800; letter-spacing: .12em; color: #FB923C; }
+    .p4-hallhead h2 { margin: 4px 0 6px !important; font-size: 28px; } .p4-hallhead p { margin: 0 0 18px; color: #d7d8e0; font-size: 15px; }
+    .p4-hallhead .st { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .p4-hallhead .st div { padding: 12px; border-radius: 14px; background: rgba(255,255,255,.1); text-align: center; }
+    .p4-hallhead .st b { display: block; font-size: 24px; } .p4-hallhead .st span { font-size: 12px; color: #c7c8d1; }
+    .p4-hall { display: grid; gap: 10px; }
+    .p4-hf { position: relative; display: grid; grid-template-columns: 46px 1fr; gap: 6px 14px; padding: 18px; background: var(--card); border-radius: 22px; box-shadow: inset 0 0 0 2px rgba(var(--accent-rgb), .35); }
+    .p4-hf .rk { grid-row: span 2; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: #fff; font-weight: 800; font-size: 18px; }
+    .p4-hf .tx b { display: block; font-size: 18px; } .p4-hf .tx span { display: block; font-size: 13.5px; color: rgb(var(--muted-rgb)); margin: 2px 0; } .p4-hf .tx small { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+    .p4-hf .th { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .p4-hf .th img { flex: none; width: 54px; height: 54px; border-radius: 10px; object-fit: cover; cursor: pointer; }
+    .p4-going { display: grid; gap: 8px; }
+    .p4-going > div { display: grid; grid-template-columns: 1fr 120px 52px auto; gap: 12px; align-items: center; padding: 12px 18px; background: var(--card); border-radius: 16px; font-size: 14.5px; }
+    .p4-going .bar { height: 8px; border-radius: 8px; background: #e4e4ea; overflow: hidden; } .p4-going .bar i { display: block; height: 100%; background: var(--accent); }
+    .p4-going span { font-size: 13px; font-weight: 700; color: rgb(var(--muted-rgb)); text-align: right; }
+    .p4-x { border: 0; background: transparent; color: #b4232a; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; padding: 4px 6px; }
+    .p4-xs { display: flex; gap: 4px; }
+    .p4-hf .p4-xs { position: absolute; right: 8px; top: 8px; }
+    .p4-rec2 { margin-top: 18px; padding-top: 16px; border-top: 1px dashed rgba(17,18,22,.2); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .p4-rec2 span { flex: 1 1 200px; font-size: 14.5px; } .p4-rec2 b { color: var(--accent); }
+    #p4-modal { display: none; }
+    #p4-modal.on { display: flex; position: fixed; inset: 0; z-index: 90; align-items: center; justify-content: center; padding: 16px; }
+    #p4-modal .bk { position: absolute; inset: 0; background: rgba(10,10,14,.6); }
+    #p4-modal .bx { position: relative; width: 100%; max-width: 440px; max-height: 92vh; overflow-y: auto; padding: 24px; background: #fff; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.3); }
+    #p4-modal.detail .bx { max-width: 560px; padding: 0 0 22px; }
+    #p4-modal .cl { position: absolute; right: 12px; top: 12px; z-index: 2; width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(17,18,22,.08); font-size: 14px; cursor: pointer; }
+    #p4-modal.detail .cl { background: rgba(17,18,22,.55); color: #fff; }
+    #p4-modal h3 { margin: 0 0 2px; font-size: 19px; } #p4-modal .sb { margin: 0 0 14px; font-size: 13.5px; color: rgb(var(--muted-rgb)); }
+    #p4-modal label { display: grid; gap: 5px; margin-top: 12px; font-size: 12.5px; font-weight: 800; color: rgb(var(--muted-rgb)); }
+    #p4-modal input, #p4-modal select, #p4-modal textarea { width: 100%; padding: 11px 12px; border: 1px solid rgba(17,18,22,.18); border-radius: 12px; font: inherit; font-size: 15px; font-weight: 500; color: var(--ink, #111216); background: #fff; }
+    #p4-modal .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #p4-modal .ph { display: grid; place-items: center; min-height: 150px; border: 2px dashed rgb(var(--accent-rgb) / .5); border-radius: 16px; background: rgb(var(--accent-rgb) / .05); color: var(--accent); font-size: 14px; cursor: pointer; overflow: hidden; }
+    #p4-modal .ph img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    #p4-modal .p4-seg { display: flex; gap: 4px; padding: 4px; background: #ececf0; border-radius: 999px; }
+    #p4-modal .p4-seg button { flex: 1; padding: 9px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 13.5px; font-weight: 800; color: rgb(var(--muted-rgb)); cursor: pointer; }
+    #p4-modal .p4-seg button.on { background: #fff; color: var(--ink, #111216); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+    #p4-modal .big { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 26px 26px 0 0; background: #e4e4ea; }
+    #p4-modal .meta, #p4-modal .nt, #p4-modal .act, #p4-modal h4, #p4-modal .cm, #p4-modal .cf, #p4-modal > .bx > .p4-note { margin-left: 22px; margin-right: 22px; }
+    #p4-modal .meta { display: grid; gap: 2px; margin-top: 16px; } #p4-modal .meta b { font-size: 17px; } #p4-modal .meta small { font-size: 13px; color: rgb(var(--muted-rgb)); }
+    #p4-modal .bd2 { justify-self: start; padding: 3px 10px; border-radius: 999px; background: rgb(var(--accent-rgb) / .12); color: var(--accent); font-size: 12px; font-weight: 800; }
+    #p4-modal .nt { margin-top: 12px; margin-bottom: 0; font-size: 15.5px; line-height: 1.8; white-space: pre-wrap; }
+    #p4-modal .act { display: flex; gap: 8px; margin-top: 14px; } #p4-modal .act button:not(.lk) { padding: 4px 12px; border: 1px solid rgba(17,18,22,.14); border-radius: 999px; background: #fff; font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; } #p4-modal .act .dn { color: #b4232a; }
+    #p4-modal h4 { margin-top: 20px; margin-bottom: 8px; font-size: 14px; }
+    #p4-modal .cm { display: grid; gap: 10px; } #p4-modal .c { display: grid; gap: 2px; font-size: 14.5px; line-height: 1.6; padding: 10px 12px; border-radius: 12px; background: #f3f3f6; }
+    #p4-modal .c em { font-style: normal; font-size: 11.5px; color: rgb(var(--muted-rgb)); }
+    #p4-modal .ca { display: flex; gap: 10px; } #p4-modal .ca button { border: 0; background: none; padding: 0; font: inherit; font-size: 12px; font-weight: 700; color: rgb(var(--muted-rgb)); cursor: pointer; }
+    #p4-modal .cf { display: flex; gap: 8px; margin-top: 12px; align-items: flex-end; } #p4-modal .cf textarea { flex: 1; resize: none; }
+    @media (max-width: 760px) { .p4-pgrid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+    @media (max-width: 620px) {
+      .p4-pgrid { gap: 8px; } .p4-pc .in { padding: 10px; } .p4-pc .top { flex-direction: column; gap: 0; }
+      .p4-slots { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 5px; } .p4-slots .slot { border-radius: 12px; } .p4-slots .slot i { font-size: 16px; } .p4-slots .slot .nm { font-size: 9.5px; } .p4-slots .slot em { font-size: 9px; }
+      .p4-going > div { grid-template-columns: 1fr 70px 42px; } .p4-going .p4-xs { grid-column: 1 / -1; justify-self: end; }
+      .p4a-name { display: none; } .p4-head { flex-wrap: wrap; } .p4-head .p4-btn { width: 100%; }
+      #p4-modal .two { grid-template-columns: 1fr; }
+    }
     @media (max-width: 620px) {
       .onp-grid { grid-template-columns: 1fr; }
       .onp-card { min-height: 190px; padding: 22px 20px 18px; }
@@ -425,6 +695,7 @@
           </div>
         <span class="mark">꿈꾸는교회</span>
       </div>
+      <div id="p4-auth-area"></div>
       <div id="header-auth-area" class="shrink-0 flex items-center gap-1.5">
           <button onclick="openAccountLoginModal()" class="flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-4 py-2.5 rounded-full text-xs font-bold transition-colors">
             <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
@@ -449,6 +720,7 @@
           <p class="onp-year" id="onp-sub-tag">ON. Project 2</p>
           <h1 id="onp-sub-title" style="font-size:clamp(40px,7vw,72px)">성경통독</h1>
           <p class="onp-theme" id="onp-sub-desc"></p>
+          <div class="chips" id="onp-sub-chips" style="margin-top:16px"></div>
         </div>
       </div>
     </header>
@@ -869,6 +1141,25 @@
   <!-- ========================================================= -->
   <!-- 모달 2: 가정 계정 로그인 및 시작 등록 모달                -->
   <!-- ========================================================= -->
+  <!-- 비밀번호 찾기 (세 이레 가정예배) -->
+  <div id="modal-pin-reset" style="z-index:70" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-1">
+        <h3 class="text-base font-bold text-cobalt-ink">비밀번호 찾기</h3>
+        <button type="button" onclick="closeModal('modal-pin-reset')" aria-label="닫기" class="p-1.5 rounded-lg text-cobalt-muted hover:bg-slate-100"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <p class="text-xs text-cobalt-muted leading-relaxed mb-3">등록할 때 적은 <strong>대표자 이름</strong>과 <strong>가족 구성원</strong>을 그대로 입력하면 새 비밀번호를 정할 수 있습니다. 기억나지 않으면 교회 담당자에게 문의해 주세요.</p>
+      <form onsubmit="handlePinReset(event)" class="space-y-2.5">
+        <select id="pr-family" required class="w-full px-3 py-2.5 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50"></select>
+        <input type="text" id="pr-rep" required placeholder="대표자 이름" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50" />
+        <input type="text" id="pr-members" required placeholder="가족 구성원 (등록한 대로)" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50" />
+        <input type="password" id="pr-pin" required maxlength="4" inputmode="numeric" pattern="\d{4}" placeholder="새 비밀번호 (숫자 4자리)" autocomplete="off" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50" />
+        <input type="password" id="pr-pin2" required maxlength="4" inputmode="numeric" pattern="\d{4}" placeholder="새 비밀번호 확인" autocomplete="off" class="w-full px-3.5 py-2.5 text-xs rounded-xl border border-slate-200 bg-slate-50" />
+        <button type="submit" class="w-full py-3 rounded-full bg-cobalt-accent hover:bg-cobalt-accentHover text-white text-xs sm:text-sm font-bold">새 비밀번호로 바꾸기</button>
+      </form>
+    </div>
+  </div>
+
   <div id="modal-account-login" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-cobalt-bg rounded-3xl max-w-md w-full shadow-2xl max-h-[92vh] overflow-y-auto">
       <!-- 상단: 메인 히어로와 같은 어두운 헤더 -->
@@ -897,6 +1188,9 @@
           <p class="text-xs text-cobalt-muted">진행 중인 가정을 선택하신 후 4자리 비밀번호를 입력해 주세요.</p>
 
           <div id="quick-account-list" class="space-y-2 max-h-44 overflow-y-auto pr-1"></div>
+          <div class="text-right">
+            <button type="button" onclick="openPinResetModal()" class="text-[11px] font-bold text-cobalt-muted hover:text-cobalt-accent underline underline-offset-2">비밀번호를 잊으셨나요?</button>
+          </div>
 
           <!-- 비밀번호 입력 폼 -->
           <form id="quick-pin-form" onsubmit="handleQuickPinSubmit(event)" class="hidden p-3.5 rounded-2xl bg-cobalt-bg space-y-2.5">
@@ -2604,6 +2898,20 @@
       const listEl = document.getElementById('all-feed-list');
       if (!listEl) return;
 
+      if (!appState.loggedInAccount && !isAdminMode) {
+        listEl.innerHTML = `
+          <div class="card p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-full bg-cobalt-accentLight text-cobalt-accent flex items-center justify-center mx-auto">
+              <i data-lucide="lock" class="w-6 h-6"></i>
+            </div>
+            <p class="text-sm font-bold text-cobalt-ink">로그인하면 전체 피드를 볼 수 있습니다</p>
+            <p class="text-xs text-cobalt-muted leading-relaxed">참여 가정의 인증 사진과 나눔은 로그인한 가족에게만 공개됩니다.</p>
+            <button type="button" onclick="openAccountLoginModal()" class="inline-flex items-center gap-1.5 bg-cobalt-accent hover:bg-cobalt-accentHover text-white px-5 py-2.5 rounded-full text-xs font-bold">로그인 · 가정 등록</button>
+          </div>
+        `;
+        return;
+      }
+
       if (appState.posts.length === 0) {
         listEl.innerHTML = `
           <div class="card p-10 text-center  space-y-2">
@@ -3032,6 +3340,7 @@
                     <p class="text-[10.5px] text-cobalt-muted truncate">가족구성원: ${fam.members || fam.representative || '-'} · 시작: ${fam.startDate}</p>
                   </div>
                 </div>
+                <button type="button" onclick="adminResetFamilyPin('${fam.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-bold">비번 재설정</button>
                 <button type="button" onclick="openDeleteFamilyModal('${fam.id}')" class="shrink-0 px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white text-[11px] font-bold transition-colors">
                   삭제
                 </button>
@@ -3370,6 +3679,62 @@
     function cancelQuickPin() {
       selectedQuickFamilyId = null;
       document.getElementById('quick-pin-form')?.classList.add('hidden');
+    }
+
+    // ===== 비밀번호 찾기 (이름 + 가족 구성원 확인) =====
+    function prNorm(v) { return String(v || '').replace(/[\s,，、·.\/]+/g, '').toLowerCase(); }
+    function prLocked(key) {
+      try { const o = JSON.parse(localStorage.getItem(key) || '{}'); return o.until && Date.now() < o.until ? Math.ceil((o.until - Date.now()) / 60000) : 0; } catch (e) { return 0; }
+    }
+    function prFail(key) {
+      try {
+        const o = JSON.parse(localStorage.getItem(key) || '{}'); o.n = (o.n || 0) + 1;
+        if (o.n >= 5) { o.until = Date.now() + 10 * 60000; o.n = 0; }
+        localStorage.setItem(key, JSON.stringify(o));
+      } catch (e) {}
+    }
+    function openPinResetModal() {
+      const sel = document.getElementById('pr-family');
+      sel.innerHTML = appState.families.map(f => `<option value="${f.id}"${f.id === selectedQuickFamilyId ? ' selected' : ''}>${escapeCommentHtml(f.name)}</option>`).join('');
+      ['pr-rep', 'pr-members', 'pr-pin', 'pr-pin2'].forEach(id => { document.getElementById(id).value = ''; });
+      if (!appState.families.length) { showToast('등록된 가정이 없습니다.'); return; }
+      openModal('modal-pin-reset');
+    }
+    async function handlePinReset(e) {
+      e.preventDefault();
+      const wait = prLocked('onp_pr_lock_p1');
+      if (wait) { showToast(`시도 횟수가 많습니다. ${wait}분 뒤에 다시 해 주세요.`); return; }
+      const fam = appState.families.find(f => f.id === document.getElementById('pr-family').value);
+      if (!fam) return;
+      const rep = prNorm(document.getElementById('pr-rep').value);
+      const mem = prNorm(document.getElementById('pr-members').value);
+      const pin = document.getElementById('pr-pin').value.trim();
+      const pin2 = document.getElementById('pr-pin2').value.trim();
+      if (!/^\d{4}$/.test(pin)) { showToast('새 비밀번호는 숫자 4자리입니다.'); return; }
+      if (pin !== pin2) { showToast('새 비밀번호 확인이 일치하지 않습니다.'); return; }
+      const famRep = prNorm(fam.representative) || prNorm(String(fam.name || '').replace(/\s*가정$/, ''));
+      const famMem = prNorm(fam.members);
+      if (!rep || !mem || rep !== famRep || (famMem && mem !== famMem)) {
+        prFail('onp_pr_lock_p1');
+        showToast('등록한 정보와 일치하지 않습니다. 이름과 가족 구성원을 다시 확인해 주세요.');
+        return;
+      }
+      fam.pinHash = await hashSecret(pin);
+      await saveFamilyToFirestore(fam);
+      closeModal('modal-pin-reset');
+      showToast('비밀번호가 바뀌었습니다. 새 비밀번호로 로그인해 주세요.');
+    }
+    // 관리자: 가정 비밀번호 재설정
+    async function adminResetFamilyPin(familyId) {
+      if (!isAdminMode) return;
+      const fam = appState.families.find(f => f.id === familyId);
+      if (!fam) return;
+      const v = prompt(`${fam.name}의 새 비밀번호(숫자 4자리)를 입력하세요.`, '');
+      if (v === null) return;
+      if (!/^\d{4}$/.test(v.trim())) { showToast('숫자 4자리로 입력해 주세요.'); return; }
+      fam.pinHash = await hashSecret(v.trim());
+      await saveFamilyToFirestore(fam);
+      showToast(`${fam.name}의 비밀번호를 바꿨습니다. 해당 가정에 알려 주세요.`);
     }
 
     async function handleQuickPinSubmit(e) {
@@ -4690,7 +5055,7 @@
         { n: 1, short: '가정예배', title: '세 이레 가정예배', desc: '21일, 매일 가정의 제단을 쌓습니다', live: true },
         { n: 2, short: '성경통독', title: '성경통독', desc: '말씀을 처음부터 끝까지 함께 읽습니다' },
         { n: 3, short: '사순절 묵상', title: '청년부 사순절 묵상', desc: '청년부와 함께 사순절을 묵상으로 걷습니다' },
-        { n: 4, short: '성지순례', title: '국내 기독교 성지순례', desc: '믿음의 선배들이 걸어간 길을 따라갑니다' }
+        { n: 4, short: '성지순례', title: '국내 기독교 성지순례', desc: '예수를 바라보는 걸음 · 믿음의 선배들을 따라 걷는 우리나라 선교 역사 유적지 열 곳', live: true }
       ];
       var ABOUT_HTML = `
         <div class="onp-about">
@@ -4712,6 +5077,776 @@
         </div>
         <div class="onp-plist">__LIST__</div>`;
       var PLACEHOLDER_HTML = '<div class="onp-box"><b>준비 중입니다</b><span>세부 안내와 참여 방법이 정해지면 이곳에 올라옵니다.</span></div>';
+      // ===== PROJECT 4: 국내 기독교 성지순례 (예수를 바라보는 걸음) =====
+      var P4 = {
+        sites: [
+          { n:1, region:'서울 마포구·중구', who:'온 교회가 함께', title:'서울 투어: 양화진과 정동', sub:'이 땅에 심긴 한 알의 밀', when:'하루', days:'3월 20일(토)', book:'교회에서 안내', short:'서울 투어',
+            lead:'한국 개신교 선교가 뿌리내린 두 자리입니다. 정동에서 교회와 학교가 시작되었고, 양화진에는 그 일을 하다 떠난 이들이 잠들어 있습니다.',
+            story:['1885년 정동, 선교사 아펜젤러는 방 두 칸을 터서 교실을 만들었습니다. 첫 학생은 두 명이었습니다. 이 교실이 배재학당이 되었고, 1897년에는 붉은 벽돌 예배당이 봉헌되었습니다.','1890년 7월, 제중원 의사 헤론이 이질로 세상을 떠났습니다. 그가 묻힌 한강 가 언덕이 양화진 묘원의 시작입니다. 지금은 열다섯 나라에서 온 400여 명이 잠들어 있습니다. 언더우드 가족과 헐버트, 백정과 함께 예배한 무어 선교사도 이곳에 있습니다.'],
+            eye:'한 알의 밀은 땅속에서 보이지 않게 됩니다. 우리가 오늘 드리는 예배는 이 낯선 이름들이 먼저 심긴 자리에서 자라났습니다.',
+            verse:'한 알의 밀이 땅에 떨어져 죽지 아니하면 한 알 그대로 있고 죽으면 많은 열매를 맺느니라', ref:'요한복음 12:24',
+            bonus:'드라마 ‘제중원’의 배경이 된 병원에서 헤론이 일했습니다. ‘100일의 거짓말’ 속 저택의 모티프인 딜쿠샤의 주인 테일러도 양화진에 묻혀 있습니다.',
+            gather:true, subway:'양화진은 합정역 7번 출구에서, 정동은 시청역 2번 출구에서 걸어갑니다',
+            places:[{name:'양화진외국인선교사묘원', rows:[['시간','토요일은 10:00~15:00, 안내 예약자만 입장. 주일은 쉼'],['문의','02-332-9174'],['주소','서울 마포구 양화진길 46']]},
+                    {name:'정동제일교회·배재학당역사박물관', rows:[['시간','박물관 화~토 10:00~17:00 (입장 16:30까지), 무료. 교회는 외관 중심'],['문의','박물관 02-319-5578 / 교회 02-753-0001'],['주소','서울 중구 서소문로11길 19 (박물관), 서울 중구 정동길 46 (교회)']]}],
+            tour:[['오전, 90분','양화진 안내와 참배'],['약 1시간 40분','이동과 점심'],['오후, 2~3시간','정동길과 배재학당']],
+            tip:'걷는 시간이 깁니다. 편한 신발을 신고, 묘원에서는 아이와 조용히 걸어 주세요.',
+            memory:['정동전망대','13층에서 덕수궁과 정동을 내려다보며 함께 사진을 남깁니다. 토요일은 09시부터, 무료.'],
+            ask:['가장 오래 머문 묘비는 누구의 것이었나요? 왜 그 앞에 섰나요?','우리 가정은 어디를 가장 먼저 찾아가 볼까요? 날짜도 정해 봅시다.'],
+            prayer:'먼저 심긴 이들의 믿음을 기억하며, 우리도 있는 자리에서 한 알의 밀로 살게 하옵소서.', map:['양화진외국인선교사묘원','정동제일교회'] },
+          { n:2, region:'서울 종로구·서대문구', title:'제중원 길', sub:'병을 고치며 연 복음의 길', when:'2시간 30분', days:'월~토', book:'필요 없음', short:'제중원 길',
+            lead:'1885년 문을 연 제중원은 우리나라 첫 서양식 병원입니다. 전도가 자유롭지 않던 때에 선교사들은 이곳에서 사람을 고치며 선교의 문을 열었습니다.',
+            story:['제중원은 의사 알렌의 건의로 재동에서 시작해 구리개로 옮겼고, 1904년 남대문 밖 세브란스병원으로 이어졌습니다.','1894년 무렵, 임금을 진료하던 의사 에비슨은 앓아누운 백정 박성춘을 찾아가 고쳤습니다. 그가 교회에 나오자 양반 교인들은 내보내라고 했지만, 무어 선교사는 따르지 않았습니다. 박성춘은 훗날 승동교회 장로가 되었고, 아들 박서양은 우리나라 첫 의사들 가운데 한 사람이 되었습니다. 승동교회는 1919년 학생 대표들이 만세운동을 준비한 곳이기도 합니다.'],
+            eye:'임금의 몸을 살피던 손이 백정의 몸도 살폈습니다. 교회는 신분의 벽 앞에서 흔들렸지만, 복음은 그 벽을 넘었습니다.',
+            verse:'우리 주 예수 그리스도에 대한 믿음을 너희가 가졌으니 사람을 차별하여 대하지 말라', ref:'야고보서 2:1',
+            bonus:'드라마 ‘제중원’(2010)의 주인공 황정은 박서양을 모델로 한 가상 인물입니다. 영화 ‘YMCA 야구단’(2002)의 실제 창단자는 선교사 질레트입니다.',
+            subway:'종로 편은 3호선 안국역에서, 신촌 편은 2호선 신촌역에서 시작',
+            places:[{name:'종로 편 (1시간 30분)', rows:[['재동 제중원 터','표석. 헌법재판소 안 백송 아래 (북촌로 15). 평일 방문을 권하며, 주말 출입은 미리 확인'],['승동교회','외관 중심, 내부는 전화 확인. 02-732-2341 (인사동길 7-1)'],['서울YMCA','1903년 시작된 기독교청년회. 회관 출입구에 1907년 정초석 글씨가 남아 있음 (종로 69)']]},
+                    {name:'신촌 편 (1시간): 연세대 광혜원·언더우드가기념관', rows:[['시간','월~토 09:30~17:00 (입장 16:30까지)'],['휴관','주일, 공휴일'],['안내','museum.yonsei.ac.kr / 서울 서대문구 연세로 50']]}],
+            tour:[['20분','재동 제중원 터'],['30분','승동교회'],['10분','서울YMCA'],['60분','따로 가는 연세대']],
+            tip:'두 편을 다른 날에 나누어 가도 좋습니다. 토요일이면 연세대 기념관도 볼 수 있습니다.',
+            memory:['인사동 쌈지길','빙빙 돌아 오르는 공예 골목에서 오늘을 기억할 작은 물건 하나를 고릅니다.'],
+            ask:['내가 그 교회의 교인이었다면 박성춘 곁에 앉았을까요?','우리 가정이 먼저 찾아가 돌볼 이웃은 누구인가요?'],
+            prayer:'사람을 차별하지 않으시는 주님, 우리도 주님의 눈으로 이웃을 보게 하옵소서.', map:['재동 제중원 터','연세대학교 언더우드기념관'] },
+          { n:3, region:'서울 종로구·서대문구', title:'딜쿠샤·서대문형무소', sub:'진실을 세상에 알린 붉은 집', when:'2시간', days:'화~일', book:'필요 없음', short:'딜쿠샤·형무소',
+            lead:'3·1운동 소식이 세계로 나간 집과, 만세를 부른 기독교인들이 갇혔던 감옥이 한 동네에 있습니다.',
+            story:['1919년 2월 28일, 세브란스 병원에서 앨버트 테일러의 아들이 태어났습니다. 그 무렵 병원에는 독립선언서가 숨겨져 있었습니다. AP 통신원이던 테일러는 이 선언서를 세계에 전했고, 제암리 학살도 알렸습니다.','부부가 지은 집 딜쿠샤는 ‘기쁜 마음’이라는 뜻입니다. 정초석에는 시편 127편 1절이 새겨졌습니다. 1942년 가족은 이 땅에서 추방되었습니다. 가까운 서대문형무소에는 정동제일교회에 다니던 유관순이 갇혔던 여옥사 8호실이 있습니다.'],
+            eye:'테일러는 선교사가 아니라 사업가이자 통신원이었습니다. 하나님은 자기 자리에서 진실을 외면하지 않은 한 사람의 일도 사용하셨습니다.',
+            verse:'여호와께서 집을 세우지 아니하시면 세우는 자의 수고가 헛되며', ref:'시편 127:1',
+            bonus:'드라마 ‘100일의 거짓말’ 속 저택은 딜쿠샤를 모티프로 했습니다.',
+            subway:'3호선 독립문역. 형무소는 5번, 딜쿠샤는 3번 출구',
+            places:[{name:'딜쿠샤', rows:[['시간','화~일 09:00~18:00'],['휴관','월요일(공휴일이면 개관), 1월 1일'],['요금','무료'],['전화','070-4126-8852'],['주소','서울 종로구 사직로2길 17']]},
+                    {name:'서대문형무소역사관', rows:[['시간','화~일. 3~10월 09:30~18:00, 11~2월 09:30~17:00'],['휴관','월요일, 1월 1일, 설·추석 당일'],['요금','어른 3,000원, 청소년 1,500원, 어린이 1,000원'],['전화','02-360-8553'],['주소','서울 서대문구 통일로 251']]}],
+            tour:[['70분','서대문형무소역사관'],['10분','딜쿠샤로 걷기'],['40분','딜쿠샤 관람']],
+            tip:'형무소에는 고문 전시가 있습니다. 미취학 자녀와는 딜쿠샤만 둘러보세요.',
+            memory:['영천시장','옥바라지하던 가족들이 끼니를 때우던 시장입니다. 꽈배기를 나눠 먹습니다.'],
+            ask:['우리 집 머릿돌에 한 구절을 새긴다면 어떤 말씀을 새길까요?','말하기 두려워도 진실을 말해야 했던 적이 있나요?'],
+            prayer:'주님이 우리 집을 세워 주시고, 우리 가정이 진실을 말하는 집이 되게 하옵소서.', map:['서대문형무소역사관','딜쿠샤'] },
+          { n:4, region:'인천 제물포구', title:'인천 개항장', sub:'부활주일에 닿은 배', when:'2시간', days:'화~토', book:'내리교회 필수', short:'인천 개항장',
+            lead:'1885년 장로교와 감리교 선교사가 한배로 들어온 길목이며, 17년 뒤에는 교인들이 복음을 품고 바다로 나간 항구입니다.',
+            story:['1885년 4월 5일 부활주일 오후, 제물포항에 배 한 척이 닿았습니다. 장로교 선교사 언더우드와 감리교 선교사 아펜젤러 부부가 타고 있었습니다. 그 자리 가까이에 한국기독교100주년기념탑이 서 있습니다.','아펜젤러가 제물포에 머문 데서 시작된 내리교회는 인천과 강화 선교의 거점이 되었습니다. 1902년 12월 첫 하와이 이민선에 오른 121명 가운데 50여 명이 이 교회 교인이었습니다. 교회는 이들과 함께 홍승하를 선교사로 보냈습니다.'],
+            eye:'복음이 들어온 항구에서 17년 뒤 복음을 품은 사람들이 떠났습니다. 받은 교회가 보내는 교회가 된 자리입니다.',
+            verse:'아름답도다 좋은 소식을 전하는 자들의 발이여', ref:'로마서 10:15',
+            subway:'1호선 인천역에서 출발, 동인천역에서 마무리',
+            places:[{name:'한국기독교100주년기념탑', rows:[['시간','야외 기념탑으로 언제나 볼 수 있음'],['주소','인천 제물량로 일대 (항동1가 5-2)']]},
+                    {name:'내리교회 역사탐방', rows:[['시간','화~토, 해설 약 1시간'],['휴관','월요일, 공휴일'],['예약','3일 전까지 필수. 누리집 naeri.co.kr'],['전화','032-760-4000'],['주소','인천 제물포구 우현로67번길 3-1']]}],
+            tour:[['20분','100주년기념탑'],['40분','개항장 거리 걷기'],['60분','내리교회 역사탐방']],
+            tip:'내리교회 해설은 예약이 있어야 합니다. 날짜를 먼저 정해 주세요.',
+            memory:['짜장면박물관','옛 공화춘 건물입니다. 둘러본 뒤 차이나타운에서 짜장면을 먹습니다. 월요일 휴관.'],
+            ask:['낯선 나라의 항구에 처음 내린 선교사는 무엇이 가장 두려웠을까요?','우리 가정이 복음을 들고 가야 할 곳은 어디인가요?'],
+            prayer:'좋은 소식을 받은 우리의 발이 이제 좋은 소식을 전하는 발이 되게 하옵소서.', map:['한국기독교100주년기념탑','내리교회'] },
+          { n:5, region:'인천 강화군', title:'강화', sub:'달빛 아래 배 위의 세례', when:'3시간', days:'월~토', book:'교산교회 해설', short:'강화',
+            lead:'한 가정의 회심이 섬 전체의 교회로 번져 간 곳입니다. 강화 선교의 첫 이야기가 여기 있습니다.',
+            story:['1893년, 제물포에서 복음을 받은 이승환은 고향 강화로 돌아와 어머니께 예수님을 전했습니다. 어머니가 세례를 받고 싶어 했지만, 마을은 서양 선교사가 땅을 밟지 못하게 막았습니다.','이승환은 밤에 어머니를 업고 들과 갯벌을 지나 배로 갔습니다. 선교사 존스는 보름달 빛에 예문을 비추어 읽으며 배 위에서 세례를 베풀었습니다. 이 가정에서 시작된 모임이 강화 교산교회가 되었습니다.'],
+            eye:'강화의 첫 교회는 한 아들이 어머니께 전한 복음에서 시작되었습니다. 선교는 먼 나라보다 먼저 우리 집 안에서 일어납니다.',
+            verse:'주 예수를 믿으라 그리하면 너와 네 집이 구원을 받으리라', ref:'사도행전 16:31',
+            subway:'승용차 권장. 강화대교를 건너면 바로 기념관',
+            places:[{name:'강화기독교역사기념관', rows:[['시간','월~토 09:00~18:00 (입장 마감 17:30)'],['휴관','주일, 1월 1일, 설·추석 당일'],['요금','어른 2,000원, 어린이·청소년 1,500원, 6세 이하 무료'],['전화','032-930-7147'],['주소','인천 강화군 강화읍 강화대로154번길 12-21']]},
+                    {name:'교산교회 기독교선교역사관', rows:[['시간','월~토 10:00~17:00. 해설은 1주일 전 예약'],['전화','032-932-5519'],['주소','인천 강화군 양사면 서사길 296']]}],
+            tour:[['60분','강화기독교역사기념관'],['약 30분','차로 이동'],['60분','교산교회·선상세례 조형물']],
+            tip:'교산교회 가는 길에 군 검문이 있을 수 있으니 신분증을 챙겨 주세요.',
+            memory:['조양방직','1933년에 세운 방직공장을 고친 카페입니다. 옛 물건 사이에서 쉬어 갑니다.'],
+            ask:['이승환은 어머니를 업고 걸으며 무슨 말을 했을까요?','아직 예수님을 모르는 우리 가족은 누구인가요?'],
+            prayer:'사랑하는 가족에게 복음을 전할 용기를 주시고, 우리 온 집이 주를 믿게 하옵소서.', map:['강화기독교역사기념관','강화 교산교회'] },
+          { n:6, region:'경기 화성시·안산시', title:'화성 제암리·안산 샘골', sub:'불탄 예배당, 불 밝힌 강습소', when:'3시간', days:'화~일', book:'10명 이상', short:'제암리·샘골',
+            lead:'3·1운동 때 교회가 이웃과 함께 고난받은 자리와, 한 청년이 농촌 아이들을 가르치며 믿음을 살아 낸 자리입니다.',
+            story:['1919년 4월 15일, 일본군은 제암리 주민들을 예배당에 모은 뒤 불을 지르고 총을 쏘았습니다. 제암리에서 23명, 이웃 고주리에서 6명이 목숨을 잃었습니다. 스코필드 선교사는 현장을 사진으로 남겨 세상에 알렸습니다.','1931년 안산 샘골에는 스물두 살의 최용신이 왔습니다. 기독교여자청년회(YWCA)가 보낸 교사였습니다. 그는 예배당을 빌려 한글과 산술, 성경을 가르쳤고 마을 사람들과 강습소를 세웠습니다. 1935년 1월, 스물다섯의 나이로 세상을 떠났습니다.'],
+            eye:'한 예배당은 불탔고, 한 예배당에는 밤마다 불이 켜졌습니다. 고난을 기억하는 일도, 아이를 가르치는 일도 믿음의 일이었습니다.',
+            verse:'눈물을 흘리며 씨를 뿌리는 자는 기쁨으로 거두리로다', ref:'시편 126:5',
+            bonus:'소설과 영화 ‘상록수’의 채영신은 최용신을 모델로 했습니다. 드라마 ‘100일의 거짓말’ 속 계암리 사건은 제암리 학살이 모티프입니다.',
+            subway:'승용차 권장. 샘골은 4호선 상록수역에서도 가깝습니다',
+            places:[{name:'화성시독립운동기념관·제암교회', rows:[['시간','화~일 10:00~18:00 (입장 17:00까지), 무료'],['휴관','월요일(공휴일이면 다음 날), 1월 1일, 설·추석 당일'],['문의','031-5189-1950 / 교회 031-353-0031. 야외 유적은 언제나 개방'],['주소','경기 화성시 향남읍 제암고주로 34']]},
+                    {name:'최용신기념관', rows:[['시간','화~일 09:00~18:00 (입장 17:30까지), 무료'],['휴관','월요일, 1월 1일, 설·추석 연휴'],['문의','031-481-3040'],['주소','경기 안산시 상록구 샘골서길 64']]}],
+            tour:[['50분','독립운동기념관'],['30분','제암교회와 합동묘'],['약 40분','차로 이동'],['50분','최용신기념관과 묘소']],
+            tip:'두 곳 모두 월요일에 쉽니다. 학살을 다루니 어린 자녀에게는 먼저 짧게 설명해 주세요.',
+            memory:['궁평항','시간이 남으면 차로 바닷가에 들러, 서해로 지는 해를 보며 하루를 마칩니다.'],
+            ask:['이웃이 아플 때 교회는 어디에 서 있어야 할까요?','내가 아는 것 가운데 누군가에게 가르쳐 줄 수 있는 것은 무엇인가요?'],
+            prayer:'고난받는 이웃 곁에 서게 하시고, 다음 세대를 위해 오늘 등불을 켜게 하옵소서.', map:['화성시독립운동기념관','최용신기념관'] },
+          { n:7, region:'강원 고성군', title:'고성 화진포', sub:'대를 이어 이 땅을 돌본 가족', when:'2시간', days:'매일', book:'필요 없음', short:'화진포',
+            lead:'2대에 걸쳐 한국의 병든 이들을 돌본 홀 가족의 의료 선교를 만나는 곳입니다. 셔우드 홀은 우리나라에 크리스마스 씰을 처음 들여왔습니다.',
+            story:['선교사 로제타 홀은 남편 제임스가 부상병을 돌보다 병으로 세상을 떠난 뒤에도 조선 사람들을 치료했습니다. 그가 길러 낸 박에스더는 우리나라 첫 여의사가 되었지만, 1910년 결핵으로 세상을 떠났습니다.','가족 같던 박에스더의 죽음을 본 아들 셔우드는 결핵을 고치는 의사가 되었습니다. 1928년 해주에 결핵 요양원을 세우고, 1932년 첫 크리스마스 씰을 냈습니다. 바닷가 돌집은 1938년 그의 의뢰로 지은 선교사 휴양소입니다. 1940년 그는 간첩 누명을 쓰고 추방되었습니다.'],
+            eye:'한 사람을 잃은 슬픔이 수많은 환자를 살리는 길이 되었습니다. 주님은 가장 아픈 곳으로 사람을 보내십니다.',
+            verse:'너희가 여기 내 형제 중에 지극히 작은 자 하나에게 한 것이 곧 내게 한 것이니라', ref:'마태복음 25:40',
+            bonus:'같은 고성군의 왕곡마을은 기독교 가정에서 자란 시인 윤동주를 그린 영화 ‘동주’(2016)의 촬영지입니다. 고향 북간도 장면을 이곳에서 찍었습니다.',
+            subway:'승용차 권장. 서울에서 멀어 1박 2일이나 여름휴가에 알맞습니다',
+            places:[{name:'화진포 셔우드 홀 문화공간', rows:[['시간','매일 09:00~18:00, 동절기 09:00~17:30. 매표는 1시간 전까지'],['휴관','연중무휴'],['요금','통합권 어른 4,000원, 청소년·어린이 3,000원. 65세 이상 무료'],['전화','033-680-4391'],['주소','강원 고성군 거진읍 화진포길 278']]},
+                    {name:'화진포의 성 (선교사 휴양소)', rows:[['관람','통합권으로 함께 관람. ‘김일성 별장’으로도 불림'],['전화','033-680-3677 (화진포 관광안내소)'],['주소','강원 고성군 거진읍 화진포길 280']]}],
+            tour:[['60분','문화공간 1~3층 전시'],['30분','화진포의 성'],['30분','호수와 해변 걷기']],
+            tip:'성까지 오르막과 계단이 있습니다. 옥상 전망대에서는 호수와 바다가 함께 보입니다.',
+            memory:['왕곡마을','기와집과 초가 사이를 천천히 걷습니다. 점심은 메밀 막국수가 어울립니다.'],
+            ask:['사랑하는 사람을 잃고도 이 땅에 남은 마음은 어디서 왔을까요?','지금 우리 가족이 함께 돌볼 수 있는 아픈 이웃은 누구인가요?'],
+            prayer:'아픈 이들 곁에 머문 주님의 종들을 기억하며, 우리도 가장 작은 이웃을 섬기게 하옵소서.', map:['화진포 셔우드 홀 문화공간','화진포의 성'] },
+          { n:8, region:'충남 서천군', title:'서천 성경전래지', sub:'먼저 도착한 한 권의 책', when:'1시간 30분', days:'월·화, 목~일', book:'필요 없음', short:'서천',
+            lead:'기록으로 확인되는 우리나라 첫 성경 전래지입니다. 선교사가 들어오기 69년 전, 성경이 먼저 이 바닷가에 닿았습니다.',
+            story:['1816년 9월, 영국 함선 알세스트호와 리라호가 마량진 앞바다에 닻을 내렸습니다. 배에 올라 사정을 묻던 마량진 첨사 조대복은 맥스웰 함장에게서 책 몇 권을 받았습니다. 그 가운데 한 권이 성경이었습니다.','기념관에서는 킹제임스 성경 원본과 시대별 한글 성경을 볼 수 있습니다. 가까이에는 1902년 성경 번역 회의에 가다 배 사고로 순직한 아펜젤러를 기리는 기념관도 있습니다.'],
+            eye:'조대복은 그 책을 읽을 수 없었습니다. 그러나 말씀은 사람보다 먼저 와서 때를 기다렸고, 마침내 우리말이 되었습니다.',
+            verse:'주의 말씀은 내 발에 등이요 내 길에 빛이니이다', ref:'시편 119:105',
+            subway:'승용차 권장. 서해안고속도로 춘장대IC 이용, 주차장 있음',
+            places:[{name:'한국최초 성경전래지기념관', rows:[['시간','월·화, 목~일. 3~10월 10:00~18:00, 11~2월 10:00~17:30. 자료마다 달라 출발 전 전화 확인'],['휴관','수요일(공휴일이면 다음 평일), 1월 1일, 설·추석 연휴'],['요금','성인 2,000원, 청소년 1,000원, 어린이 600원'],['전화','041-951-1816'],['주소','충남 서천군 서면 서인로 89-16']]}],
+            tour:[['50분','1·2층 전시관'],['20분','야외 기념공원과 마량진항'],['20분','아펜젤러 순직기념관(선택)']],
+            tip:'동백꽃은 3월 하순부터 5월 초에 핍니다. 봄 나들이로 알맞습니다.',
+            memory:['마량리 동백나무숲','동백정에 올라 바다를 봅니다. 꽃도 주꾸미도 봄이 제철입니다. 월요일 휴무.'],
+            ask:['우리 집에서 가장 오래된 성경은 누구의 것인가요?','올해 통독하며 내 발의 등이 된 말씀은 무엇인가요?'],
+            prayer:'말씀이 우리말로 우리 손에 있음을 감사하며, 올해 말씀을 끝까지 읽어 가게 하옵소서.', map:['한국최초 성경전래지기념관'] },
+          { n:9, region:'전남 순천시·여수시', title:'순천 매산등·여수 애양원', sub:'외투를 벗어 준 손, 원수를 안은 손', when:'3시간 30분', days:'월·화, 목~토', book:'필요 없음', short:'순천·여수',
+            lead:'호남 선교의 학교와 병원, 그리고 순교의 역사가 한 길로 이어집니다. 가장 낮은 이웃과 원수까지 품은 신앙이 여기 있습니다.',
+            story:['미국 남장로교 선교사들은 순천 매산 언덕에 교회와 학교, 병원과 집을 지었습니다. 이 가운데 7건은 2026년 12월 국가등록문화유산이 되었습니다.','1909년 선교사 포사이트는 길에 쓰러진 한센병 여인을 만나 자기 외투를 입히고 부축했습니다. 이 일에서 시작된 병원이 여수로 옮겨 애양원이 되었습니다. 이곳의 목사 손양원은 1948년 두 아들을 잃고도 가해 청년을 양아들로 삼았고, 1950년 9월 순교했습니다.'],
+            eye:'아무도 만지지 않던 사람을 만진 손과, 용서할 수 없는 사람을 안은 손이 한 땅에서 이어졌습니다. 두 손 모두 먼저 우리를 안으신 예수님을 닮았습니다.',
+            verse:'너희 원수를 사랑하며 너희를 박해하는 자를 위하여 기도하라', ref:'마태복음 5:44',
+            bonus:'손양원 목사의 삶은 영화 ‘사랑의 원자탄’(1977)으로도 만들어졌습니다.',
+            subway:'승용차 권장. KTX는 순천역에서 내려 이동',
+            places:[{name:'순천시 기독교역사박물관', rows:[['시간','월~토 09:00~18:00'],['휴관','일요일, 1월 1일, 명절 당일'],['요금','무료'],['전화','061-749-4530'],['주소','전남 순천시 매산길 61']]},
+                    {name:'손양원목사 순교기념관', rows:[['시간','월·화, 목~토. 4~9월 09:00~18:00, 10~3월 09:00~17:00'],['휴관','주일, 수요일'],['요금','무료'],['전화','061-682-9534'],['주소','전남 여수시 율촌면 산돌길 70-62']]}],
+            tour:[['40분','기독교역사박물관'],['60분','매산등 순례길 걷기'],['약 30분','차로 이동'],['80분','순교기념관·묘소']],
+            tip:'두 곳을 하루에 보려면 월·화요일이나 목~토요일에 가세요.',
+            memory:['순천 웃장 국밥 골목','따뜻한 한 그릇을 먹습니다. 순천만습지 갈대밭을 걷습니다.'],
+            ask:['선교사의 외투를 받은 여인은 어떤 마음이었을까요?','아직 용서하지 못한 사람이 있다면 오늘 이름을 불러 기도해 볼까요?'],
+            prayer:'먼저 사랑받은 우리가 사랑하기 어려운 사람을 품게 하옵소서.', map:['순천시기독교역사박물관','손양원목사순교기념관'] },
+          { n:10, region:'대구 중구', title:'대구 청라언덕', sub:'담쟁이 언덕에서 자란 교회', when:'2시간', days:'화~토', book:'필요 없음', short:'청라언덕',
+            lead:'대구·경북 선교의 중심이 된 언덕입니다. 첫 교회와 첫 서양 병원이 이 일대에서 자랐고, 교회와 학교의 사람들이 대구 만세운동을 이끌었습니다.',
+            story:['1897년 부임한 아담스 선교사는 남성로에서 교회를 세워 갔습니다. 1899년 의사 존슨은 그곳에 병원 ‘제중원’을 열었습니다. 선교사들은 동산 언덕에 집을 짓고 담쟁이를 심었고, 존슨은 미국에서 사과나무를 들여왔습니다. 언덕의 은혜정원에는 선교사와 가족 14명이 잠들어 있습니다.','1919년 3월 8일, 이만집 목사와 교인들, 계성·신명학교 학생들이 서문시장에서 만세를 불렀습니다. 학생들이 일본 경찰의 눈을 피해 지나간 비탈길이 지금의 90계단입니다.'],
+            eye:'선교사들이 심은 것은 나무만이 아니었습니다. 말씀을 배운 학생들이 이웃과 나라의 아픔 앞으로 걸어 나갔습니다.',
+            verse:'너희는 세상의 빛이라 산 위에 있는 동네가 숨겨지지 못할 것이요', ref:'마태복음 5:14',
+            bonus:'가곡 ‘동무생각’에 나오는 ‘청라언덕’이 이곳입니다. 언덕에 노래비가 있습니다.',
+            subway:'KTX 동대구역에서 지하철로 이동. 2·3호선 청라언덕역에서 걸어서 갑니다',
+            places:[{name:'청라언덕', rows:[['시간','언덕과 은혜정원, 90계단은 언제나 개방. 무료'],['내부','선교사 주택 세 채는 닫혀 있을 수 있어 외관 중심. 전화 확인'],['전화','053-661-2193 (대구 중구청)'],['주소','대구 중구 달구벌대로 2029']]},
+                    {name:'대구제일교회 기독교역사관 (옛 제일교회)', rows:[['시간','화~토 10:00~17:00 방문을 권함. 자료마다 달라 전화 확인'],['전화','053-253-2615'],['주소','대구 중구 남성로 23']]}],
+            tour:[['40분','언덕과 선교사 주택'],['15분','은혜정원'],['15분','90계단 걷기'],['40분','옛 제일교회 역사관']],
+            tip:'당일 KTX로도 다녀올 수 있습니다. 90계단이 힘들면 대구제일교회 쪽 길로 오르세요.',
+            memory:['서문시장','청라언덕 가까이에 있는 큰 시장에서 대구 명물 납작만두를 나눠 먹습니다.'],
+            ask:['우리 가정이 지금 심으면 다음 세대가 열매를 볼 일은 무엇일까요?','믿음 때문에 용기를 내야 했던 때가 있었나요?'],
+            prayer:'먼저 심은 이들의 수고를 기억하며, 우리 가정도 이 세상의 빛으로 서게 하옵소서.', map:['청라언덕','대구제일교회 기독교역사관'] }
+        ],
+        seasons: [
+          ['봄','고난 뒤에','서대문·딜쿠샤 또는 제암리·샘골','서울 투어와 부활절을 지나 3·1운동과 교회의 고난을 만납니다. 화요일부터 일요일까지 엽니다.'],
+          ['토요일 하루','','제중원 길 또는 인천 + 강화','내리교회는 3일 전, 교산교회 해설은 1주일 전에 예약합니다.'],
+          ['여름휴가','','고성 화진포','연중무휴입니다. 바다와 호수, 왕곡마을을 함께 둘러봅니다.'],
+          ['가을과 명절','','서천, 대구, 순천·여수','고향 가는 길에 들러도 좋습니다. 순천·여수는 월·화요일이나 목~토요일에 가세요.']
+        ],
+        more: [
+          ['김제 금산교회','마부가 주인보다 먼저 장로가 된 ㄱ자 예배당','063-548-4055'],
+          ['신안 증도','섬마을 전도자 문준경의 순교지','061-271-3455'],
+          ['천안 병천','유관순 생가와 매봉교회, 기념관','041-564-1223'],
+          ['광주 양림동','서서평·오웬 선교사의 묘역과 기념각. 다큐영화 ‘서서평’의 무대',''],
+          ['경기 히스토리 캠퍼스','선교 역사와 성경을 배우는 전시관. 어린이에게 알맞음','hestorycampus.com']
+        ],
+        key: 'onp4_visits_v1',
+        // ▼ 장소별 사진을 여기에 넣습니다. 장소 번호: [ 사진, 사진, ... ] (최대 3장 권장)
+        //   사진 한 장은 '주소' 또는 { src: '주소', credit: '촬영자·출처', alt: '설명' } 형태입니다.
+        //   예) 1: [ { src: 'photos/01-yanghwajin.jpg', credit: '사진: 꿈꾸는교회' } ],
+        //   비어 있는 장소는 사진 없이 지금처럼 표시됩니다.
+        photos: {
+          1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [], 9: [], 10: []
+        }
+      };
+      function p4Photos(n) {
+        var list = (P4.photos && P4.photos[n]) || [];
+        return list.map(function (x) { return typeof x === 'string' ? { src: x } : x; }).filter(function (x) { return x && x.src; }).slice(0, 4);
+      }
+      function p4Esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+      function p4Load() { try { return JSON.parse(localStorage.getItem(P4.key) || '{}') || {}; } catch (e) { return {}; } }
+      function p4Save(d) { try { localStorage.setItem(P4.key, JSON.stringify(d)); } catch (e) {} }
+      // ----- 열 곳 위치 지도 (인터넷 없이 그리는 약도) -----
+      var P4M = { lat0: 38.85, lon0: 125.2, k: 120, cx: 0.809 };
+      var P4_COAST = [[37.78,126.68],[37.65,126.62],[37.45,126.60],[37.28,126.62],[37.10,126.78],[36.95,126.85],[36.88,126.70],[36.95,126.40],[36.78,126.14],[36.55,126.33],[36.35,126.50],[36.13,126.48],[35.97,126.60],[35.65,126.52],[35.30,126.46],[34.80,126.33],[34.35,126.52],[34.32,126.85],[34.45,127.20],[34.60,127.45],[34.72,127.75],[34.92,127.70],[34.80,128.00],[34.75,128.40],[35.05,128.78],[35.10,129.10],[35.55,129.40],[36.07,129.58],[36.99,129.42],[37.75,128.95],[38.20,128.60],[38.62,128.37],[38.45,128.00],[38.30,127.60],[38.30,127.30],[38.15,127.00],[37.95,126.76]];
+      var P4_GH = [[37.78,126.40],[37.73,126.55],[37.60,126.56],[37.60,126.40],[37.68,126.34]];
+      // 번호: [위도, 경도, 표지 dx, dy, 글자 정렬]
+      var P4_PT = {
+        1: [37.556, 126.94, -34, -14, 'end'], 2: [37.5775, 126.985, 14, -34, 'start'], 3: [37.5744, 126.96, 30, -8, 'start'],
+        4: [37.4735, 126.6215, -34, 6, 'end'], 5: [37.7466, 126.4878, -18, -30, 'end'], 6: [37.12, 126.875, -30, 8, 'end'],
+        7: [38.4684, 128.40, -6, -30, 'end'], 8: [36.13, 126.50, -34, 4, 'end'], 9: [34.95, 127.49, -34, 14, 'end'], 10: [35.8583, 128.5877, 30, 4, 'start']
+      };
+      function p4Xy(lat, lon) { return [(lon - P4M.lon0) * P4M.cx * P4M.k, (P4M.lat0 - lat) * P4M.k]; }
+      function p4Poly(a) { return a.map(function (q) { var v = p4Xy(q[0], q[1]); return v[0].toFixed(1) + ',' + v[1].toFixed(1); }).join(' '); }
+      function p4Map(d) {
+        var W = Math.round((129.9 - P4M.lon0) * P4M.cx * P4M.k), H = Math.round((P4M.lat0 - 33.9) * P4M.k);
+        var g = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="열 곳의 위치 약도">';
+        g += '<polygon class="land" points="' + p4Poly(P4_COAST) + '"/><polygon class="land" points="' + p4Poly(P4_GH) + '"/>';
+        var t = p4Xy(37.2, 125.4); g += '<text class="sea" x="' + t[0] + '" y="' + t[1] + '">서해</text>';
+        t = p4Xy(37.2, 129.55); g += '<text class="sea" x="' + t[0] + '" y="' + t[1] + '" text-anchor="middle">동해</text>';
+        t = p4Xy(38.62, 127.15); g += '<text class="dmz" x="' + t[0] + '" y="' + t[1] + '" text-anchor="middle">휴전선</text>';
+        var i, L = '', M = '';
+        for (i = 1; i <= 10; i++) {
+          var c = P4_PT[i], o = p4Xy(c[0], c[1]), mx = o[0] + c[2], my = o[1] + c[3];
+          var done = d && d[i] && d[i].date;
+          L += '<line class="lead" x1="' + o[0].toFixed(1) + '" y1="' + o[1].toFixed(1) + '" x2="' + mx.toFixed(1) + '" y2="' + my.toFixed(1) + '"/><circle class="dot" cx="' + o[0].toFixed(1) + '" cy="' + o[1].toFixed(1) + '" r="2.6"/>';
+          var lx = mx + (c[4] === 'end' ? -15 : 15);
+          M += '<g class="pin' + (done ? ' done' : '') + '" data-go="' + i + '" tabindex="0" role="button" aria-label="' + i + '번 ' + p4Esc(P4.sites[i - 1].short) + '"><circle cx="' + mx.toFixed(1) + '" cy="' + my.toFixed(1) + '" r="12"/><text class="n" x="' + mx.toFixed(1) + '" y="' + (my + 4.5).toFixed(1) + '" text-anchor="middle">' + i + '</text><text class="nm" x="' + lx.toFixed(1) + '" y="' + (my + 4.5).toFixed(1) + '" text-anchor="' + c[4] + '">' + p4Esc(P4.sites[i - 1].short) + '</text></g>';
+        }
+        return g + L + M + '</svg>';
+      }
+      function p4Stamp(n, v) {
+        var s = P4.sites[n - 1], md = '';
+        if (v && v.date) { var a = v.date.split('-'); md = Number(a[1]) + '/' + Number(a[2]); }
+        return '<button type="button" class="p4-stamp' + (md ? ' done' : '') + '" data-go="' + n + '"><i>' + n + '</i><b>' + p4Esc(s.short) + '</b><em>' + (md || '미방문') + '</em></button>';
+      }
+      function p4Site(s, v) {
+        var h = '<details class="p4-site" id="p4-s' + s.n + '"><summary><span class="no">' + (s.n < 10 ? '0' : '') + s.n + '</span><span class="tt"><small>' + p4Esc(s.region) + (s.who ? ' · ' + p4Esc(s.who) : '') + '</small><b>' + p4Esc(s.title) + '</b><em>' + p4Esc(s.sub) + '</em></span>' + (p4Photos(s.n)[0] ? '<span class="thumb"><img src="' + p4Esc(p4Photos(s.n)[0].src) + '" alt="" loading="lazy"></span>' : '') + '<span class="meta"><i>' + p4Esc(s.when) + '</i><i>' + p4Esc(s.days) + '</i></span></summary><div class="p4-body">';
+        var ph = p4Photos(s.n);
+        if (ph.length) {
+          h += '<div class="p4-photos n' + ph.length + '">' + ph.map(function (x, i) {
+            return '<figure><img src="' + p4Esc(x.src) + '" alt="' + p4Esc(x.alt || (s.title + ' 사진 ' + (i + 1))) + '" loading="lazy" onerror="this.closest(\'figure\').style.display=\'none\'">' + (x.credit ? '<figcaption>' + p4Esc(x.credit) + '</figcaption>' : '') + '</figure>';
+          }).join('') + '</div>';
+        }
+        if (p4IsAdmin()) h += '<div class="p4-adm"><span>관리자</span><button type="button" class="p4-btn amber" data-p4="siteedit" data-a="' + s.n + '">소개·사진 편집</button></div>';
+        h += '<p class="p4-lead">' + p4Esc(s.lead) + '</p>';
+        h += s.story.map(function (t) { return '<p>' + p4Esc(t) + '</p>'; }).join('');
+        h += '<div class="p4-eye"><h4>믿음의 눈으로</h4><p>' + p4Esc(s.eye) + '</p><blockquote>' + p4Esc(s.verse) + '<cite>' + p4Esc(s.ref) + '</cite></blockquote></div>';
+        if (s.bonus) h += '<p class="p4-bonus"><b>덤으로, 작품 속 이곳</b>' + p4Esc(s.bonus) + '</p>';
+        h += '<h3>방문 안내</h3>';
+        if (s.gather) h += '<div class="p4-gather"><b>함께 모이기</b><span>2027년 3월 20일(토) · 모임 시간과 장소는 확정되면 교회에서 안내합니다.</span></div>';
+        s.places.forEach(function (p) {
+          h += '<div class="p4-place"><h5>' + p4Esc(p.name) + '</h5><dl>' + p.rows.map(function (r) { return '<dt>' + p4Esc(r[0]) + '</dt><dd>' + p4Esc(r[1]) + '</dd>'; }).join('') + '</dl></div>';
+        });
+        h += '<p class="p4-sub">' + p4Esc(s.subway) + '</p>';
+        h += '<div class="p4-maps">' + s.map.map(function (q) { return '<a href="https://map.kakao.com/?q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">' + p4Esc(q) + ' 길 찾기 ↗</a>'; }).join('') + '</div>';
+        h += '<h3>이렇게 둘러보세요</h3><ol class="p4-tour">' + s.tour.map(function (t) { return '<li><b>' + p4Esc(t[0]) + '</b><span>' + p4Esc(t[1]) + '</span></li>'; }).join('') + '</ol>';
+        h += '<p class="p4-tip">' + p4Esc(s.tip) + '</p>';
+        h += '<p class="p4-mem"><b>추억 더하기 · ' + p4Esc(s.memory[0]) + '</b>' + p4Esc(s.memory[1]) + '</p>';
+        h += '<h3>온 가정이 나누기</h3><ol class="p4-ask">' + s.ask.map(function (t) { return '<li>' + p4Esc(t) + '</li>'; }).join('') + '</ol>';
+        h += '<div class="p4-pray"><b>함께 드리는 기도</b><p>' + p4Esc(s.prayer) + '</p></div>';
+        var mePost = p4TeamPosts(P4S.sess).filter(function (q) { return q.site === s.n; })[0];
+        h += '<div class="p4-rec2">' + (!p4Me() ? '<span>로그인하면 이 장소의 인증 사진을 올릴 수 있습니다.</span><button type="button" class="p4-btn" data-p4="login">로그인</button>'
+          : (mePost ? '<span><b>인증 완료</b> · ' + p4Date(mePost.date) + '</span><button type="button" class="p4-btn ghost" data-p4="open" data-a="' + p4Esc(mePost.id) + '">보기</button><button type="button" class="p4-btn ghost" data-p4="upload" data-a="' + s.n + '">수정</button>'
+            : '<span><b>방문 인증</b> · 다녀온 사진을 올려 주세요.</span><button type="button" class="p4-btn" data-p4="upload" data-a="' + s.n + '">인증 올리기</button>')) + '</div>';
+        return h + '</div></details>';
+      }
+      function p4Html() {
+        var d = p4Load(), S = P4.sites;
+        var h = '<div class="p4">';
+        h += '<div class="p4-card p4-intro"><p class="verse">이러므로 우리에게 구름 같이 둘러싼 허다한 증인들이 있으니 … 믿음의 주요 또 온전하게 하시는 이인 예수를 바라보자 <span>(히브리서 12:1-2)</span></p>' +
+          '<h2>구름 같이 둘러싼 증인들 사이로</h2>' +
+          '<p>히브리서는 믿음의 사람들을 길게 소개한 뒤, 그들을 우리를 둘러싼 “허다한 증인들”이라고 부릅니다. 그리고 증인들이 바라보았던 예수님을 바라보라고 합니다.</p>' +
+          '<p>이 책에 담긴 열 곳은 우리나라 교회가 시작되고, 고난받고, 이웃을 섬긴 자리입니다. 바다를 건너온 선교사, 백정의 집을 찾아간 의사, 어머니를 업고 갯벌을 건넌 아들, 예배당에서 아이들을 가르친 청년을 만납니다.</p>' +
+          '<p>그 자리에 서 보십시오. 훌륭한 사람을 만나는 데서 그치지 않고, 그들이 끝까지 바라본 한 분을 우리 가정도 바라보는 걸음이 되기를 바랍니다.</p></div>';
+        h += '<div class="p4-card p4-day"><small>2027년 3월 20일 토요일</small><h2>함께 보고, 흩어져 찾아갑니다</h2><p>온 교회가 서울 양화진과 정동을 함께 걷습니다. 그날 받은 마음을 품고, 남은 한 해 동안 가정과 개인이 나머지 아홉 곳을 찾아갑니다.</p></div>';
+        h += '<div class="p4-card"><h2 class="p4-h">이 책을 쓰는 법</h2><ol class="p4-how"><li><b>가기 전</b><span>역사를 소리 내어 읽고, 전화로 여는 날을 확인합니다.</span></li><li><b>그곳에서</b><span>약도와 순서를 따라 걷고, 말씀을 함께 읽습니다.</span></li><li><b>다녀와서</b><span>질문을 나누고 기도한 뒤, 다녀온 날을 적습니다.</span></li></ol></div>';
+        h += '<h2 class="p4-h2">열 곳의 위치</h2><div class="p4-mapcard"><div id="p4-map">' + p4Map(d) + '</div><ol class="p4-legend">' + S.map(function (s) { return '<li data-go="' + s.n + '"><i>' + s.n + '</i><b>' + p4Esc(s.short) + '</b><span>' + p4Esc(s.region) + '</span></li>'; }).join('') + '</ol></div><p class="p4-note">위치를 보여 주는 개념도입니다. 실제 거리와 축척은 다릅니다. 표지나 목록을 누르면 그 장소로 이동합니다.</p>';
+        if (p4Me()) {
+        h += '<h2 class="p4-h2">우리 가정의 방문 기록</h2><div class="p4-stamps" id="p4-stamps">' + S.map(function (s) { return p4Stamp(s.n, d[s.n]); }).join('') + '</div>' +
+          '<p class="p4-note">로그인한 뒤 각 장소에서 인증 사진을 올리면 이곳과 지도에 방문 표시가 됩니다.</p>';
+        }
+        h += '<h2 class="p4-h2">한눈에 보는 열 곳</h2><div class="p4-regions"><div><b>서울·수도권 여섯 곳</b><span>1번은 3월 20일에 온 교회가 함께 갑니다. 나머지는 가정마다 하루에 다녀올 수 있습니다.</span></div><div><b>강원 한 곳, 충청 한 곳</b><span>화진포는 여름휴가나 1박 2일로, 서천은 하루를 길게 써서 다녀옵니다.</span></div><div><b>호남 한 곳, 영남 한 곳</b><span>순천·여수는 1박 2일로, 대구는 KTX로 하루에도 다녀올 수 있습니다.</span></div></div>';
+        h += '<div class="p4-table"><table><thead><tr><th>#</th><th>장소</th><th>권장 시간</th><th>관람 가능일</th><th>예약</th></tr></thead><tbody>' +
+          S.map(function (s) { return '<tr data-go="' + s.n + '"><td>' + s.n + '</td><td>' + p4Esc(s.n === 1 ? '서울 투어: 양화진과 정동' : s.title) + '</td><td>' + p4Esc(s.when) + '</td><td>' + p4Esc(s.days) + '</td><td>' + p4Esc(s.book) + '</td></tr>'; }).join('') + '</tbody></table></div>' +
+          '<p class="p4-note">시간은 이동을 뺀 권장 관람 시간이며, 5·6·9번은 두 장소 사이 이동을 포함합니다. 관람 가능일은 안내된 시설을 모두 볼 수 있는 요일이며, 공휴일과 명절 휴관은 각 장소 안내에 있습니다.</p>';
+        h += '<h2 class="p4-h2">한 해 동안 걷는 길</h2><div class="p4-seasons">' + P4.seasons.map(function (x) { return '<div><small>' + p4Esc(x[0]) + (x[1] ? ' · ' + p4Esc(x[1]) : '') + '</small><b>' + p4Esc(x[2]) + '</b><span>' + p4Esc(x[3]) + '</span></div>'; }).join('') + '</div>';
+        h += '<h2 class="p4-h2">열 곳 자세히 보기</h2><div class="p4-sites">' + S.map(function (s) { return p4Site(s, d[s.n] || {}); }).join('') + '</div>';
+        h += '<h2 class="p4-h2">더 가 볼 곳</h2><ul class="p4-more">' + P4.more.map(function (m) { return '<li><b>' + p4Esc(m[0]) + '</b><span>' + p4Esc(m[1]) + '</span>' + (m[2] ? '<em>' + p4Esc(m[2]) + '</em>' : '') + '</li>'; }).join('') + '</ul>';
+        h += '<div class="p4-check"><b>출발 전 확인</b>운영 시간과 휴관일은 2026년 12월에 조사했습니다. 바뀔 수 있으니 가기 전에 꼭 전화해 주세요. 성경책과 편한 신발을 챙깁니다.</div>';
+        return h + '</div>';
+      }
+      // ===== PROJECT 4 인증 기능: 로그인 · 전체 인증 · 우리 가정 · 명예의 전당 =====
+      var P4S = { teams: [], posts: [], tab: 'guide', filter: 0, shown: 12, detailId: '', started: false, sess: '', editSite: 0 };
+      try { P4S.sess = localStorage.getItem('onp4_team') || ''; } catch (e) {}
+      var P4_FULL = 10;
+      var P4BASE = JSON.parse(JSON.stringify(P4.sites)), P4PH0 = JSON.parse(JSON.stringify(P4.photos));
+      P4S.over = {};
+      function p4IsAdmin() { return typeof isAdminMode !== 'undefined' && !!isAdminMode; }
+      function p4ApplyOver() {
+        P4.sites = P4BASE.map(function (b) {
+          var o = P4S.over[b.n]; if (!o) return b;
+          var m = JSON.parse(JSON.stringify(b));
+          ['sub', 'lead', 'eye', 'verse', 'ref', 'tip', 'prayer'].forEach(function (k) { if (o[k]) m[k] = o[k]; });
+          if (typeof o.bonus === 'string') m.bonus = o.bonus;
+          if (Array.isArray(o.story) && o.story.length) m.story = o.story;
+          if (Array.isArray(o.ask) && o.ask.filter(Boolean).length) m.ask = o.ask.map(function (v, i) { return v || b.ask[i] || ''; }).filter(Boolean);
+          if (Array.isArray(o.memory) && o.memory[0]) m.memory = o.memory;
+          return m;
+        });
+        P4.photos = JSON.parse(JSON.stringify(P4PH0));
+        Object.keys(P4S.over).forEach(function (n) { if (Array.isArray(P4S.over[n].photos)) P4.photos[n] = P4S.over[n].photos; });
+      }
+      function p4Online() { return typeof fbDb !== 'undefined' && fbDb && typeof fbUser !== 'undefined' && fbUser && window.__firebaseModules; }
+      function p4Uid() { return (typeof fbUser !== 'undefined' && fbUser && fbUser.uid) || 'local'; }
+      function p4Me() { return P4S.teams.filter(function (t) { return t.id === P4S.sess; })[0] || null; }
+      function p4TeamPosts(id) { return P4S.posts.filter(function (p) { return p.teamId === id; }); }
+      function p4MineMap() { var m = {}, me = p4Me(); if (!me) return m; p4TeamPosts(me.id).forEach(function (p) { m[p.site] = { date: p.date }; }); return m; }
+      function p4Load() { return p4MineMap(); }
+      function p4Save() {}
+      function p4Safe(src) { return /^(https:\/\/|data:image\/)/.test(src || '') ? src : ''; }
+      function p4Date(s) { var a = String(s || '').split('-'); return a.length === 3 ? a[0] + '.' + Number(a[1]) + '.' + Number(a[2]) : ''; }
+      function p4Today() { return typeof getTodayYMD === 'function' ? getTodayYMD() : new Date().toISOString().slice(0, 10); }
+      function p4Toast(m) { if (typeof showToast === 'function') showToast(m); else alert(m); }
+      function p4Hash(t) { return (typeof hashSecret === 'function') ? hashSecret(t) : Promise.resolve(t); }
+      function p4Done(teamId) { var set = {}; p4TeamPosts(teamId).forEach(function (p) { set[p.site] = 1; }); return Object.keys(set).length; }
+      function p4Finish(team) { // 완주 날짜: 10곳을 모두 채운 시점(가장 늦은 방문일)
+        var ps = p4TeamPosts(team.id), sites = {}, last = '';
+        ps.forEach(function (p) { sites[p.site] = 1; if (p.date > last) last = p.date; });
+        return Object.keys(sites).length >= P4_FULL ? last : '';
+      }
+      function p4Doc(col, id) { return getPublicDocRef(col, id); }
+      function p4Write(col, id, data) { if (!p4Online()) return Promise.resolve(); return window.__firebaseModules.setDoc(p4Doc(col, id), data).catch(function (e) { console.warn('순례 저장 오류', e); p4Toast('저장 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.'); }); }
+      function p4Del(col, id) { if (!p4Online()) return Promise.resolve(); return window.__firebaseModules.deleteDoc(p4Doc(col, id)).catch(function (e) { console.warn('순례 삭제 오류', e); }); }
+
+      window.p4StartSync = function () {
+        if (P4S.started || !p4Online()) return;
+        P4S.started = true;
+        var M = window.__firebaseModules;
+        M.onSnapshot(getPublicColRef('pil_teams'), function (snap) {
+          var l = []; snap.forEach(function (d) { l.push(d.data()); });
+          l.sort(function (a, b) { return (a.createdAt || 0) - (b.createdAt || 0); });
+          P4S.teams = l;
+          if (P4S.sess && !l.some(function (t) { return t.id === P4S.sess; })) p4SetSess('');
+          p4Refresh();
+        }, function (e) { console.warn('순례 가정 구독 대기', e); });
+        M.onSnapshot(getPublicColRef('pil_sites'), function (snap) {
+          var o = {}; snap.forEach(function (d) { var v = d.data(); if (v && v.n) o[v.n] = v; });
+          P4S.over = o; p4ApplyOver(); p4Refresh();
+        }, function (e) { console.warn('순례 소개 구독 대기', e); });
+        M.onSnapshot(getPublicColRef('pil_posts'), function (snap) {
+          var l = []; snap.forEach(function (d) {
+            var p = d.data();
+            p.likedByUids = Array.isArray(p.likedByUids) ? p.likedByUids : [];
+            p.comments = Array.isArray(p.comments) ? p.comments : [];
+            l.push(p);
+          });
+          l.sort(function (a, b) { return (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0); });
+          P4S.posts = l;
+          p4Refresh();
+        }, function (e) { console.warn('순례 인증 구독 대기', e); });
+      };
+      (function () { var n = 0, iv = setInterval(function () { window.p4StartSync(); if (P4S.started || ++n > 90) clearInterval(iv); }, 1000); })();
+
+      function prLockedP4() { try { var o = JSON.parse(localStorage.getItem('onp_pr_lock_p4') || '{}'); return o.until && Date.now() < o.until ? Math.ceil((o.until - Date.now()) / 60000) : 0; } catch (e) { return 0; } }
+      function prFailP4() { try { var o = JSON.parse(localStorage.getItem('onp_pr_lock_p4') || '{}'); o.n = (o.n || 0) + 1; if (o.n >= 5) { o.until = Date.now() + 600000; o.n = 0; } localStorage.setItem('onp_pr_lock_p4', JSON.stringify(o)); } catch (e) {} }
+      function p4SetSess(id) {
+        P4S.sess = id || '';
+        try { if (id) localStorage.setItem('onp4_team', id); else localStorage.removeItem('onp4_team'); } catch (e) {}
+      }
+
+      // ----- 화면 갱신 -----
+      function p4IsRoute4() { return location.hash === '#/project4'; }
+      function p4AuthHtml() {
+        var me = p4Me();
+        if (me) return '<span class="p4a-name">' + p4Esc(me.name) + '</span><button type="button" class="p4a-btn ghost" data-p4="logout">로그아웃</button>';
+        return '<button type="button" class="p4a-btn" data-p4="login">로그인</button>';
+      }
+      function p4Chips() {
+        var el = document.getElementById('onp-sub-chips'); if (!el) return;
+        if (!p4IsRoute4()) { el.innerHTML = ''; return; }
+        var full = P4S.teams.filter(function (t) { return p4Finish(t); }).length;
+        el.innerHTML = '<span>열 곳 순례</span><span>참여 ' + P4S.teams.length + '가정</span><span>완주 ' + full + '가정</span>';
+      }
+      var p4LastAdmin = false;
+      function p4Refresh() {
+        p4Chips();
+        var a = document.getElementById('p4-auth-area'); if (a) a.innerHTML = p4AuthHtml();
+        if (p4IsRoute4()) p4Render(true);
+        if (P4S.detailId) p4Detail(P4S.detailId, true);
+      }
+      function p4Render(keep) {
+        var body = document.getElementById('onp-sub-body'); if (!body || !p4IsRoute4()) return;
+        var open = {}, y = window.pageYOffset;
+        if (keep) [].forEach.call(body.querySelectorAll('details[open]'), function (d) { open[d.id] = 1; });
+        body.innerHTML = p4Html();
+        if (keep) { [].forEach.call(body.querySelectorAll('details'), function (d) { if (open[d.id]) d.open = true; }); window.scrollTo(0, y); }
+      }
+
+      // ----- 탭 -----
+      function p4TabsHtml() {
+        var me = p4Me(), full = P4S.teams.filter(function (t) { return p4Finish(t); }).length;
+        var T = [['guide', '순례 안내'], ['feed', '전체 인증' + (p4Me() ? ' ' + P4S.posts.length : '')], ['mine', me ? '우리 가정' : '우리 가정'], ['hall', '명예의 전당 ' + full]];
+        return '<div class="p4-tabs" role="tablist">' + T.map(function (t) { return '<button type="button" role="tab" class="' + (P4S.tab === t[0] ? 'on' : '') + '" data-p4="tab" data-a="' + t[0] + '">' + t[1] + '</button>'; }).join('') + '</div>';
+      }
+      var p4GuideHtml = p4Html;
+      p4Html = function () {
+        if (!p4Me() && !(typeof isAdminMode !== 'undefined' && isAdminMode)) { P4S.tab = 'guide'; return p4GuideHtml(); }
+        var h = '<div class="p4">' + p4TabsHtml() + '</div>';
+        var inner = P4S.tab === 'feed' ? p4FeedHtml() : P4S.tab === 'mine' ? p4MineHtml() : P4S.tab === 'hall' ? p4HallHtml() : p4GuideHtml();
+        if (P4S.tab === 'guide') return h + inner;
+        return h + '<div class="p4" style="margin-top:16px">' + inner + '</div>';
+      };
+
+      // ----- 카드 / 피드 -----
+      function p4Site1(n) { return P4.sites[n - 1] || { short: '', title: '' }; }
+      function p4Card(p) {
+        var liked = p.likedByUids.indexOf(p4Uid()) >= 0;
+        var s = p4Site1(p.site);
+        return '<article class="p4-pc" data-p4="open" data-a="' + p4Esc(p.id) + '"><div class="ph"><img src="' + p4Esc(p4Safe(p.image)) + '" alt="' + p4Esc(p.teamName + ' ' + s.short + ' 인증') + '" loading="lazy"><span class="bd">' + p.site + ' · ' + p4Esc(s.short) + '</span></div>' +
+          '<div class="in"><div class="top"><b>' + p4Esc(p.teamName) + '</b><small>' + p4Date(p.date) + '</small></div>' +
+          (p.note ? '<p>' + p4Esc(p.note) + '</p>' : '') +
+          '<div class="ft"><button type="button" class="lk' + (liked ? ' on' : '') + '" data-p4="like" data-a="' + p4Esc(p.id) + '">' + (liked ? '♥' : '♡') + ' ' + (p.likedByUids.length) + '</button><span>댓글 ' + p.comments.length + '</span></div></div></article>';
+      }
+      function p4FeedHtml() {
+        if (!p4Me() && !(typeof isAdminMode !== 'undefined' && isAdminMode)) return '<div class="p4-empty"><b>로그인하면 전체 인증사진을 볼 수 있습니다</b><span>참여 가정의 인증 사진과 소감은 로그인한 가족에게만 공개됩니다.</span><button type="button" class="p4-btn" data-p4="login">로그인 · 가정 등록</button></div>';
+        var list = P4S.posts.filter(function (p) { return !P4S.filter || p.site === P4S.filter; });
+        var h = '<div class="p4-head"><div><h2>전체 인증사진</h2><p>모든 가정이 다녀온 곳의 인증 사진입니다.</p></div>' + (typeof isAdminMode !== 'undefined' && isAdminMode ? '<button type="button" class="p4-btn amber" data-p4="upload" data-a="0" data-b="admin">관리자 대리 등록</button>' : (p4Me() ? '<button type="button" class="p4-btn" data-p4="upload" data-a="0">인증 올리기</button>' : '<button type="button" class="p4-btn" data-p4="login">로그인하고 올리기</button>')) + '</div>';
+        h += '<div class="p4-chips"><button type="button" class="' + (!P4S.filter ? 'on' : '') + '" data-p4="filter" data-a="0">전체</button>' + P4.sites.map(function (s) { return '<button type="button" class="' + (P4S.filter === s.n ? 'on' : '') + '" data-p4="filter" data-a="' + s.n + '">' + s.n + ' ' + p4Esc(s.short) + '</button>'; }).join('') + '</div>';
+        if (!list.length) return h + '<div class="p4-empty"><b>아직 올라온 인증이 없습니다</b><span>첫 번째 인증 사진의 주인공이 되어 주세요.</span></div>';
+        h += '<div class="p4-pgrid">' + list.slice(0, P4S.shown).map(p4Card).join('') + '</div>';
+        if (list.length > P4S.shown) h += '<button type="button" class="p4-more-btn" data-p4="more">더 보기 (' + (list.length - P4S.shown) + ')</button>';
+        return h;
+      }
+
+      // ----- 우리 가정 -----
+      function p4MineHtml() {
+        var me = p4Me();
+        if (!me) return '<div class="p4-empty"><b>순례 로그인이 필요합니다</b><span>가정을 등록하고 로그인하면 열 곳의 인증을 기록할 수 있습니다. 세 이레 가정예배 계정과는 따로 만듭니다.</span><button type="button" class="p4-btn" data-p4="login">로그인 · 가정 등록</button></div>';
+        var mine = p4TeamPosts(me.id), bySite = {}, done = 0;
+        mine.forEach(function (p) { if (!bySite[p.site]) { bySite[p.site] = p; done++; } });
+        var fin = p4Finish(me);
+        var h = '<div class="p4-card p4-mehead"><div><small>우리 가정</small><h2>' + p4Esc(me.name) + '</h2><p>' + p4Esc(me.members || '') + '</p></div><div class="ring"><b>' + done + '</b><span>/ ' + P4_FULL + '곳</span></div></div>';
+        if (fin) h += '<div class="p4-congrats"><b>열 곳을 모두 다녀왔습니다</b><span>' + p4Date(fin) + ' 완주 · 명예의 전당에 올랐습니다.</span></div>';
+        h += '<div class="p4-slots">' + P4.sites.map(function (s) {
+          var p = bySite[s.n];
+          return p ? '<div class="slot done" data-p4="open" data-a="' + p4Esc(p.id) + '"><img src="' + p4Esc(p4Safe(p.image)) + '" alt="" loading="lazy"><span class="nm">' + s.n + ' ' + p4Esc(s.short) + '</span><em>' + p4Date(p.date) + '</em></div>'
+            : '<button type="button" class="slot" data-p4="upload" data-a="' + s.n + '"><i>' + s.n + '</i><span class="nm">' + p4Esc(s.short) + '</span><em>인증하기</em></button>';
+        }).join('') + '</div>';
+        h += '<div class="p4-head"><div><h2>우리 가정의 인증</h2></div><button type="button" class="p4-btn" data-p4="upload" data-a="0">인증 올리기</button></div>';
+        h += mine.length ? '<div class="p4-pgrid">' + mine.map(p4Card).join('') + '</div>' : '<div class="p4-empty"><b>아직 인증이 없습니다</b><span>다녀온 곳에서 찍은 사진을 올려 보세요.</span></div>';
+        return h;
+      }
+
+      // ----- 명예의 전당 -----
+      function p4HallHtml() {
+        var fin = P4S.teams.map(function (t) { return { t: t, d: p4Finish(t) }; }).filter(function (x) { return x.d; });
+        fin.sort(function (a, b) { return a.d.localeCompare(b.d) || (a.t.createdAt || 0) - (b.t.createdAt || 0); });
+        var h = '<div class="p4-card p4-hallhead"><small>HALL OF FAME</small><h2>명예의 전당</h2><p>믿음의 선배들이 걸어간 길, 열 곳을 모두 다녀온 가정입니다.</p><div class="st"><div><b>' + P4S.teams.length + '</b><span>참여 가정</span></div><div><b>' + P4S.posts.length + '</b><span>인증 사진</span></div><div><b>' + fin.length + '</b><span>완주 가정</span></div></div></div>';
+        if (!fin.length) h += '<div class="p4-empty"><b>아직 완주한 가정이 없습니다</b><span>가장 먼저 열 곳을 모두 다녀오는 가정이 첫 번째 주인공입니다.</span></div>';
+        else h += '<div class="p4-hall">' + fin.map(function (x, i) {
+          var ps = p4TeamPosts(x.t.id), first = ps.reduce(function (m, p) { return p.date < m ? p.date : m; }, '9999');
+          var seen = {}, thumbs = ps.slice().sort(function (a, b) { return a.site - b.site; }).filter(function (p) { if (seen[p.site]) return false; seen[p.site] = 1; return true; });
+          return '<div class="p4-hf"><div class="rk">' + (i + 1) + '</div><div class="tx"><b>' + p4Esc(x.t.name) + '</b><span>' + p4Esc(x.t.members || '') + '</span><small>' + p4Date(first) + ' ~ ' + p4Date(x.d) + ' · ' + P4_FULL + '곳 완주</small></div>' +
+            '<div class="th">' + thumbs.map(function (p) { return '<img src="' + p4Esc(p4Safe(p.image)) + '" alt="" loading="lazy" data-p4="open" data-a="' + p4Esc(p.id) + '">'; }).join('') + '</div>' +
+            ((typeof isAdminMode !== 'undefined' && isAdminMode) ? '<span class="p4-xs"><button type="button" class="p4-x" data-p4="resetpin" data-a="' + p4Esc(x.t.id) + '">비번 재설정</button><button type="button" class="p4-x" data-p4="delteam" data-a="' + p4Esc(x.t.id) + '">가정 삭제</button></span>' : '') + '</div>';
+        }).join('') + '</div>';
+        var going = P4S.teams.filter(function (t) { return !p4Finish(t); }).map(function (t) { return { t: t, n: p4Done(t.id) }; }).sort(function (a, b) { return b.n - a.n; });
+        if (going.length) h += '<h2 class="p4-h2">순례 중인 가정</h2><div class="p4-going">' + going.map(function (g) {
+          return '<div><b>' + p4Esc(g.t.name) + '</b><div class="bar"><i style="width:' + (g.n * 10) + '%"></i></div><span>' + g.n + ' / ' + P4_FULL + '</span>' + ((typeof isAdminMode !== 'undefined' && isAdminMode) ? '<span class="p4-xs"><button type="button" class="p4-x" data-p4="resetpin" data-a="' + p4Esc(g.t.id) + '">비번 재설정</button><button type="button" class="p4-x" data-p4="delteam" data-a="' + p4Esc(g.t.id) + '">삭제</button></span>' : '') + '</div>';
+        }).join('') + '</div>';
+        return h;
+      }
+
+      // ----- 모달 -----
+      function p4ModalOpen(html, cls) {
+        var m = document.getElementById('p4-modal');
+        if (!m) { m = document.createElement('div'); m.id = 'p4-modal'; document.body.appendChild(m); }
+        m.className = 'on ' + (cls || '');
+        m.innerHTML = '<div class="bk" data-p4="close"></div><div class="bx" role="dialog" aria-modal="true">' + html + '</div>';
+      }
+      function p4Close() { var m = document.getElementById('p4-modal'); if (m) { m.className = ''; m.innerHTML = ''; } P4S.detailId = ''; }
+
+      function p4LoginModal(tab) {
+        var reg = tab === 'reg', fnd = tab === 'find';
+        var h = '<button type="button" class="cl" data-p4="close" aria-label="닫기">✕</button><h3>성지순례 로그인</h3><p class="sb">세 이레 가정예배 계정과는 따로 사용합니다.</p>' +
+          '<div class="p4-seg"><button type="button" class="' + (!reg && !fnd ? 'on' : '') + '" data-p4="logintab" data-a="in">로그인</button><button type="button" class="' + (reg ? 'on' : '') + '" data-p4="logintab" data-a="reg">새 가정 등록</button><button type="button" class="' + (fnd ? 'on' : '') + '" data-p4="logintab" data-a="find">비밀번호 찾기</button></div>';
+        if (fnd) {
+          h += '<p class="p4-note" style="margin:12px 0 0">등록할 때 적은 대표자 이름과 가족 구성원을 그대로 입력하면 새 비밀번호를 정할 수 있습니다. 기억나지 않으면 교회 담당자에게 문의해 주세요.</p>' +
+            '<form data-p4form="find"><label>가정<select name="team" required>' + P4S.teams.map(function (t) { return '<option value="' + p4Esc(t.id) + '">' + p4Esc(t.name) + '</option>'; }).join('') + '</select></label>' +
+            '<label>대표자 이름<input name="rep" required maxlength="12"></label><label>가족 구성원 (등록한 대로)<input name="members" required maxlength="60"></label>' +
+            '<label>새 비밀번호 (숫자 4자리)<input name="pin" type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" required autocomplete="off"></label>' +
+            '<label>새 비밀번호 확인<input name="pin2" type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" required autocomplete="off"></label><button class="p4-btn wide" type="submit">새 비밀번호로 바꾸기</button></form>';
+        } else if (!reg) {
+          if (!P4S.teams.length) h += '<p class="p4-note" style="margin:14px 0">등록된 가정이 아직 없습니다. 새 가정을 먼저 등록해 주세요.</p>';
+          h += '<form data-p4form="login"><label>가정<select name="team" required>' + P4S.teams.map(function (t) { return '<option value="' + p4Esc(t.id) + '">' + p4Esc(t.name) + '</option>'; }).join('') + '</select></label>' +
+            '<label>비밀번호 (숫자 4자리)<input name="pin" type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" required autocomplete="off"></label><button class="p4-btn wide" type="submit">로그인</button></form>';
+        } else {
+          h += '<form data-p4form="reg"><label>대표자 이름<input name="rep" required maxlength="12" placeholder="예) 고형욱"></label>' +
+            '<label>가족 구성원<input name="members" required maxlength="60" placeholder="예) 아빠 고형욱, 엄마 OOO, 첫째 OOO"></label>' +
+            '<label>비밀번호 (숫자 4자리)<input name="pin" type="password" inputmode="numeric" maxlength="4" pattern="\\d{4}" required autocomplete="off"></label><button class="p4-btn wide" type="submit">등록하고 시작하기</button></form>';
+        }
+        p4ModalOpen(h);
+      }
+
+      var p4Photo = '';
+      function p4UploadModal(site, asAdmin) {
+        var me = p4Me(), admin = asAdmin && typeof isAdminMode !== 'undefined' && isAdminMode;
+        if (!me && !admin) { p4LoginModal('in'); return; }
+        if (admin && !P4S.teams.length) { p4Toast('등록된 가정이 없습니다.'); return; }
+        p4Photo = '';
+        var tid = me ? me.id : P4S.teams[0].id;
+        var h = '<button type="button" class="cl" data-p4="close" aria-label="닫기">✕</button><h3>순례 인증 올리기</h3><p class="sb">' + (admin ? '관리자 대리 등록' : p4Esc(me.name)) + '</p><form data-p4form="upload">';
+        if (admin) h += '<label>대상 가정<select name="team" id="p4u-team">' + P4S.teams.map(function (t) { return '<option value="' + p4Esc(t.id) + '"' + (t.id === tid ? ' selected' : '') + '>' + p4Esc(t.name) + '</option>'; }).join('') + '</select></label>';
+        h += '<div class="two"><label>다녀온 곳<select name="site" id="p4u-site">' + P4.sites.map(function (s) { return '<option value="' + s.n + '"' + (s.n === Number(site) ? ' selected' : '') + '>' + s.n + '. ' + p4Esc(s.short) + '</option>'; }).join('') + '</select></label>' +
+          '<label>다녀온 날<input type="date" name="date" required value="' + p4Today() + '"></label></div>' +
+          '<label>인증 사진<span class="ph" id="p4u-ph"><span id="p4u-hint">눌러서 사진 선택 · 촬영</span><img id="p4u-img" alt="" hidden></span><input type="file" id="p4u-file" accept="image/*" hidden></label>' +
+          '<label>소감 한마디 (선택)<textarea name="note" rows="3" maxlength="300" placeholder="다녀온 곳에서 마음에 남은 장면을 적어 주세요."></textarea></label>' +
+          '<p class="p4-note" id="p4u-warn" style="margin:0"></p><button class="p4-btn wide" type="submit" id="p4u-go">인증 저장하기</button></form>';
+        p4ModalOpen(h);
+        p4SyncUploadWarn();
+      }
+      function p4SyncUploadWarn() {
+        var sel = document.getElementById('p4u-site'), tm = document.getElementById('p4u-team'), w = document.getElementById('p4u-warn'); if (!sel || !w) return;
+        var me = p4Me(), tid = tm ? tm.value : (me && me.id);
+        var ex = P4S.posts.filter(function (p) { return p.teamId === tid && p.site === Number(sel.value); })[0];
+        w.textContent = ex ? '이미 인증한 장소입니다. 저장하면 사진과 내용이 새로 바뀝니다. (사진을 고르지 않으면 기존 사진을 유지합니다)' : '';
+      }
+      function p4Crop(file, done) {
+        var r = new FileReader();
+        r.onload = function (e) {
+          var img = new Image();
+          img.onload = function () {
+            var W = 800, H = 600, ratio = W / H, sw = img.width, sh = img.height, sx = 0, sy = 0;
+            if (sw / sh > ratio) { var nw = sh * ratio; sx = (sw - nw) / 2; sw = nw; } else { var nh = sw / ratio; sy = (sh - nh) / 2; sh = nh; }
+            var c = document.createElement('canvas'); c.width = W; c.height = H;
+            c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+            done(c.toDataURL('image/jpeg', 0.75));
+          };
+          img.src = e.target.result;
+        };
+        r.readAsDataURL(file);
+      }
+      async function p4Upload(dataUrl, teamId, site) {
+        if (typeof fbApp === 'undefined' || !fbApp || !p4Online()) return null;
+        try {
+          if (!fbStorageMods) fbStorageMods = await import(FB_STORAGE_SDK_URL);
+          var st = fbStorageMods.getStorage(fbApp), blob = await (await fetch(dataUrl)).blob();
+          var ref = fbStorageMods.ref(st, 'worship/pil_' + String(teamId).replace(/[^\w-]/g, '_') + '/site' + site + '_' + Date.now() + '.jpg');
+          await fbStorageMods.uploadBytes(ref, blob, { contentType: 'image/jpeg', cacheControl: 'public,max-age=31536000' });
+          return await fbStorageMods.getDownloadURL(ref);
+        } catch (e) { console.warn('순례 사진 업로드 실패(기존 방식으로 저장)', e); return null; }
+      }
+      async function p4SubmitUpload(form) {
+        var fd = new FormData(form), me = p4Me();
+        var tid = fd.get('team') || (me && me.id), team = P4S.teams.filter(function (t) { return t.id === tid; })[0];
+        if (!team) return;
+        var site = Number(fd.get('site')), id = 'pil-' + team.id + '-' + site;
+        var old = P4S.posts.filter(function (p) { return p.id === id; })[0];
+        if (!p4Photo && !old) { p4Toast('인증 사진을 선택해 주세요.'); return; }
+        var btn = document.getElementById('p4u-go'); btn.disabled = true; btn.textContent = '올리는 중...';
+        var img = old ? old.image : '';
+        if (p4Photo) { var url = await p4Upload(p4Photo, team.id, site); img = url || p4Photo; }
+        var post = { id: id, teamId: team.id, teamName: team.name, teamMembers: team.members || '', site: site, date: fd.get('date') || p4Today(), note: String(fd.get('note') || '').trim(),
+          image: img, createdAt: old ? (old.createdAt || Date.now()) : Date.now(), likedByUids: old ? old.likedByUids : [], comments: old ? old.comments : [] };
+        if (!p4Online()) { P4S.posts = P4S.posts.filter(function (p) { return p.id !== id; }).concat([post]); }
+        await p4Write('pil_posts', id, post);
+        var wasFull = p4Finish(team);
+        p4Close(); p4Refresh();
+        if (!wasFull && p4Done(team.id) >= P4_FULL) p4Toast('축하합니다! ' + team.name + '이(가) 열 곳을 모두 다녀왔습니다. 명예의 전당에 올랐습니다.');
+        else p4Toast(team.name + '의 ' + site + '번 ' + p4Site1(site).short + ' 인증이 저장되었습니다.');
+      }
+
+      // ----- 상세 / 댓글 -----
+      function p4CanManage(p) { return (typeof isAdminMode !== 'undefined' && isAdminMode) || (P4S.sess && P4S.sess === p.teamId); }
+      function p4CanEditC(c) { return (typeof isAdminMode !== 'undefined' && isAdminMode) || (P4S.sess && c.teamId === P4S.sess); }
+      function p4Detail(id, keepInput) {
+        var p = P4S.posts.filter(function (x) { return x.id === id; })[0];
+        if (!p) { if (keepInput) p4Close(); return; }
+        var keep = '', ta = document.getElementById('p4c-text'); if (keepInput && ta) keep = ta.value;
+        var liked = p.likedByUids.indexOf(p4Uid()) >= 0, s = p4Site1(p.site);
+        var h = '<button type="button" class="cl" data-p4="close" aria-label="닫기">✕</button><img class="big" src="' + p4Esc(p4Safe(p.image)) + '" alt="">' +
+          '<div class="meta"><span class="bd2">' + p.site + ' · ' + p4Esc(s.title) + '</span><b>' + p4Esc(p.teamName) + '</b><small>' + p4Date(p.date) + (p.teamMembers ? ' · ' + p4Esc(p.teamMembers) : '') + '</small></div>' +
+          (p.note ? '<p class="nt">' + p4Esc(p.note) + '</p>' : '') +
+          '<div class="act"><button type="button" class="lk' + (liked ? ' on' : '') + '" data-p4="like" data-a="' + p4Esc(p.id) + '">' + (liked ? '♥' : '♡') + ' 응원 ' + p.likedByUids.length + '</button>' +
+          (p4CanManage(p) ? '<button type="button" data-p4="editpost" data-a="' + p4Esc(p.id) + '">수정</button><button type="button" class="dn" data-p4="delpost" data-a="' + p4Esc(p.id) + '">삭제</button>' : '') + '</div>' +
+          '<h4>댓글 ' + p.comments.length + '</h4><div class="cm">' + (p.comments.map(function (c) {
+            return '<div class="c"><b>' + p4Esc(c.author) + '</b><span>' + p4Esc(c.text) + (c.edited ? ' <em>(수정됨)</em>' : '') + '</span>' +
+              (p4CanEditC(c) ? '<div class="ca"><button type="button" data-p4="editc" data-a="' + p4Esc(p.id) + '" data-b="' + p4Esc(c.id) + '">수정</button><button type="button" data-p4="delc" data-a="' + p4Esc(p.id) + '" data-b="' + p4Esc(c.id) + '">삭제</button></div>' : '') + '</div>';
+          }).join('') || '<p class="p4-note" style="margin:0">첫 댓글을 남겨 보세요.</p>') + '</div>';
+        h += p4Me() ? '<form data-p4form="comment" data-a="' + p4Esc(p.id) + '" class="cf"><textarea id="p4c-text" name="t" rows="2" maxlength="200" required placeholder="따뜻한 한마디를 남겨 주세요."></textarea><button class="p4-btn" type="submit">등록</button></form>'
+          : '<p class="p4-note" style="margin:10px 0 0">댓글은 <a href="#" data-p4="login">로그인</a> 후 남길 수 있습니다.</p>';
+        P4S.detailId = id;
+        p4ModalOpen(h, 'detail');
+        ta = document.getElementById('p4c-text'); if (ta && keep) ta.value = keep;
+      }
+      async function p4Mutate(postId, fn) { // 최신 문서를 읽어 필요한 부분만 바꿔 저장
+        var p = P4S.posts.filter(function (x) { return x.id === postId; })[0]; if (!p) return;
+        if (p4Online()) {
+          try {
+            var snap = await window.__firebaseModules.getDoc(p4Doc('pil_posts', postId));
+            if (snap.exists()) { var d = snap.data(); d.likedByUids = Array.isArray(d.likedByUids) ? d.likedByUids : []; d.comments = Array.isArray(d.comments) ? d.comments : []; p = d; }
+          } catch (e) {}
+        }
+        fn(p);
+        if (!p4Online()) { P4S.posts = P4S.posts.map(function (x) { return x.id === postId ? p : x; }); p4Refresh(); return; }
+        await p4Write('pil_posts', postId, p);
+      }
+
+      // ----- 관리자: 장소 소개·사진 편집 -----
+      var P4_MAXPH = 4;
+      function p4EditPhotosHtml() {
+        var l = P4S.editPh;
+        return (l.length ? l.map(function (x, i) {
+          return '<div class="eph"><img src="' + p4Esc(p4Safe(x.src)) + '" alt=""><input data-ci="' + i + '" placeholder="촬영자·출처 (선택)" value="' + p4Esc(x.credit || '') + '" maxlength="40"><button type="button" data-p4="sitedelphoto" data-a="' + i + '" aria-label="사진 삭제">✕</button></div>';
+        }).join('') : '<p class="p4-note" style="margin:0">아직 사진이 없습니다.</p>') +
+          (l.length < P4_MAXPH ? '<label class="p4-addph" for="p4s-file">+ 사진 추가 (' + l.length + '/' + P4_MAXPH + ')</label>' : '');
+      }
+      function p4SyncCredits() { [].forEach.call(document.querySelectorAll('#p4e-photos [data-ci]'), function (el) { var i = Number(el.getAttribute('data-ci')); if (P4S.editPh[i]) P4S.editPh[i].credit = el.value; }); }
+      function p4SiteEdit(n) {
+        if (!p4IsAdmin()) return;
+        var s = P4.sites[n - 1], o = P4S.over[n] || {};
+        P4S.editSite = n; P4S.editPh = JSON.parse(JSON.stringify(P4.photos[n] || [])).map(function (x) { return typeof x === 'string' ? { src: x } : x; });
+        function ta(name, label, val, rows) { return '<label>' + label + '<textarea name="' + name + '" rows="' + (rows || 2) + '">' + p4Esc(val || '') + '</textarea></label>'; }
+        function ip(name, label, val) { return '<label>' + label + '<input name="' + name + '" value="' + p4Esc(val || '') + '"></label>'; }
+        var h = '<button type="button" class="cl" data-p4="close" aria-label="닫기">✕</button><h3>' + n + '. ' + p4Esc(s.title) + ' 편집</h3><p class="sb">관리자 전용 · 비워 두면 기본 문구가 쓰입니다. (방문 시간·요금 등 방문 안내는 이 창에서 바꾸지 않습니다)</p><form data-p4form="siteedit" data-a="' + n + '">' +
+          ip('sub', '부제', s.sub) + ta('lead', '한 줄 소개', s.lead, 3) + ta('story', '이야기 (문단은 빈 줄로 나눕니다)', s.story.join('\n\n'), 9) +
+          ta('eye', '믿음의 눈으로', s.eye, 3) + '<div class="two">' + ip('verse', '말씀', s.verse) + ip('ref', '말씀 출처', s.ref) + '</div>' +
+          ta('bonus', '덤으로, 작품 속 이곳 (비우면 표시하지 않음)', s.bonus, 2) + ta('tip', '둘러보기 안내 한 줄', s.tip, 2) +
+          '<div class="two">' + ip('mem0', '추억 더하기 제목', s.memory[0]) + ip('mem1', '추억 더하기 설명', s.memory[1]) + '</div>' +
+          ip('ask0', '나눔 질문 1', s.ask[0]) + ip('ask1', '나눔 질문 2', s.ask[1]) + ta('prayer', '함께 드리는 기도', s.prayer, 2) +
+          '<label>소개 사진 (최대 ' + P4_MAXPH + '장, 첫 사진이 크게 나옵니다)</label><div id="p4e-photos" class="p4e-photos">' + p4EditPhotosHtml() + '</div><input type="file" id="p4s-file" accept="image/*" hidden>' +
+          '<p class="p4-note" id="p4e-msg" style="margin:6px 0 0"></p><button class="p4-btn wide" type="submit" id="p4e-go">저장하기</button>' +
+          (P4S.over[n] ? '<button type="button" class="p4-btn ghost wide" data-p4="sitereset" data-a="' + n + '">기본 내용으로 되돌리기</button>' : '') + '</form>';
+        p4ModalOpen(h, 'edit');
+      }
+      function p4SiteCrop(file, done) {
+        var r = new FileReader();
+        r.onload = function (e) {
+          var img = new Image();
+          img.onload = function () {
+            var W = 1000, H = 562, ratio = W / H, sw = img.width, sh = img.height, sx = 0, sy = 0;
+            if (sw / sh > ratio) { var nw = sh * ratio; sx = (sw - nw) / 2; sw = nw; } else { var nh = sw / ratio; sy = (sh - nh) / 2; sh = nh; }
+            var c = document.createElement('canvas'); c.width = W; c.height = H;
+            c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+            done(c.toDataURL('image/jpeg', 0.7));
+          };
+          img.src = e.target.result;
+        };
+        r.readAsDataURL(file);
+      }
+      async function p4SiteUploadPhoto(file) {
+        var msg = document.getElementById('p4e-msg'); if (msg) msg.textContent = '사진을 올리는 중입니다...';
+        p4SiteCrop(file, async function (data) {
+          var url = await p4Upload(data, 'site', P4S.editSite);
+          p4SyncCredits(); P4S.editPh.push({ src: url || data });
+          var box = document.getElementById('p4e-photos'); if (box) box.innerHTML = p4EditPhotosHtml();
+          if (msg) msg.textContent = url ? '' : '사진 저장소에 올리지 못해 글 안에 직접 저장합니다. 사진이 많으면 저장이 안 될 수 있습니다.';
+        });
+      }
+      async function p4SiteSave(form) {
+        var n = Number(form.getAttribute('data-a')), fd = new FormData(form); p4SyncCredits();
+        var g = function (k) { return String(fd.get(k) || '').trim(); };
+        var doc = { id: 'site' + n, n: n, sub: g('sub'), lead: g('lead'), story: g('story').split(/\n\s*\n/).map(function (t) { return t.trim(); }).filter(Boolean),
+          eye: g('eye'), verse: g('verse'), ref: g('ref'), bonus: g('bonus'), tip: g('tip'), memory: [g('mem0'), g('mem1')], ask: [g('ask0'), g('ask1')], prayer: g('prayer'),
+          photos: P4S.editPh.filter(function (x) { return x && x.src; }).map(function (x) { return { src: x.src, credit: String(x.credit || '').trim() }; }), updatedAt: Date.now() };
+        var btn = document.getElementById('p4e-go'); btn.disabled = true; btn.textContent = '저장 중...';
+        if (!p4Online()) { P4S.over[n] = doc; p4ApplyOver(); }
+        await p4Write('pil_sites', doc.id, doc);
+        p4Close(); p4Refresh(); p4Toast(n + '번 ' + p4Site1(n).short + ' 소개가 저장되었습니다.');
+      }
+      // ----- 이벤트 -----
+      async function p4Act(el, ev) {
+        var a = el.getAttribute('data-p4'), x = el.getAttribute('data-a'), y = el.getAttribute('data-b');
+        if (a === 'tab') { P4S.tab = x; P4S.shown = 12; p4Render(); window.scrollTo(0, 0); }
+        else if (a === 'filter') { P4S.filter = Number(x); P4S.shown = 12; p4Render(); }
+        else if (a === 'more') { P4S.shown += 12; p4Render(true); }
+        else if (a === 'login') { ev.preventDefault(); p4LoginModal('in'); }
+        else if (a === 'logintab') p4LoginModal(x);
+        else if (a === 'logout') { p4SetSess(''); P4S.tab = 'guide'; p4Close(); p4Refresh(); window.scrollTo(0, 0); p4Toast('로그아웃되었습니다.'); }
+        else if (a === 'close') p4Close();
+        else if (a === 'open') p4Detail(x);
+        else if (a === 'upload') p4UploadModal(Number(x) || 1, y === 'admin');
+        else if (a === 'like') {
+          if (!p4Online()) { p4Toast('연결이 되면 응원을 누를 수 있습니다.'); return; }
+          var uid = p4Uid(); await p4Mutate(x, function (p) { var i = p.likedByUids.indexOf(uid); if (i >= 0) p.likedByUids.splice(i, 1); else p.likedByUids.push(uid); });
+        }
+        else if (a === 'editpost') { var pp = P4S.posts.filter(function (q) { return q.id === x; })[0]; if (pp) { p4UploadModal(pp.site, typeof isAdminMode !== 'undefined' && isAdminMode && P4S.sess !== pp.teamId); var f = document.querySelector('#p4-modal form'); if (f) { f.date.value = pp.date; f.note.value = pp.note || ''; var tm = document.getElementById('p4u-team'); if (tm) tm.value = pp.teamId; p4SyncUploadWarn(); } } }
+        else if (a === 'delpost') {
+          if (!confirm('이 인증을 삭제할까요? 되돌릴 수 없습니다.')) return;
+          p4Close(); if (!p4Online()) P4S.posts = P4S.posts.filter(function (q) { return q.id !== x; });
+          await p4Del('pil_posts', x); p4Refresh(); p4Toast('인증이 삭제되었습니다.');
+        }
+        else if (a === 'delc') { if (!confirm('댓글을 삭제할까요?')) return; await p4Mutate(x, function (p) { p.comments = p.comments.filter(function (c) { return c.id !== y; }); }); }
+        else if (a === 'editc') {
+          var post = P4S.posts.filter(function (q) { return q.id === x; })[0], cc = post && post.comments.filter(function (c) { return c.id === y; })[0]; if (!cc) return;
+          var t = prompt('댓글 수정', cc.text); if (t === null) return; t = t.trim(); if (!t) return;
+          await p4Mutate(x, function (p) { p.comments.forEach(function (c) { if (c.id === y) { c.text = t.slice(0, 200); c.edited = true; } }); });
+        }
+        else if (a === 'resetpin') {
+          if (!(typeof isAdminMode !== 'undefined' && isAdminMode)) return;
+          var rt = P4S.teams.filter(function (q) { return q.id === x; })[0]; if (!rt) return;
+          var np = prompt(rt.name + '의 새 비밀번호(숫자 4자리)를 입력하세요.', ''); if (np === null) return; np = np.trim();
+          if (!/^\d{4}$/.test(np)) { p4Toast('숫자 4자리로 입력해 주세요.'); return; }
+          rt.pinHash = await p4Hash(np); if (!p4Online()) P4S.teams = P4S.teams.map(function (q) { return q.id === rt.id ? rt : q; });
+          await p4Write('pil_teams', rt.id, rt); p4Toast(rt.name + '의 비밀번호를 바꿨습니다. 해당 가정에 알려 주세요.');
+        }
+        else if (a === 'siteedit') p4SiteEdit(Number(x));
+        else if (a === 'sitedelphoto') { p4SyncCredits(); P4S.editPh.splice(Number(x), 1); var bx = document.getElementById('p4e-photos'); if (bx) bx.innerHTML = p4EditPhotosHtml(); }
+        else if (a === 'sitereset') {
+          if (!p4IsAdmin() || !confirm('이 장소의 소개와 사진을 기본 내용으로 되돌릴까요?')) return;
+          if (!p4Online()) { delete P4S.over[x]; p4ApplyOver(); }
+          await p4Del('pil_sites', 'site' + x); p4Close(); p4Refresh(); p4Toast('기본 내용으로 되돌렸습니다.');
+        }
+        else if (a === 'delteam') {
+          var tt = P4S.teams.filter(function (q) { return q.id === x; })[0]; if (!tt) return;
+          if (!confirm(tt.name + '와 이 가정의 모든 인증을 삭제할까요? 되돌릴 수 없습니다.')) return;
+          var rm = p4TeamPosts(x); if (!p4Online()) { P4S.teams = P4S.teams.filter(function (q) { return q.id !== x; }); P4S.posts = P4S.posts.filter(function (q) { return q.teamId !== x; }); }
+          await Promise.all(rm.map(function (q) { return p4Del('pil_posts', q.id); })); await p4Del('pil_teams', x); p4Refresh(); p4Toast('삭제되었습니다.');
+        }
+      }
+      async function p4Submit(form) {
+        var k = form.getAttribute('data-p4form'), fd = new FormData(form);
+        if (k === 'upload') return p4SubmitUpload(form);
+        if (k === 'siteedit') { if (p4IsAdmin()) return p4SiteSave(form); return; }
+        if (k === 'comment') {
+          var me = p4Me(), t = String(fd.get('t') || '').trim(); if (!me || !t) return;
+          if (!p4Online()) { p4Toast('연결이 되면 댓글을 남길 수 있습니다.'); return; }
+          var cid = 'c' + Date.now() + Math.random().toString(36).slice(2, 6);
+          await p4Mutate(form.getAttribute('data-a'), function (p) { p.comments.push({ id: cid, teamId: me.id, author: me.name, text: t, at: Date.now() }); });
+          return;
+        }
+        var pin = String(fd.get('pin') || '');
+        if (!/^\d{4}$/.test(pin)) { p4Toast('비밀번호는 숫자 4자리입니다.'); return; }
+        if (k === 'find') {
+          var wait = prLockedP4(); if (wait) { p4Toast('시도 횟수가 많습니다. ' + wait + '분 뒤에 다시 해 주세요.'); return; }
+          if (pin !== String(fd.get('pin2') || '')) { p4Toast('새 비밀번호 확인이 일치하지 않습니다.'); return; }
+          var ft = P4S.teams.filter(function (q) { return q.id === fd.get('team'); })[0]; if (!ft) return;
+          var nz = function (v) { return String(v || '').replace(/[\s,，、·.\/]+/g, '').toLowerCase(); };
+          if (nz(fd.get('rep')) !== nz(ft.representative) || nz(fd.get('members')) !== nz(ft.members)) { prFailP4(); p4Toast('등록한 정보와 일치하지 않습니다. 이름과 가족 구성원을 다시 확인해 주세요.'); return; }
+          ft.pinHash = await p4Hash(pin);
+          if (!p4Online()) P4S.teams = P4S.teams.map(function (q) { return q.id === ft.id ? ft : q; });
+          await p4Write('pil_teams', ft.id, ft); p4LoginModal('in'); p4Toast('비밀번호가 바뀌었습니다. 새 비밀번호로 로그인해 주세요.');
+          return;
+        }
+        var hash = await p4Hash(pin);
+        if (k === 'login') {
+          var team = P4S.teams.filter(function (q) { return q.id === fd.get('team'); })[0];
+          if (!team || team.pinHash !== hash) { p4Toast('비밀번호가 일치하지 않습니다.'); return; }
+          p4SetSess(team.id); p4Close(); p4Refresh(); p4Toast(team.name + ' 로그인되었습니다.');
+        } else if (k === 'reg') {
+          var rep = String(fd.get('rep') || '').trim(), mem = String(fd.get('members') || '').trim(); if (!rep || !mem) return;
+          var nm = typeof formatRepresentativeFamilyName === 'function' ? formatRepresentativeFamilyName(rep) : rep + ' 가정';
+          if (P4S.teams.some(function (q) { return q.name === nm; })) { p4Toast('같은 이름의 가정이 이미 있습니다. 로그인해 주세요.'); return; }
+          var nt = { id: 'pt-' + Date.now(), name: nm, representative: rep, members: mem, pinHash: hash, createdAt: Date.now() };
+          if (!p4Online()) P4S.teams = P4S.teams.concat([nt]);
+          await p4Write('pil_teams', nt.id, nt);
+          p4SetSess(nt.id); P4S.tab = 'mine'; p4Close(); p4Refresh(); p4Toast(nm + ' 등록이 완료되었습니다. 첫 인증을 올려 보세요!');
+        }
+      }
+      document.addEventListener('click', function (e) {
+        var el = e.target.closest && e.target.closest('[data-p4]'); if (!el) return;
+        if (el.matches('.lk') || el.closest('.lk') === el) { e.stopPropagation(); }
+        if (el.getAttribute('data-p4') === 'open' && e.target.closest('.lk')) return;
+        p4Act(el, e);
+      });
+      document.addEventListener('submit', function (e) { var f = e.target; if (f && f.getAttribute && f.getAttribute('data-p4form')) { e.preventDefault(); p4Submit(f); } });
+      document.addEventListener('change', function (e) {
+        var t = e.target;
+        if (t.id === 'p4u-file' && t.files && t.files[0]) p4Crop(t.files[0], function (u) { p4Photo = u; var i = document.getElementById('p4u-img'); i.src = u; i.hidden = false; document.getElementById('p4u-hint').hidden = true; });
+        if (t.id === 'p4s-file' && t.files && t.files[0]) { p4SiteUploadPhoto(t.files[0]); t.value = ''; }
+        if (t.id === 'p4u-site' || t.id === 'p4u-team') p4SyncUploadWarn();
+      });
+      document.addEventListener('click', function (e) { var ph = e.target.closest && e.target.closest('#p4u-ph'); if (ph) { e.preventDefault(); document.getElementById('p4u-file').click(); } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') p4Close(); });
+      (function () {
+        var ra = window.renderAll;
+        if (typeof ra === 'function') window.renderAll = function () {
+          var r = ra.apply(this, arguments);
+          var a = typeof isAdminMode !== 'undefined' && !!isAdminMode;
+          if (a !== p4LastAdmin) { p4LastAdmin = a; p4Refresh(); }
+          return r;
+        };
+      })();
+      function p4Bind(root) {
+        root.addEventListener('click', function (e) {
+          var t = e.target.closest && e.target.closest('[data-go]');
+          if (!t || !root.contains(t)) return;
+          var el = document.getElementById('p4-s' + t.getAttribute('data-go'));
+          if (!el) return;
+          el.open = true;
+          var y = el.getBoundingClientRect().top + window.pageYOffset - 130;
+          window.scrollTo({ top: y < 0 ? 0 : y, behavior: 'smooth' });
+        });
+        root.addEventListener('input', function (e) {
+          var t = e.target, n = t.getAttribute && t.getAttribute('data-n');
+          if (!n) return;
+          var d = p4Load(); d[n] = d[n] || {}; d[n][t.getAttribute('data-k')] = t.value; p4Save(d);
+          var st = document.getElementById('p4-stamps');
+          if (st) st.innerHTML = P4.sites.map(function (s) { return p4Stamp(s.n, d[s.n]); }).join('');
+          var mp = document.getElementById('p4-map'); if (mp) mp.innerHTML = p4Map(d);
+        });
+      }
       var BASE_TITLE = '꿈꾸는교회 ON. PROJECT';
       var $ = function (id) { return document.getElementById(id); };
 
@@ -4750,9 +5885,18 @@
           $('onp-sub-tag').textContent = 'ON. Project ' + n;
           $('onp-sub-title').textContent = p.title;
           $('onp-sub-desc').textContent = p.desc;
-          $('onp-sub-body').innerHTML = PLACEHOLDER_HTML;
+          if (n === 4) {
+            document.body.dataset.p4 = '1';
+            $('onp-sub-body').innerHTML = p4Html();
+            var pa = $('p4-auth-area'); if (pa) pa.innerHTML = p4AuthHtml();
+            p4Chips();
+            if (!window.__p4bound) { p4Bind($('onp-sub-body')); window.__p4bound = true; }
+          } else {
+            $('onp-sub-body').innerHTML = PLACEHOLDER_HTML;
+          }
           document.title = p.title + ' — ' + BASE_TITLE;
         }
+        if (n !== 4) { document.body.dataset.p4 = ''; var ch = $('onp-sub-chips'); if (ch) ch.innerHTML = ''; }
         $('onp-tabs').innerHTML = tabsHtml(n);
         window.scrollTo(0, 0);
       }
