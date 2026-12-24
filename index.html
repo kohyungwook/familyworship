@@ -560,6 +560,8 @@
     body[data-p4="1"] #p4-auth-area { display: flex; }
     body[data-p4="1"] #header-auth-area { display: none !important; }
     .p4a-name { font-size: 13px; font-weight: 700; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .p4a-adm { display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 36px; height: 36px; padding: 0 10px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font: inherit; font-size: 11.5px; font-weight: 800; cursor: pointer; }
+    .p4a-adm.on { background: #F59E0B; border-color: #F59E0B; }
     .p4a-btn { padding: 9px 16px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-size: 12.5px; font-weight: 800; cursor: pointer; }
     .p4a-btn.ghost { background: rgba(255,255,255,.14); }
     .p4-tabs { display: flex; gap: 6px; padding: 5px; background: var(--card); border-radius: 999px; overflow-x: auto; scrollbar-width: none; }
@@ -5417,10 +5419,15 @@
 
       // ----- 화면 갱신 -----
       function p4IsRoute4() { return location.hash === '#/project4'; }
+      function p4AdminBtn() {
+        var shield = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>';
+        if (p4IsAdmin()) return '<button type="button" class="p4a-adm on" onclick="toggleAdminMode()" title="관리자 모드 종료">' + shield + '<span>관리자</span></button>';
+        return '<button type="button" class="p4a-adm" onclick="openAdminLoginModal()" title="관리자 모드" aria-label="관리자 모드">' + shield + '</button>';
+      }
       function p4AuthHtml() {
         var me = p4Me();
-        if (me) return '<span class="p4a-name">' + p4Esc(me.name) + '</span><button type="button" class="p4a-btn ghost" data-p4="logout">로그아웃</button>';
-        return '<button type="button" class="p4a-btn" data-p4="login">로그인</button>';
+        if (me) return p4AdminBtn() + '<span class="p4a-name">' + p4Esc(me.name) + '</span><button type="button" class="p4a-btn ghost" data-p4="logout">로그아웃</button>';
+        return p4AdminBtn() + '<button type="button" class="p4a-btn" data-p4="login">로그인</button>';
       }
       function p4Chips() {
         var el = document.getElementById('onp-sub-chips'); if (!el) return;
