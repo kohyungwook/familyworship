@@ -568,6 +568,22 @@
     .p4-tabs::-webkit-scrollbar { display: none; }
     .p4-tabs button { flex: 1 1 auto; padding: 11px 14px; border: 0; border-radius: 999px; background: transparent; font: inherit; font-size: 14.5px; font-weight: 700; color: rgb(var(--muted-rgb)); white-space: nowrap; cursor: pointer; }
     .p4-tabs button.on { background: var(--night); color: #fff; }
+    .p2-p { margin: 0 0 10px; font-size: 16.5px; line-height: 1.9; }
+    .p2-p:last-child { margin-bottom: 0; }
+    .p2-award { border: 2px solid var(--accent); background: #FFF7ED; }
+    .p2-award i { display: block; margin-bottom: 8px; font-style: normal; font-size: 13px; font-weight: 800; letter-spacing: .06em; color: var(--accent); }
+    .p2-award p { margin: 0; font-size: 17px; line-height: 1.85; }
+    .p2-award b { color: var(--accent); font-size: 1.15em; }
+    .p2-video { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: #000; }
+    .p2-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .p2-links { display: grid; gap: 10px; }
+    .p2-link { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 20px; border-radius: 18px; background: var(--card); color: inherit; text-decoration: none; }
+    .p2-link span { display: grid; gap: 2px; }
+    .p2-link b { font-size: 16px; font-weight: 800; }
+    .p2-link small { font-size: 12.5px; color: #6b6b75; }
+    .p2-link em { font-style: normal; font-size: 24px; color: var(--accent); }
+    .p2-link.main { background: var(--accent); color: #fff; }
+    .p2-link.main small, .p2-link.main em { color: rgba(255,255,255,.85); }
     .p4-btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border: 0; border-radius: 999px; background: var(--accent); color: #fff; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; text-decoration: none; }
     .p4-btn.ghost { background: #ececf0; color: var(--ink, #111216); }
     .p4-btn.amber { background: #D97706; }
@@ -5062,7 +5078,7 @@
       var ABOUT = { key: 'about', small: '소개', title: 'ON.PROJECT란?', short: 'ON.PROJECT란?' };
       var PROJECTS = [
         { n: 1, short: '가정예배', title: '세 이레 가정예배', desc: '21일, 매일 가정의 제단을 쌓습니다', live: true },
-        { n: 2, short: '성경통독', title: '성경통독', desc: '말씀을 처음부터 끝까지 함께 읽습니다' },
+        { n: 2, short: '성경통독', title: '성경통독', desc: '말씀을 처음부터 끝까지 함께 읽습니다', live: true },
         { n: 3, short: '사순절 묵상', title: '청년부 사순절 묵상', desc: '청년부와 함께 사순절을 묵상으로 걷습니다' },
         { n: 4, short: '성지순례', title: '국내 기독교 성지순례', desc: '예수를 바라보는 걸음 · 믿음의 선배들을 따라 걷는 우리나라 선교 역사 유적지 열 곳', live: true }
       ];
@@ -5085,6 +5101,29 @@
           </ol>
         </div>
         <div class="onp-plist">__LIST__</div>`;
+      var P2 = {
+        yt: 'WzQpZBpc9b8',
+        links: [
+          { t: '바이블리 바로가기', d: 'biblely.ai', u: 'https://www.biblely.ai/', main: true },
+          { t: '안드로이드폰 앱 다운로드', d: 'Google Play', u: 'https://play.google.com/store/apps/details?id=ai.biblely.app' },
+          { t: '아이폰 앱 다운로드', d: 'App Store', u: 'https://apps.apple.com/kr/app/%EB%B0%94%EC%9D%B4%EB%B8%94%EB%A6%AC-%EB%A7%A4%EC%9D%BC-%EB%93%A3%EB%8A%94-%EC%84%B1%EA%B2%BD/id6784965777' }
+        ]
+      };
+      function p2Html() {
+        var h = '<div class="p4 p2">';
+        h += '<div class="p4-card p4-day"><small>창세기부터 요한계시록까지</small><h2>말씀과 함께하는 1년!</h2>' +
+          '<p>성경통독에 참여해 주세요.<br>매일 조금씩 말씀을 읽고 들으며 하나님을 알아가고,<br>우리의 일상을 말씀으로 채워가요!</p></div>';
+        h += '<div class="p4-card"><h2 class="p4-h">언제 어디서나, 바이블리와 함께</h2>' +
+          '<p class="p2-p">바이블리 앱을 활용하여 언제 어디서나 성경을 읽고 들으며 통독을 이어갈 수 있습니다.</p>' +
+          '<p class="p2-p">잠시 쉬어가더라도 괜찮습니다. 읽던 자리에서 다시 시작하며, 함께 말씀의 길을 걸어가요.</p></div>';
+        h += '<div class="p4-card p2-award"><i>시상 안내</i><p>바이블리 앱에서 성경통독을 완료하고 인증해 주신 분들은 <b>12월 25일</b> 시상이 진행됩니다.</p></div>';
+        h += '<h2 class="p4-h2">소개 영상</h2><div class="p2-video"><iframe src="https://www.youtube-nocookie.com/embed/' + P2.yt + '" title="성경통독 안내 영상" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>' +
+          '<p class="p4-note"><a href="https://youtu.be/' + P2.yt + '" target="_blank" rel="noopener">영상이 나오지 않으면 유튜브에서 보기</a></p>';
+        h += '<h2 class="p4-h2">바이블리 만나보기</h2><div class="p2-links">' + P2.links.map(function (l) {
+          return '<a class="p2-link' + (l.main ? ' main' : '') + '" href="' + l.u + '" target="_blank" rel="noopener"><span><b>' + l.t + '</b><small>' + l.d + '</small></span><em aria-hidden="true">›</em></a>';
+        }).join('') + '</div>';
+        return h + '</div>';
+      }
       var PLACEHOLDER_HTML = '<div class="onp-box"><b>준비 중입니다</b><span>세부 안내와 참여 방법이 정해지면 이곳에 올라옵니다.</span></div>';
       // ===== PROJECT 4: 국내 기독교 성지순례 (예수를 바라보는 걸음) =====
       var P4 = {
@@ -5977,6 +6016,8 @@
             var pa = $('p4-auth-area'); if (pa) pa.innerHTML = p4AuthHtml();
             p4Chips();
             if (!window.__p4bound) { p4Bind($('onp-sub-body')); window.__p4bound = true; }
+          } else if (n === 2) {
+            $('onp-sub-body').innerHTML = p2Html();
           } else {
             $('onp-sub-body').innerHTML = PLACEHOLDER_HTML;
           }
